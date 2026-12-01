@@ -1,0 +1,219 @@
+---
+title: "Reproducibility"
+subtitle: "Spending to the Frontier: how to rerun the analysis and where the results can mislead"
+knitr:
+  opts_chunk:
+    comment: "#>"
+---
+
+```{r load}
+#| include: false
+source("R/_setup.R")
+source("R/repro_env.R")
+res <- load_all()
+```
+
+Every number on this site is computed from three versioned inputs: the assumptions register (`data/assumptions_register.csv`), the study configuration (`config/study.yml`) and the bibliography (`references.bib`). Nothing is downloaded during a render. The pipeline writes its results to `cache/`, and the pages only read them, so rendering the same commit with the same package versions and the same cache gives the same results. This page explains how to rebuild the site, records the environment it was built in, and states where the results can mislead.
+
+## Quick start {#quick-start}
+
+The code and data are in the GitHub repository [seeking-eureka/bayesian-optimization-cyber-budget](https://github.com/seeking-eureka/bayesian-optimization-cyber-budget). To rebuild everything from a clean copy:
+
+``` bash
+git clone https://github.com/seeking-eureka/bayesian-optimization-cyber-budget
+cd bayesian-optimization-cyber-budget
+Rscript -e 'renv::restore()'   # once: install the package versions pinned in renv.lock
+Rscript scripts/run_all.R      # simulations and optimization runs, written to cache/
+rm -rf _freeze && quarto render
+```
+
+The rendered site is written to `docs/`. `scripts/run_all.R` runs every pipeline step in order (see [Pipeline](#pipeline)). `Rscript scripts/run_all.R --quick` runs a small version of every step in about a minute and writes to `cache/quick/`; render against it with `SF_CACHE_DIR=cache/quick quarto render`.
+
+## Environment {#environment}
+
+```{r env}
+#| echo: false
+repro_env_table(packages = c("mlr3mbo", "bbotk", "DiceKriging", "ranger", "ggplot2")) |>
+  gt_house()
+```
+
+**How to read the table** <br/>
+Each row is one piece of software this page was built with and its version. The "Packages" row says whether the installed R packages match the versions pinned in `renv.lock`. The named packages are those the results depend on most: the Bayesian optimization framework, its optimization core, the Gaussian process surrogate, the random-forest surrogate used as a check, and the plotting package.
+
+**What the table tells you** <br/>
+If your versions match these and the packages are in sync, rebuilding the project should give the same numbers. If they differ, small differences in the results may come from the software rather than the analysis. The Gaussian process fit is the most version-sensitive step, because its internal optimizer can settle on slightly different settings and so propose different allocations.
+
+## Pipeline {#pipeline}
+
+| Script | What it does | Main outputs |
+|:-----------------|:-----------------------------------|:-----------------------|
+| `R/_setup.R` | Loads packages, sources `R/01` to `R/11`, reads the configuration and register, validates the register | `cfg`, `reg` |
+| `R/01_assumptions.R` | Register reader, validator, parameter draws, lever lists | `param()`, `draw_parameters()`, `active_levers()` |
+| `R/02_loss_model.R` | Spliced severity, common random numbers, event counts, scenario losses | `make_crn()`, `simulate_scenario()` |
+| `R/03_response_curves.R` | Response curves, effect map, overlaps, allocation-to-multiplier conversion | `allocation_to_multipliers()` |
+| `R/04_simulator.R` | One evaluation of an allocation; verification checks | `simulate_allocation()`, `verify_simulator()` |
+| `R/05_optimize.R` | Search spaces, objectives, V1/V2/V3 Bayesian optimization, finalists, frontier | `run_bo_single()`, `run_bo_multi()` |
+| `R/06_baselines.R` | Comparison methods, ground-truth grid, regret and hypervolume | `baseline_*()`, `ground_truth_frontier()` |
+| `R/07_robustness.R` | Parameter draws, stress tests, tornado, identity case | `frontier_under_draws()`, `tornado_swings()` |
+| `R/08_figures.R`, `R/11_report.R` | Figures, tables and summaries for the pages | Plots and tables |
+| `R/09_cache.R`, `R/10_parallel.R` | Result cache with input hashes; socket-cluster parallel map | `save_result()`, `par_map()` |
+| `scripts/run_all.R` | Runs every pipeline step in order, skipping fresh cached results | `cache/*.rds` |
+
+Each page sources `R/_setup.R` in a hidden first chunk and reads results with `load_result()`. No page runs the optimizer.
+
+```{r}
+#| label: tbl-runtimes
+#| tbl-cap: "Pipeline steps: measured wall-clock runtime of the production run and when each result was built."
+#| echo: false
+steps <- c("calibration", "verification", "surrogate_demo", "v1", "v2", "v3", "finalists",
+           "baselines", "ground_truth", "efficiency", "robustness", "identity")
+rt <- do.call(rbind, lapply(steps, function(s) {
+  m <- load_result(s, meta = TRUE)$meta
+  data.frame(Step = s, Runtime = if (is.null(m)) NA_real_ else m$runtime_sec / 60,
+             Built = if (is.null(m)) "not yet built" else format(m$created, "%Y-%m-%d %H:%M"))
+}))
+gt_house(rt) |> gt::fmt_number(Runtime, decimals = 1) |> gt::sub_missing(missing_text = "") |>
+  gt::cols_label(Runtime = "Runtime (minutes)")
+```
+
+**How to read the table** <br/>
+Each row is one step of `scripts/run_all.R`, in the order it runs. *Runtime* is the measured wall-clock time of the production run on `r parallel::detectCores()` cores, with up to eight parallel workers. *Built* is when the cached result was written. Steps run in sequence because later steps read earlier results: the finalists need V1, and the robustness tests need the finalists and the frontier.
+
+**What the table tells you** <br/>
+The full pipeline took `r sprintf("%.0f", sum(rt$Runtime, na.rm = TRUE))` minutes. The robustness step is the longest because it re-runs the optimizer in every parameter draw, so most of a rebuild is spent on robustness, not on the main results. A reader who changes only the register's control effects must rerun every step, because each result records the hashes of the register and configuration it was built from.
+
+## Data {#data}
+
+There are no external data files. The register's values are taken from published studies cited in `references.bib`; the simulated losses are generated by the project's code from those values. The checksums below identify the exact inputs used in this render. A different checksum means a different file.
+
+```{r data-checksums}
+#| echo: false
+data_files <- c("data/assumptions_register.csv", "config/study.yml", "references.bib")
+tibble::tibble(
+  File = data_files,
+  `Size (KB)` = file.size(data_files) / 1e3,
+  MD5 = unname(tools::md5sum(data_files))
+) |>
+  gt_house() |>
+  gt::fmt_number(columns = `Size (KB)`, decimals = 1) |>
+  gt::cols_align(align = "left", columns = c(File, MD5))
+```
+
+**How to read the table** <br/>
+Each row is one input file. The MD5 column is a checksum: a short fingerprint computed from the file's exact contents, so changing even one character gives a completely different fingerprint. The register holds every model input, the configuration holds the simulation and optimizer settings, and the bibliography holds the sources behind the register's evidence grades.
+
+**What the table tells you** <br/>
+Anyone rerunning the analysis can compute the same checksums on their copies. If every fingerprint matches, they are working from identical inputs; a mismatch means a file differs, and any difference in results should be traced to that file first. The pipeline makes the same check automatically: each cached result stores hashes of the register and configuration, and a mismatch triggers a rebuild.
+
+## Parameters and seeds {#parameters}
+
+All model inputs live in `data/assumptions_register.csv`, each with a range, an evidence grade and its sources ([Model](model.qmd#the-assumptions-register)). Simulation, optimizer and robustness settings live in `config/study.yml`, shown below. Randomness is seeded explicitly from `study: seed` (`r cfg$study$seed`):
+
+- The base-case common random numbers use the seed itself. Every allocation is scored on the same `r format(cfg$simulation$n_years, big.mark = ",")` simulated years.
+- Optimizer replicate *k* uses seed + *k*. Finalist re-scoring uses seed + 1,000 + *k*. Robustness draws use seed + 500 (main) and seed + 700 (widened ranges), and the V1 re-run in draw *i* uses that offset + *i*.
+- Each run seeds itself with `withr::with_seed()`, so results do not depend on the number of cores or the order in which parallel workers finish.
+
+::: {.callout-note icon="false" collapse="true"}
+## config/study.yml
+
+```{r params-yaml}
+#| echo: false
+#| results: asis
+cat("```yaml\n", paste(readLines("config/study.yml"), collapse = "\n"), "\n```\n", sep = "")
+```
+:::
+
+## Tests {#tests}
+
+Core functions are covered by `testthat` tests in `tests/testthat/`. Run them with `Rscript tests/testthat.R`.
+
+```{r}
+#| label: tbl-tests
+#| echo: false
+#| tbl-cap: "Test files and what they cover."
+tests <- data.frame(
+  File = c("test-assumptions.R", "test-cache.R", "test-loss-model.R", "test-response.R", "test-simulator.R",
+           "test-search-space.R", "test-optimize.R", "test-robustness.R", "test-figures.R"),
+  Covers = c("Register loads and validates; unknown IDs rejected; draws stay within ranges",
+             "Saving, loading and stale detection",
+             "Severity continuity at the splice, monotonicity and cap; lognormal option; count monotonicity under common random numbers; ransomware frequency adjustment; agreement with a direct simulation",
+             "Response-curve properties; overlaps only when both levers are present; effect map; multipliers bounded and never rising with spend",
+             "Zero spend matches the baseline; each scenario affected only by its own levers; candidate levers inert; output structure; runtime",
+             "Repair sums to the budget, respects the cap and is deterministic; variable-budget scaling; Pareto front",
+             "Quick V1 and V2 runs return the documented structure",
+             "Draws, shrink and widen change only their target rows; verdict thresholds; regret",
+             "Every figure and table function runs on quick-run results"))
+tests$Tests <- vapply(tests$File, function(f) sum(grepl("^test_that\\(", readLines(file.path("tests/testthat", f)))), 0L)
+gt_house(tests[, c("File", "Tests", "Covers")]) |> gt::cols_width(File ~ gt::pct(22), Tests ~ gt::pct(8))
+```
+
+**How to read the table** <br/>
+Each row is one test file. *Tests* counts the test blocks it contains, and *Covers* lists what they check. Every block contains one or more expectations. The suite runs in a few minutes, mostly because the runtime test simulates `r format(cfg$simulation$n_years, big.mark = ",")` years and the optimizer test fits small Gaussian processes. The figure tests need the quick cache from `Rscript scripts/run_all.R --quick`.
+
+**What the table tells you** <br/>
+The tests encode the plan's specification: if a formula, the effect map or the common-random-number design changes, a test fails before any result is published. They check the code, not the inputs. A wrong register value passes every test, which is why the register is published in full with its evidence grades on the [Model](model.qmd#the-assumptions-register) page.
+
+## Caching {#caching}
+
+- **Result cache (`cache/*.rds`).** `scripts/run_all.R` writes one file per pipeline step, with the MD5 hashes of the register and configuration, the build time, the runtime and key package versions. A step is skipped when its file exists and the hashes match. Once a step is rebuilt, every later step is rebuilt too. Force a full rebuild with `--force`. The cache is not in git: it is regenerated by the pipeline.
+- **Quick cache (`cache/quick/`).** Written by `--quick` with small settings, for checking code and layout only. Its numbers are not results.
+- **Quarto freeze (`_freeze/`).** `_quarto.yml` sets `freeze: auto`, so a full `quarto render` re-executes a page only when that page's `.qmd` file changes. Changes to `R/` scripts or to the cache do not count. After rerunning the pipeline or editing code, run `rm -rf _freeze && quarto render`.
+
+## Known limitations {#limitations}
+
+### Limits of reproducibility {#repro-limits}
+
+-   Bit-for-bit equality is expected only on the same platform and package versions. Floating-point and BLAS differences across machines can change low-order digits. Through the Gaussian process fit, that can steer the optimizer to slightly different allocations with near-identical scores.
+-   The pipeline runs on a socket cluster of up to eight workers. Each run seeds itself, so the worker count does not change results, but runtimes scale with the cores available.
+-   Quarto versions affect rendering, not the numbers.
+
+### Model limitations {#sec-limitations}
+
+1.  **Synthetic firm and inputs.** The firm, its baseline maturity and the control costs are design choices. Results show how the method behaves, not what any real firm should spend.
+2.  **Control effects are weakly evidenced.** Most control-effect rows are graded weak, expert or gap. The allocation depends on them directly; the robustness tests show how much, but cannot replace measurement.
+3.  **Independent scenarios.** Scenarios are simulated independently within a year. A common driver, such as one intrusion causing both a breach and ransomware, would fatten the tail and raise the value of controls that act on several scenarios.
+4.  **Static, one-year view.** Spend buys an immediate, constant effect. Deployment lags, decay and attacker adaptation are not modeled.
+5.  **Tail model.** The spliced tail is lighter than a plain lognormal at these inputs ([Model](model.qmd#simulator-checks)). Worst-year results depend on the tail shape, which is weakly evidenced.
+6.  **Reduced production settings.** To keep the runtime manageable, the study used fewer optimizer seeds and robustness draws than the original plan (5 instead of 10 EI seeds; `r cfg$robustness$n_effect_draws` instead of 30 draws). The robustness verdict carries a standard error of several percentage points.
+
+| What would change the conclusions | Effect |
+|:---------------------------------|:---------------------------------|
+| Measured control effects much smaller than the register's | Higher worst-year loss at every budget; the frontier shifts up and the appetite costs more to reach |
+| Correlated scenarios | Fatter tail; more value from levers acting on several scenarios (logging, resilience) |
+| A ransomware loss median nearer the high end of its range | The largest single swing in worst-year loss (tornado chart) |
+| A lower appetite | More spend needed; the frontier shows the cost directly |
+
+| Synthetic assumption | Client data that would replace it |
+|:---------------------------------|:---------------------------------|
+| Scenario frequencies (insurance-based, scaled by size) | The firm's incident history and its insurer's loss data |
+| Severity medians and spreads | The firm's incident costs, business-interruption estimates and claims data |
+| Control effects and half-effect spend | Structured expert elicitation, vendor pilots, control-testing results |
+| Current maturity (baselines) | Control assessments, such as endpoint coverage and patch latency |
+
+**Use the results** to compare allocations and budgets on a consistent basis, to see which inputs matter most, and to frame the board's questions. **Do not use them** as loss forecasts, as precise optimal allocations, or as evidence that a control works.
+
+## Licenses {#licenses}
+
+The code on this site is released under the [MIT License](license.qmd). The simulated data are generated by the project's code from published values and carry the same license. The cited studies keep their own terms; the register quotes summary figures, not their data. Third-party software keeps its own terms:
+
+| Source | Terms |
+|:----------------------|:--------------------------------------------------------|
+| mlr3, mlr3mbo, bbotk, paradox, mlr3learners | [LGPL-3](https://cran.r-project.org/package=mlr3mbo) |
+| DiceKriging | [GPL-2 or GPL-3](https://cran.r-project.org/package=DiceKriging) |
+| ranger | [GPL-3](https://cran.r-project.org/package=ranger) |
+| lhs | [GPL-3](https://cran.r-project.org/package=lhs) |
+| emoa | [GPL-2](https://cran.r-project.org/package=emoa) |
+| data.table | [MPL-2.0](https://cran.r-project.org/package=data.table) |
+| ggplot2, gt, withr, testthat | [MIT](https://cran.r-project.org/package=ggplot2) |
+
+## Session information {#session-info}
+
+The site was built with R and Quarto. The analysis loads `ggplot2`, `mlr3`, `mlr3mbo`, `bbotk`, `paradox` and `mlr3learners`, and also calls `DiceKriging`, `ranger`, `lhs`, `emoa`, `data.table`, `gt`, `digest`, `withr`, `lgr`, `yaml`, `knitr`, `dplyr`, `tibble`, `purrr` and `sessioninfo`. Package versions are pinned in `renv.lock`; run `renv::restore()` to install them.
+
+::: {.callout-note icon="false" collapse="true"}
+## Full R session information
+```{r session-information}
+#| echo: false
+sessioninfo::session_info()
+```
+:::

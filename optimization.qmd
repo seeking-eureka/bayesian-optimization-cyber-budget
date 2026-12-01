@@ -1,0 +1,243 @@
+---
+title: "Spending to the Frontier: Optimization"
+subtitle: "How Bayesian optimization searched the budget, what it found and how it compares with simpler methods"
+---
+
+```{r setup}
+#| include: false
+source("R/_setup.R")
+res <- load_all()
+app <- param(reg, "ORG_APPETITE_TVAR95")
+budget <- param(reg, "BUDGET_TOTAL")
+oc <- cfg$optimization
+fin <- res$finalists; v3 <- res$v3; v2 <- res$v2; eff <- res$efficiency; gtr <- res$ground_truth
+fr <- safe(as.data.frame(v3$frontier$front))
+first_within <- safe(fr[fr$tvar <= app / 1e6, ][1, ])
+tg <- safe(v3$frontier$targets)
+kn <- safe(v3$frontier$knee)
+hv_final <- function(h) {
+  last <- do.call(rbind, lapply(split(h$curve, h$curve$run), function(d) d[nrow(d), ]))
+  stats::aggregate(hv ~ method, last, stats::median)
+}
+```
+
+## How Bayesian optimization works
+
+Each simulator run takes a fraction of a second, but a careful search of six levers would need thousands of them, and every robustness draw repeats the search. Bayesian optimization keeps the number of runs small. It fits a cheap statistical stand-in for the simulator (the *surrogate*, here a Gaussian process) to the runs so far. It then uses an *acquisition* rule, expected improvement, to pick the next allocation where improvement is most likely or the surrogate is most unsure. The example below shows this on a one-lever problem.
+
+```{r}
+#| label: fig-surrogate-steps
+#| fig-cap: "Teaching example: splitting the budget between resilience and privileged access to minimize TVaR95. The navy line is the surrogate's estimate, the gray band its uncertainty, the dashed line the true curve and the amber area the expected improvement; the amber line marks the next run."
+#| fig-alt: "Three panels showing the surrogate after 4, 6 and 9 simulator runs. The uncertainty band narrows around the runs, the estimate converges on the dashed true curve near its minimum, and the expected-improvement area shrinks and concentrates near the best share."
+#| fig-height: 4.6
+#| results: asis
+if (is.null(res$surrogate_demo)) missing_result("surrogate_demo") else plot_surrogate_steps(res$surrogate_demo)
+```
+
+```{r}
+#| include: false
+sd <- res$surrogate_demo
+sd_best <- safe(sd$truth[which.min(sd$truth$tvar), ])
+sd_last <- safe(sd$stages[[length(sd$stages)]])
+```
+
+**How to read the plot.** Each panel is one stage of the search. The horizontal axis is the share of the `r fmt_m(budget, 0)` budget given to resilience, with the rest going to privileged access. The circles are simulator runs. The navy line and gray band are the surrogate's best guess and its uncertainty. The amber area at the bottom is expected improvement, and the amber vertical line is the run it picks next.
+
+**What the plot tells you.** With four runs the surrogate is unsure between them, so expected improvement is spread out. After `r safe(nrow(sd_last$points))` runs the band is narrow near the bottom of the curve, and the search is closing in on the true best share of about `r safe(fmt_pct(sd_best$share))`. The method spends runs where they can still change the answer, not evenly across the range. The six-lever search applies the same idea in six dimensions.
+
+## The three study variants
+
+| Variant | Question | Budget | Objectives (minimized) | Method |
+|---|---|---|---|---|
+| V1 | How should the fixed budget be split? | `r fmt_m(budget, 1)` | Total cost of risk (expected annual loss plus spend) | Expected improvement (EI); confidence-bound (CB) and random-forest checks |
+| V2 | What is the trade-off between average and worst-year loss at that budget? | `r fmt_m(budget, 1)` | Expected annual loss, TVaR95 | ParEGO and SMS-EGO |
+| V3 | How much worst-year loss does each extra dollar buy? | Up to `r fmt_m(cfg$variants$v3_frontier$budget_max, 0)` | Spend, TVaR95 | ParEGO and SMS-EGO |
+
+Every run starts from a `r oc$n_init`-point Latin hypercube design and uses `r oc$n_evals` simulator runs in total. The surrogate is a Gaussian process with a Matérn 5/2 kernel and an estimated noise term. Expected improvement is maximized by evaluating 10,000 random candidates. V1 also stops after `r oc$stop_no_improve` runs without improvement. V1 used `r cfg$production$v1$ei_seeds` independent EI seeds, `r cfg$production$v1$cb_seeds` CB seeds and `r cfg$production$v1$rf_seeds` random-forest seed. V2 and V3 used `r cfg$production$multi$parego_seeds` ParEGO and `r cfg$production$multi$smsego_seeds` SMS-EGO seeds each.
+
+## V1: the recommended allocation
+
+V1 asks the board's first question: given `r fmt_m(budget, 1)`, where should it go? The five best allocations across the EI seeds were re-scored on `r oc$finalist_repeats` fresh sets of simulated years. The recommendation has the lowest average total cost of risk; among finalists within one standard error of it, the one with the lower TVaR95 wins.
+
+```{r}
+#| label: tbl-v1-best
+#| tbl-cap: "Recommended allocation of the fixed budget (V1)."
+#| results: asis
+if (is.null(fin)) missing_result("finalists") else allocation_table(fin$recommended_alloc, cfg)
+```
+
+**How to read the table.** Each row is one control lever: the annual amount the recommendation puts on it and that amount's share of the `r fmt_m(budget, 1)` budget. The Total row confirms the allocation spends the whole budget. No lever can take more than `r fmt_pct(param(reg, "BUDGET_MAX_SHARE"))`, the board's concentration cap, so shares near that limit show where the optimizer would have liked to go further.
+
+**What the table tells you.** The recommendation leans on `r safe(top_levers_text(fin$recommended_alloc, cfg))`. With it, expected annual loss falls from `r safe(fmt_m(res$calibration$ale))` to `r safe(fmt_m(fin$rec_metrics$ale))`, and TVaR95 from `r safe(fmt_m(res$calibration$tvar, 1))` to `r safe(fmt_m(fin$rec_metrics$tvar, 1))`. That is `r safe(if (fin$rec_metrics$tvar <= app) "inside" else "outside")` the `r fmt_m(app, 0)` appetite. The spend buys only `r safe(fmt_m(res$calibration$ale - fin$rec_metrics$ale))` a year of expected loss, so the case for spending rests on the worst years.
+
+```{r}
+#| label: tbl-finalists
+#| tbl-cap: "Finalist confirmation: the five best V1 allocations re-scored on fresh simulated years."
+#| results: asis
+if (is.null(fin)) missing_result("finalists") else {
+  ft <- fin$table
+  d <- data.frame(Finalist = ft$finalist, search = ft$search_tcor / 1e6, mean = ft$mean_tcor / 1e6,
+                  se = ft$se_tcor / 1e6, tvar = ft$mean_tvar / 1e6,
+                  top = vapply(fin$allocations, top_levers_text, "", cfg = cfg, n = 2),
+                  Recommended = ifelse(ft$recommended, "Yes", ""))
+  gt_house(d) |>
+    gt::fmt_currency(c(search, mean, se, tvar), decimals = 3, pattern = "{x}M") |>
+    gt::cols_label(search = "Cost of risk in search", mean = "Mean on fresh years", se = "Standard error",
+                   tvar = "Mean TVaR95", top = "Largest shares") |>
+    gt::tab_style(gt::cell_text(weight = "bold"), gt::cells_body(rows = Recommended == "Yes"))
+}
+```
+
+```{r}
+#| include: false
+ftab <- safe(fin$table)
+spread_tcor <- safe(diff(range(ftab$mean_tcor)))
+```
+
+**How to read the table.** Each row is one of the five best allocations from the search. *Cost of risk in search* is its total cost of risk on the simulated years used during optimization. *Mean on fresh years* and *Standard error* come from re-running it on `r oc$finalist_repeats` new sets of `r format(cfg$simulation$n_years, big.mark = ",")` years. *Mean TVaR95* is its average worst-year loss, and *Largest shares* names its two biggest levers.
+
+**What the table tells you.** The five finalists differ by only `r safe(fmt_value(spread_tcor, "USD"))` a year in mean cost of risk, about `r safe(sprintf("%.1f", spread_tcor / mean(ftab$se_tcor)))` standard errors, and by a similar margin in TVaR95. The data cannot separate them on cost alone, which is why the tie-break uses TVaR95. Several different mixes are near-equivalent. The board can treat the recommendation as one member of a family of good allocations, not a precise optimum.
+
+## V2: average loss against worst-year loss
+
+```{r}
+#| include: false
+pts <- safe({
+  bl <- res$baselines
+  bestof <- function(runs) runs[[which.min(vapply(runs, function(r) r$best$tcor, 0))]]$best
+  data.frame(method = c("V1 recommendation", "Equal split", "Insurer checklist", "Random search", "Space filling"),
+             ale = c(fin$rec_metrics$ale / 1e6, bl$equal_split$best$ale, bl$insurer_checklist$best$ale,
+                     bestof(bl$random_search)$ale, bestof(bl$space_filling)$ale),
+             tvar = c(fin$rec_metrics$tvar / 1e6, bl$equal_split$best$tvar, bl$insurer_checklist$best$tvar,
+                      bestof(bl$random_search)$tvar, bestof(bl$space_filling)$tvar))
+})
+v2f <- safe(as.data.frame(v2$front))
+```
+
+```{r}
+#| label: fig-v2-pareto
+#| fig-cap: "V2 trade-off at the fixed budget: every allocation evaluated (gray), the Pareto front (navy) and the comparison methods."
+#| fig-alt: "A scatter of expected annual loss against TVaR95 for allocations of the fixed budget. Gray points form an almost straight line rising to the upper right. The Pareto front is a single point at the lower left, beside the V1 recommendation; the equal split, random search and space filling sit slightly up the line and the insurer checklist further up."
+#| fig-height: 5.4
+#| results: asis
+if (is.null(v2) || is.null(res$baselines)) missing_result("v2") else plot_pareto(v2, pts)
+```
+
+**How to read the plot.** Each gray point is one allocation of the `r fmt_m(budget, 1)` budget evaluated during the V2 search. The horizontal axis is expected annual loss and the vertical axis is TVaR95, so lower-left is better on both. The navy step line is the Pareto front: allocations that no other allocation beats on both measures at once. The colored markers are the recommendation and the comparison methods.
+
+**What the plot tells you.** At a fixed budget there is no trade-off. The front collapses to `r safe(if (nrow(v2f) == 1) "a single allocation" else paste(nrow(v2f), "allocations"))`, with expected loss `r safe(fmt_m(min(v2f$ale) * 1e6, 3))` and TVaR95 `r safe(fmt_m(min(v2f$tvar) * 1e6, 2))`, beside the V1 recommendation. The gray cloud is almost a straight rising line: ransomware drives both measures, so cutting average loss also cuts worst-year loss. The real trade-off is between spend and worst-year loss, which V3 maps.
+
+## V3: the board frontier
+
+V3 lets the budget vary from zero to `r fmt_m(cfg$variants$v3_frontier$budget_max, 0)` and traces the lowest TVaR95 the firm can buy at each spend level.
+
+```{r}
+#| label: fig-v3-frontier
+#| fig-cap: "Board frontier (V3): the lowest TVaR95 found at each level of annual control spend, with the appetite line, the three budget points and the knee."
+#| fig-alt: "A falling step line from the zero-spend TVaR95 at the left down to the lowest worst-year loss at 5 million dollars of spend. A dashed amber appetite line at 10 million crosses the curve at low spend. Open circles mark 1.5, 3 and 5 million dollars and an amber diamond marks the knee."
+#| fig-height: 5.6
+#| results: asis
+if (is.null(v3)) missing_result("v3") else plot_board_frontier(v3$frontier, app, zero_tvar = res$calibration$tvar)
+```
+
+**How to read the plot.** The horizontal axis is annual spend on new controls and the vertical axis is TVaR95, the average loss in the worst 1-in-20 years. The navy step line is the best result found at each spend level: no allocation in the search did better for the same money. The dashed amber line is the board's `r fmt_m(app, 0)` appetite. Circles mark three budget levels; the diamond is the knee, where returns start to fall off.
+
+**What the plot tells you.** Spending `r safe(fmt_m(tg$spend[1] * 1e6, 1))` brings TVaR95 to `r safe(fmt_m(tg$tvar[1] * 1e6, 1))`; `r safe(fmt_m(tg$spend[2] * 1e6, 1))` brings it to `r safe(fmt_m(tg$tvar[2] * 1e6, 1))`, and `r safe(fmt_m(tg$spend[3] * 1e6, 1))` to `r safe(fmt_m(tg$tvar[3] * 1e6, 1))`. The cheapest point inside the appetite costs `r safe(fmt_m(first_within$spend * 1e6, 2))`, well under the approved budget. The knee sits at `r safe(fmt_m(kn$spend * 1e6, 2))`, with TVaR95 of `r safe(fmt_m(kn$tvar * 1e6, 1))`. Beyond it each extra million buys less protection: the first `r safe(fmt_m(tg$spend[1] * 1e6, 1))` removes `r safe(fmt_m(res$calibration$tvar - tg$tvar[1] * 1e6, 1))` of worst-year loss, while the step from `r safe(fmt_m(tg$spend[2] * 1e6, 0))` to `r safe(fmt_m(tg$spend[3] * 1e6, 0))` removes `r safe(fmt_m((tg$tvar[2] - tg$tvar[3]) * 1e6, 1))`.
+
+```{r}
+#| label: fig-v3-mix
+#| fig-cap: "Allocation mix along the frontier: how the best allocation changes as total spend rises."
+#| fig-alt: "Horizontal stacked bars, one per frontier point from low to high spend. Each bar is split into colored segments for the six levers; the bars lengthen with spend and the mix shifts as more levers are funded."
+#| fig-height: 5.6
+#| results: asis
+if (is.null(v3)) missing_result("v3") else plot_allocation_mix(v3$frontier, cfg)
+```
+
+```{r}
+#| include: false
+mix_lo <- safe({ f <- fr[fr$spend > 0.05, ]; f[which.min(abs(f$spend - min(f$spend))), ] })
+mix_shares <- function(row) {
+  lv <- active_levers(cfg); a <- unlist(row[paste0("alloc_", lv)]); names(a) <- lv
+  top_levers_text(a * 1e6, cfg, 2)
+}
+```
+
+**How to read the plot.** Each bar is one allocation on the frontier, ordered from the lowest spend at the bottom to the highest at the top. The label gives its total spend and the TVaR95 it achieves. Each colored segment is the amount on one lever, so a segment's length is that lever's spend and the bar's length is the total.
+
+**What the plot tells you.** From about $1M upward, privileged access and hardening form the core of every frontier allocation; both cut ransomware and breach frequency. As spend rises, resilience, patching and logging take a growing share. Diminishing returns make the first dollars on each lever the most valuable. The frontier is a sequence of different allocations, not one allocation scaled up, so a board that moves to a larger budget should expect the mix to change.
+
+## Comparison with simpler methods
+
+```{r}
+#| label: tbl-methods
+#| tbl-cap: "Fixed-budget comparison: the best allocation each method found, scored on the same simulated years."
+#| results: asis
+if (is.null(res$baselines) || is.null(res$v1)) missing_result("baselines") else {
+  mt <- methods_table_data(res)
+  gt_house(mt) |>
+    gt::fmt_currency(c(ale, tvar), decimals = 3, pattern = "{x}M") |>
+    gt::fmt_percent(excess, decimals = 1) |>
+    gt::cols_label(method = "Method", runs = "Seeds", ale = "Expected annual loss", tvar = "TVaR95",
+                   excess = "Excess expected loss")
+}
+```
+
+```{r}
+#| include: false
+mt <- safe(methods_table_data(res))
+ex <- function(m) safe(mt$excess[mt$method == m])
+```
+
+**How to read the table.** Each row is one way of choosing an allocation of the `r fmt_m(budget, 1)` budget. Searches with several random seeds report the median, over seeds, of each seed's best allocation. All are scored on the same simulated years. *Excess expected loss* is how much higher the method's expected annual loss is than the best in the table. A small number here can still be real money once multiplied over several years.
+
+**What the table tells you.** Bayesian optimization with expected improvement found the lowest expected loss of any method. Random search ends `r safe(fmt_pct(ex("Random search"), 1))` higher and space filling `r safe(fmt_pct(ex("Space filling"), 1))` higher, with the same number of runs. The equal split leaves `r safe(fmt_pct(ex("Equal split"), 1))` excess and the insurer checklist `r safe(fmt_pct(ex("Insurer checklist"), 1))`. Measured against the whole `r fmt_m(budget, 0)` budget, every gap is small: allocation matters much less than the decision to spend and how much.
+
+## Ground truth and search efficiency
+
+To test whether the optimizer finds the true best allocation, the problem was cut to three levers (`r paste(lab_lower(lever_labels(cfg, unlist(cfg$ground_truth$levers))), collapse = ", ")`). Every allocation on a `r fmt_pct(cfg$ground_truth$grid_step_share)` grid was simulated, `r safe(gtr$grid$n_points)` points in all. Bayesian optimization, random search and space filling then each ran `r cfg$ground_truth$n_seeds` times with `r cfg$ground_truth$n_evals` simulator runs.
+
+```{r}
+#| label: fig-convergence
+#| fig-cap: "Convergence: excess expected loss of the best allocation found so far, by number of simulator runs (median line, band from best to worst seed)."
+#| fig-alt: "Two panels on a log scale. In the three-lever panel the Bayesian optimization line drops below random search and space filling within a few runs and keeps falling. In the six-lever panel the same ordering holds, with wider bands."
+#| fig-height: 7
+#| results: asis
+if (is.null(eff)) missing_result("efficiency") else plot_convergence(eff)
+```
+
+```{r}
+#| include: false
+rc <- safe(eff$reduced)
+med_at <- function(m, e) safe(stats::median(rc$regret_ale[rc$method == m & rc$eval == e]))
+emax <- safe(max(rc$eval))
+```
+
+**How to read the plot.** The horizontal axis counts simulator runs and the vertical axis is the excess expected loss of the best allocation found so far, on a log scale, so each gridline is ten times smaller. Lines are medians across seeds and shaded bands span the best to the worst seed. The top panel measures against the exact grid optimum; the bottom panel uses the best six-lever allocation any method found.
+
+**What the plot tells you.** With three levers, the median Bayesian optimization run ends slightly *better* than the best grid point (`r safe(fmt_pct(med_at("bo_ei", emax), 3))`), because it searches between grid points. Random search ends `r safe(fmt_pct(med_at("random_search", emax), 3))` above it. With six levers the gap is wider: after 120 runs the median random-search run is `r safe(fmt_pct(stats::median(eff$full$regret_ale[eff$full$method == "random_search" & eff$full$eval == 120]), 1))` above the best allocation found. Bayesian optimization beats random search, so the plan's stop point did not trigger.
+
+```{r}
+#| label: tbl-ground-truth
+#| tbl-cap: "Three-lever ground truth: excess expected loss and speed of each method against the exact grid optimum."
+#| results: asis
+if (is.null(eff) || is.null(gtr)) missing_result("efficiency") else ground_truth_comparison(eff, gtr)
+```
+
+```{r}
+#| include: false
+w01 <- safe(eff$within_01)
+w01_med <- function(m) safe(stats::median(w01$evals[w01$method == m], na.rm = TRUE))
+gt_opt <- safe(gtr$grid$optimum_alloc)
+```
+
+**How to read the table.** Each row is one search method on the three-lever problem. The first three columns give the median excess expected loss of its best allocation after 10, 20 and `r emax` runs. The speed columns give the median number of runs needed to come within 1% and 0.1% of the exact optimum, and the share of seeds that ever reached 0.1%. The optimum puts `r safe(paste(sprintf("%s on %s", fmt_m(gt_opt, 2), lab_lower(lever_labels(cfg, names(gt_opt)))), collapse = ", "))`.
+
+**What the table tells you.** Every method gets within 1% almost immediately, because the whole three-lever grid spans only `r safe(fmt_pct(diff(range(gtr$grid$grid$ale)) / min(gtr$grid$grid$ale), 1))` in expected loss. To reach 0.1%, Bayesian optimization needs a median of `r safe(w01_med("bo_ei"))` runs, against `r safe(w01_med("random_search"))` for random search and `r safe(w01_med("space_filling"))` for space filling. Its edge on this easy problem is reliability, not speed: every seed reaches 0.1% and keeps improving past it.
+
+```{r}
+#| include: false
+hv2 <- safe(hv_final(eff$v2_hv)); hv3 <- safe(hv_final(eff$v3_hv))
+hv_txt <- function(h) safe(sprintf("ParEGO %.3f against SMS-EGO %.3f", h$hv[h$method == "parego"], h$hv[h$method == "smsego"]))
+```
+
+**Multi-objective methods.** Hypervolume measures how much of the objective space a front dominates; bigger is better. The reference point is 1.1 times the worst value seen. The median final hypervolume was `r hv_txt(hv2)` for V2, and `r hv_txt(hv3)` for V3. With `r cfg$production$multi$parego_seeds` and `r cfg$production$multi$smsego_seeds` seeds, small differences between the two methods are within seed-to-seed noise.

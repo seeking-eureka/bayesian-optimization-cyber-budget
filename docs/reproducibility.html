@@ -1,0 +1,3412 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Reproducibility – Spending to the Frontier</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./robustness.html" rel="prev">
+<link href="./assets/images/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0a1cf115e0fde48a76e3fdac923ac010.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./reproducibility.html">Reproducibility</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./assets/images/logo.svg" alt="Seeking Eureka" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./assets/images/logo.svg" alt="Seeking Eureka" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./optimization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Optimization</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Robustness</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproducibility.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Reproducibility</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#quick-start" id="toc-quick-start" class="nav-link active" data-scroll-target="#quick-start">Quick start</a></li>
+  <li><a href="#environment" id="toc-environment" class="nav-link" data-scroll-target="#environment">Environment</a></li>
+  <li><a href="#pipeline" id="toc-pipeline" class="nav-link" data-scroll-target="#pipeline">Pipeline</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#parameters" id="toc-parameters" class="nav-link" data-scroll-target="#parameters">Parameters and seeds</a></li>
+  <li><a href="#tests" id="toc-tests" class="nav-link" data-scroll-target="#tests">Tests</a></li>
+  <li><a href="#caching" id="toc-caching" class="nav-link" data-scroll-target="#caching">Caching</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Known limitations</a>
+  <ul class="collapse">
+  <li><a href="#repro-limits" id="toc-repro-limits" class="nav-link" data-scroll-target="#repro-limits">Limits of reproducibility</a></li>
+  <li><a href="#sec-limitations" id="toc-sec-limitations" class="nav-link" data-scroll-target="#sec-limitations">Model limitations</a></li>
+  </ul></li>
+  <li><a href="#licenses" id="toc-licenses" class="nav-link" data-scroll-target="#licenses">Licenses</a></li>
+  <li><a href="#session-info" id="toc-session-info" class="nav-link" data-scroll-target="#session-info">Session information</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Reproducibility</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Spending to the Frontier: how to rerun the analysis and where the results can mislead</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Every number on this site is computed from three versioned inputs: the assumptions register (<code>data/assumptions_register.csv</code>), the study configuration (<code>config/study.yml</code>) and the bibliography (<code>references.bib</code>). Nothing is downloaded during a render. The pipeline writes its results to <code>cache/</code>, and the pages only read them, so rendering the same commit with the same package versions and the same cache gives the same results. This page explains how to rebuild the site, records the environment it was built in, and states where the results can mislead.</p>
+<section id="quick-start" class="level2">
+<h2 class="anchored" data-anchor-id="quick-start">Quick start</h2>
+<p>The code and data are in the GitHub repository <a href="https://github.com/seeking-eureka/bayesian-optimization-cyber-budget">seeking-eureka/bayesian-optimization-cyber-budget</a>. To rebuild everything from a clean copy:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/seeking-eureka/bayesian-optimization-cyber-budget</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> bayesian-optimization-cyber-budget</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'renv::restore()'</span>   <span class="co"># once: install the package versions pinned in renv.lock</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run_all.R      <span class="co"># simulations and optimization runs, written to cache/</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> _freeze <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The rendered site is written to <code>docs/</code>. <code>scripts/run_all.R</code> runs every pipeline step in order (see <a href="#pipeline">Pipeline</a>). <code>Rscript scripts/run_all.R --quick</code> runs a small version of every step in about a minute and writes to <code>cache/quick/</code>; render against it with <code>SF_CACHE_DIR=cache/quick quarto render</code>.</p>
+</section>
+<section id="environment" class="level2">
+<h2 class="anchored" data-anchor-id="environment">Environment</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div id="ddmpacqehq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ddmpacqehq table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ddmpacqehq thead, #ddmpacqehq tbody, #ddmpacqehq tfoot, #ddmpacqehq tr, #ddmpacqehq td, #ddmpacqehq th {
+  border-style: none;
+}
+
+#ddmpacqehq p {
+  margin: 0;
+  padding: 0;
+}
+
+#ddmpacqehq .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 13px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D5DAE1;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D5DAE1;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ddmpacqehq .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ddmpacqehq .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ddmpacqehq .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ddmpacqehq .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ddmpacqehq .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ddmpacqehq .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ddmpacqehq .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ddmpacqehq .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ddmpacqehq .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ddmpacqehq .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ddmpacqehq .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ddmpacqehq .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ddmpacqehq .gt_row {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ddmpacqehq .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ddmpacqehq .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ddmpacqehq .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ddmpacqehq .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ddmpacqehq .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ddmpacqehq .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ddmpacqehq .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ddmpacqehq .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_striped {
+  background-color: #F7F8FA;
+}
+
+#ddmpacqehq .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ddmpacqehq .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ddmpacqehq .gt_left {
+  text-align: left;
+}
+
+#ddmpacqehq .gt_center {
+  text-align: center;
+}
+
+#ddmpacqehq .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ddmpacqehq .gt_font_normal {
+  font-weight: normal;
+}
+
+#ddmpacqehq .gt_font_bold {
+  font-weight: bold;
+}
+
+#ddmpacqehq .gt_font_italic {
+  font-style: italic;
+}
+
+#ddmpacqehq .gt_super {
+  font-size: 65%;
+}
+
+#ddmpacqehq .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ddmpacqehq .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ddmpacqehq .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ddmpacqehq .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ddmpacqehq .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ddmpacqehq .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ddmpacqehq .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ddmpacqehq .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ddmpacqehq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Item" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Item</th>
+<th id="Value" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Value</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">R</td>
+<td class="gt_row gt_left" headers="Value">R version 4.5.2 (2025-10-31)</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Item">Platform</td>
+<td class="gt_row gt_left gt_striped" headers="Value">aarch64-apple-darwin20</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">Quarto</td>
+<td class="gt_row gt_left" headers="Value">1.8.26</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Item">Packages</td>
+<td class="gt_row gt_left gt_striped" headers="Value">In sync with renv.lock</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">mlr3mbo</td>
+<td class="gt_row gt_left" headers="Value">1.3.0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Item">bbotk</td>
+<td class="gt_row gt_left gt_striped" headers="Value">1.13.1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">DiceKriging</td>
+<td class="gt_row gt_left" headers="Value">1.6.1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Item">ranger</td>
+<td class="gt_row gt_left gt_striped" headers="Value">0.18.0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">ggplot2</td>
+<td class="gt_row gt_left" headers="Value">4.0.4</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>How to read the table</strong> <br> Each row is one piece of software this page was built with and its version. The “Packages” row says whether the installed R packages match the versions pinned in <code>renv.lock</code>. The named packages are those the results depend on most: the Bayesian optimization framework, its optimization core, the Gaussian process surrogate, the random-forest surrogate used as a check, and the plotting package.</p>
+<p><strong>What the table tells you</strong> <br> If your versions match these and the packages are in sync, rebuilding the project should give the same numbers. If they differ, small differences in the results may come from the software rather than the analysis. The Gaussian process fit is the most version-sensitive step, because its internal optimizer can settle on slightly different settings and so propose different allocations.</p>
+</section>
+<section id="pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="pipeline">Pipeline</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 46%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Script</th>
+<th style="text-align: left;">What it does</th>
+<th style="text-align: left;">Main outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>R/_setup.R</code></td>
+<td style="text-align: left;">Loads packages, sources <code>R/01</code> to <code>R/11</code>, reads the configuration and register, validates the register</td>
+<td style="text-align: left;"><code>cfg</code>, <code>reg</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>R/01_assumptions.R</code></td>
+<td style="text-align: left;">Register reader, validator, parameter draws, lever lists</td>
+<td style="text-align: left;"><code>param()</code>, <code>draw_parameters()</code>, <code>active_levers()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>R/02_loss_model.R</code></td>
+<td style="text-align: left;">Spliced severity, common random numbers, event counts, scenario losses</td>
+<td style="text-align: left;"><code>make_crn()</code>, <code>simulate_scenario()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>R/03_response_curves.R</code></td>
+<td style="text-align: left;">Response curves, effect map, overlaps, allocation-to-multiplier conversion</td>
+<td style="text-align: left;"><code>allocation_to_multipliers()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>R/04_simulator.R</code></td>
+<td style="text-align: left;">One evaluation of an allocation; verification checks</td>
+<td style="text-align: left;"><code>simulate_allocation()</code>, <code>verify_simulator()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>R/05_optimize.R</code></td>
+<td style="text-align: left;">Search spaces, objectives, V1/V2/V3 Bayesian optimization, finalists, frontier</td>
+<td style="text-align: left;"><code>run_bo_single()</code>, <code>run_bo_multi()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>R/06_baselines.R</code></td>
+<td style="text-align: left;">Comparison methods, ground-truth grid, regret and hypervolume</td>
+<td style="text-align: left;"><code>baseline_*()</code>, <code>ground_truth_frontier()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>R/07_robustness.R</code></td>
+<td style="text-align: left;">Parameter draws, stress tests, tornado, identity case</td>
+<td style="text-align: left;"><code>frontier_under_draws()</code>, <code>tornado_swings()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>R/08_figures.R</code>, <code>R/11_report.R</code></td>
+<td style="text-align: left;">Figures, tables and summaries for the pages</td>
+<td style="text-align: left;">Plots and tables</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>R/09_cache.R</code>, <code>R/10_parallel.R</code></td>
+<td style="text-align: left;">Result cache with input hashes; socket-cluster parallel map</td>
+<td style="text-align: left;"><code>save_result()</code>, <code>par_map()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>scripts/run_all.R</code></td>
+<td style="text-align: left;">Runs every pipeline step in order, skipping fresh cached results</td>
+<td style="text-align: left;"><code>cache/*.rds</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each page sources <code>R/_setup.R</code> in a hidden first chunk and reads results with <code>load_result()</code>. No page runs the optimizer.</p>
+<div class="cell">
+<div id="tbl-runtimes" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-runtimes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Pipeline steps: measured wall-clock runtime of the production run and when each result was built.
+</figcaption>
+<div aria-describedby="tbl-runtimes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="lzkfeyskds" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lzkfeyskds table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#lzkfeyskds thead, #lzkfeyskds tbody, #lzkfeyskds tfoot, #lzkfeyskds tr, #lzkfeyskds td, #lzkfeyskds th {
+  border-style: none;
+}
+
+#lzkfeyskds p {
+  margin: 0;
+  padding: 0;
+}
+
+#lzkfeyskds .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 13px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D5DAE1;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D5DAE1;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#lzkfeyskds .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#lzkfeyskds .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#lzkfeyskds .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#lzkfeyskds .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#lzkfeyskds .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#lzkfeyskds .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#lzkfeyskds .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#lzkfeyskds .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#lzkfeyskds .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#lzkfeyskds .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#lzkfeyskds .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#lzkfeyskds .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#lzkfeyskds .gt_row {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#lzkfeyskds .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lzkfeyskds .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#lzkfeyskds .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#lzkfeyskds .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#lzkfeyskds .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lzkfeyskds .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#lzkfeyskds .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lzkfeyskds .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_striped {
+  background-color: #F7F8FA;
+}
+
+#lzkfeyskds .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lzkfeyskds .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lzkfeyskds .gt_left {
+  text-align: left;
+}
+
+#lzkfeyskds .gt_center {
+  text-align: center;
+}
+
+#lzkfeyskds .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#lzkfeyskds .gt_font_normal {
+  font-weight: normal;
+}
+
+#lzkfeyskds .gt_font_bold {
+  font-weight: bold;
+}
+
+#lzkfeyskds .gt_font_italic {
+  font-style: italic;
+}
+
+#lzkfeyskds .gt_super {
+  font-size: 65%;
+}
+
+#lzkfeyskds .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#lzkfeyskds .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#lzkfeyskds .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#lzkfeyskds .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#lzkfeyskds .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#lzkfeyskds .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#lzkfeyskds .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#lzkfeyskds .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#lzkfeyskds div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Step" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Step</th>
+<th id="Runtime" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Runtime (minutes)</th>
+<th id="Built" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Built</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Step">calibration</td>
+<td class="gt_row gt_right" headers="Runtime">0.0</td>
+<td class="gt_row gt_right" headers="Built">2026-11-30 18:12</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Step">verification</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">0.2</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:13</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Step">surrogate_demo</td>
+<td class="gt_row gt_right" headers="Runtime">0.2</td>
+<td class="gt_row gt_right" headers="Built">2026-11-30 18:13</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Step">v1</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">1.8</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:15</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Step">v2</td>
+<td class="gt_row gt_right" headers="Runtime">2.9</td>
+<td class="gt_row gt_right" headers="Built">2026-11-30 18:17</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Step">v3</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">3.1</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:21</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Step">finalists</td>
+<td class="gt_row gt_right" headers="Runtime">0.2</td>
+<td class="gt_row gt_right" headers="Built">2026-11-30 18:21</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Step">baselines</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">0.8</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:22</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Step">ground_truth</td>
+<td class="gt_row gt_right" headers="Runtime">1.8</td>
+<td class="gt_row gt_right" headers="Built">2026-11-30 18:23</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Step">efficiency</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">0.0</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:23</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Step">robustness</td>
+<td class="gt_row gt_right" headers="Runtime">4.5</td>
+<td class="gt_row gt_right" headers="Built">2026-11-30 18:28</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Step">identity</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">17.6</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:48</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table</strong> <br> Each row is one step of <code>scripts/run_all.R</code>, in the order it runs. <em>Runtime</em> is the measured wall-clock time of the production run on 12 cores, with up to eight parallel workers. <em>Built</em> is when the cached result was written. Steps run in sequence because later steps read earlier results: the finalists need V1, and the robustness tests need the finalists and the frontier.</p>
+<p><strong>What the table tells you</strong> <br> The full pipeline took 33 minutes. The robustness step is the longest because it re-runs the optimizer in every parameter draw, so most of a rebuild is spent on robustness, not on the main results. A reader who changes only the register’s control effects must rerun every step, because each result records the hashes of the register and configuration it was built from.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>There are no external data files. The register’s values are taken from published studies cited in <code>references.bib</code>; the simulated losses are generated by the project’s code from those values. The checksums below identify the exact inputs used in this render. A different checksum means a different file.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="tbpylklpsm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tbpylklpsm table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#tbpylklpsm thead, #tbpylklpsm tbody, #tbpylklpsm tfoot, #tbpylklpsm tr, #tbpylklpsm td, #tbpylklpsm th {
+  border-style: none;
+}
+
+#tbpylklpsm p {
+  margin: 0;
+  padding: 0;
+}
+
+#tbpylklpsm .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 13px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D5DAE1;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D5DAE1;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#tbpylklpsm .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#tbpylklpsm .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#tbpylklpsm .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#tbpylklpsm .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#tbpylklpsm .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#tbpylklpsm .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#tbpylklpsm .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#tbpylklpsm .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#tbpylklpsm .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#tbpylklpsm .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#tbpylklpsm .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#tbpylklpsm .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#tbpylklpsm .gt_row {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#tbpylklpsm .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#tbpylklpsm .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#tbpylklpsm .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#tbpylklpsm .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#tbpylklpsm .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_striped {
+  background-color: #F7F8FA;
+}
+
+#tbpylklpsm .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_left {
+  text-align: left;
+}
+
+#tbpylklpsm .gt_center {
+  text-align: center;
+}
+
+#tbpylklpsm .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#tbpylklpsm .gt_font_normal {
+  font-weight: normal;
+}
+
+#tbpylklpsm .gt_font_bold {
+  font-weight: bold;
+}
+
+#tbpylklpsm .gt_font_italic {
+  font-style: italic;
+}
+
+#tbpylklpsm .gt_super {
+  font-size: 65%;
+}
+
+#tbpylklpsm .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#tbpylklpsm .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#tbpylklpsm .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#tbpylklpsm .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#tbpylklpsm .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#tbpylklpsm .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#tbpylklpsm .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#tbpylklpsm .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#tbpylklpsm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="File" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">File</th>
+<th id="Size-(KB)" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Size (KB)</th>
+<th id="MD5" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">MD5</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">data/assumptions_register.csv</td>
+<td class="gt_row gt_right" headers="Size-(KB)">12.5</td>
+<td class="gt_row gt_left" headers="MD5">52e65b95c3a902ac5fbfbd9e938d4d62</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="File">config/study.yml</td>
+<td class="gt_row gt_right gt_striped" headers="Size-(KB)">3.2</td>
+<td class="gt_row gt_left gt_striped" headers="MD5">a6490e2499cbeb39889b7664fc12e996</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">references.bib</td>
+<td class="gt_row gt_right" headers="Size-(KB)">10.3</td>
+<td class="gt_row gt_left" headers="MD5">eddb4cd7495db413afece10588727db1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>How to read the table</strong> <br> Each row is one input file. The MD5 column is a checksum: a short fingerprint computed from the file’s exact contents, so changing even one character gives a completely different fingerprint. The register holds every model input, the configuration holds the simulation and optimizer settings, and the bibliography holds the sources behind the register’s evidence grades.</p>
+<p><strong>What the table tells you</strong> <br> Anyone rerunning the analysis can compute the same checksums on their copies. If every fingerprint matches, they are working from identical inputs; a mismatch means a file differs, and any difference in results should be traced to that file first. The pipeline makes the same check automatically: each cached result stores hashes of the register and configuration, and a mismatch triggers a rebuild.</p>
+</section>
+<section id="parameters" class="level2">
+<h2 class="anchored" data-anchor-id="parameters">Parameters and seeds</h2>
+<p>All model inputs live in <code>data/assumptions_register.csv</code>, each with a range, an evidence grade and its sources (<a href="./model.html#the-assumptions-register">Model</a>). Simulation, optimizer and robustness settings live in <code>config/study.yml</code>, shown below. Randomness is seeded explicitly from <code>study: seed</code> (20261130):</p>
+<ul>
+<li>The base-case common random numbers use the seed itself. Every allocation is scored on the same 400,000 simulated years.</li>
+<li>Optimizer replicate <em>k</em> uses seed + <em>k</em>. Finalist re-scoring uses seed + 1,000 + <em>k</em>. Robustness draws use seed + 500 (main) and seed + 700 (widened ranges), and the V1 re-run in draw <em>i</em> uses that offset + <em>i</em>.</li>
+<li>Each run seeds itself with <code>withr::with_seed()</code>, so results do not depend on the number of cores or the order in which parallel workers finish.</li>
+</ul>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>config/study.yml
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Study configuration: simulation, optimization and robustness settings.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Model inputs (frequencies, severities, control effects) live in</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># data/assumptions_register.csv, not here.</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">study</span><span class="kw">:</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Spending to the Frontier"</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">"1.0.0"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">seed</span><span class="kw">:</span><span class="at"> </span><span class="dv">20261130</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">scenarios</span><span class="kw">:</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">RAN</span><span class="kw">:</span><span class="at"> </span><span class="st">"Ransomware"</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">BEC</span><span class="kw">:</span><span class="at"> </span><span class="st">"Business email compromise and funds-transfer fraud"</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">DB</span><span class="kw">:</span><span class="at">  </span><span class="st">"Data breach involving sensitive records"</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">TP</span><span class="kw">:</span><span class="at">  </span><span class="st">"Third-party or supplier compromise"</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">levers</span><span class="kw">:</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">HARD</span><span class="kw">:</span><span class="at">  </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Configuration hardening"</span><span class="kw">,</span><span class="at">          </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active </span><span class="kw">}</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">PAM</span><span class="kw">:</span><span class="at">   </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Privileged access management"</span><span class="kw">,</span><span class="at">     </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active </span><span class="kw">}</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">EDR</span><span class="kw">:</span><span class="at">   </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"EDR and managed response"</span><span class="kw">,</span><span class="at">         </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active </span><span class="kw">}</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">LOG</span><span class="kw">:</span><span class="at">   </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Logging, monitoring and SOC"</span><span class="kw">,</span><span class="at">      </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active </span><span class="kw">}</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">PATCH</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Patch velocity"</span><span class="kw">,</span><span class="at">                   </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active </span><span class="kw">}</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">RES</span><span class="kw">:</span><span class="at">   </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Resilience: backups and IR"</span><span class="kw">,</span><span class="at">       </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active </span><span class="kw">}</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ID</span><span class="kw">:</span><span class="at">    </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Identity and MFA"</span><span class="kw">,</span><span class="at">                 </span><span class="fu">status</span><span class="kw">:</span><span class="at"> candidate </span><span class="kw">}</span><span class="co">  # sensitivity case only</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">TRAIN</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Phishing training"</span><span class="kw">,</span><span class="at">                </span><span class="fu">status</span><span class="kw">:</span><span class="at"> excluded </span><span class="kw">}</span><span class="co">   # teaching point only</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">simulation</span><span class="kw">:</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_years</span><span class="kw">:</span><span class="at"> </span><span class="dv">400000</span><span class="co">           # raised from 20,000: se(TVaR) was 6.6% (zero spend) and 3.7% (equal split) of TVaR at lower counts; limit 3%</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">common_random_numbers</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tail_measure</span><span class="kw">:</span><span class="at"> tvar</span><span class="co">        # board tail measure: mean loss in the worst 5% of years</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tail_quantile</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.95</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_batches</span><span class="kw">:</span><span class="at"> </span><span class="dv">20</span><span class="co">             # batch means for Monte Carlo standard errors</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">max_tail_se_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.03</span><span class="co">   # raise n_years if se(TVaR) exceeds 3% of TVaR</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sev_pool_buffer</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.10</span><span class="co">     # extra severity uniforms beyond zero-spend counts</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="fu">optimization</span><span class="kw">:</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_init</span><span class="kw">:</span><span class="at"> </span><span class="dv">24</span><span class="co">                # Latin hypercube initial design (about 4 per lever)</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">120</span><span class="co">              # total simulator runs per optimizer run</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">surrogate</span><span class="kw">:</span><span class="at"> </span><span class="st">"gp_noisy"</span><span class="co">     # GP, Matern 5/2, nugget estimated; check: random forest</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_single</span><span class="kw">:</span><span class="at"> </span><span class="st">"ei"</span><span class="co">          # comparison: "cb"</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_multi</span><span class="kw">:</span><span class="at"> </span><span class="st">"parego"</span><span class="co">       # comparison: "smsego"</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cb_lambda</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_batch_size</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">10000</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stop_no_improve</span><span class="kw">:</span><span class="at"> </span><span class="dv">20</span><span class="co">       # V1 only</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">finalist_top</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">finalist_repeats</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="fu">variants</span><span class="kw">:</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v1_single</span><span class="kw">:</span><span class="at">   </span><span class="kw">{</span><span class="at"> </span><span class="fu">objectives</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">tcor</span><span class="kw">],</span><span class="at">       </span><span class="fu">budget</span><span class="kw">:</span><span class="at"> fixed </span><span class="kw">}</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v2_two_obj</span><span class="kw">:</span><span class="at">  </span><span class="kw">{</span><span class="at"> </span><span class="fu">objectives</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ale</span><span class="kw">,</span><span class="at"> tvar</span><span class="kw">],</span><span class="at">  </span><span class="fu">budget</span><span class="kw">:</span><span class="at"> fixed </span><span class="kw">}</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v3_frontier</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">objectives</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">spend</span><span class="kw">,</span><span class="at"> tvar</span><span class="kw">],</span><span class="at"> </span><span class="fu">budget</span><span class="kw">:</span><span class="at"> variable</span><span class="kw">,</span><span class="at"> </span><span class="fu">budget_max</span><span class="kw">:</span><span class="at"> </span><span class="dv">5000000</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">frontier_targets</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">1500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">3000000</span><span class="kw">,</span><span class="at"> </span><span class="dv">5000000</span><span class="kw">]</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="co"># Production seeds (reduced from the plan to keep the total near 8,500 runs)</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="fu">production</span><span class="kw">:</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v1</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">ei_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span><span class="kw">,</span><span class="at"> </span><span class="fu">cb_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="kw">,</span><span class="at"> </span><span class="fu">rf_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">multi</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">parego_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="kw">,</span><span class="at"> </span><span class="fu">smsego_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="fu">baselines</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">equal_split</span><span class="kw">,</span><span class="at"> insurer_checklist</span><span class="kw">,</span><span class="at"> random_search</span><span class="kw">,</span><span class="at"> space_filling</span><span class="kw">]</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="fu">baselines_spec</span><span class="kw">:</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">insurer_checklist</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">EDR</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.25</span><span class="kw">,</span><span class="at"> </span><span class="fu">PAM</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.20</span><span class="kw">,</span><span class="at"> </span><span class="fu">RES</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.20</span><span class="kw">,</span><span class="at"> </span><span class="fu">PATCH</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.15</span><span class="kw">,</span><span class="at"> </span><span class="fu">HARD</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.10</span><span class="kw">,</span><span class="at"> </span><span class="fu">LOG</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.10</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="fu">ground_truth</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">levers</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">HARD</span><span class="kw">,</span><span class="at"> EDR</span><span class="kw">,</span><span class="at"> RES</span><span class="kw">],</span><span class="at"> </span><span class="fu">grid_step_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.01</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">40</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_init</span><span class="kw">:</span><span class="at"> </span><span class="dv">8</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="fu">robustness</span><span class="kw">:</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_effect_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">25</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_widen_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_evals_per_draw</span><span class="kw">:</span><span class="at"> </span><span class="dv">60</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">shrink_associational</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.5</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">widen_factor</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.5</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">budgets</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">1500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">3000000</span><span class="kw">,</span><span class="at"> </span><span class="dv">5000000</span><span class="kw">]</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tail_models</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">lognormal</span><span class="kw">,</span><span class="at"> lognormal_gpd</span><span class="kw">]</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">regret_tolerance</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.05</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stable_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.80</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">conditional_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.50</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tornado_top</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="fu">quick</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">n_years</span><span class="kw">:</span><span class="at"> </span><span class="dv">2000</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_init</span><span class="kw">:</span><span class="at"> </span><span class="dv">8</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">20</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_effect_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_widen_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span><span class="kw">,</span><span class="at"> </span><span class="fu">gt_n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">12</span><span class="at"> </span><span class="kw">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="tests" class="level2">
+<h2 class="anchored" data-anchor-id="tests">Tests</h2>
+<p>Core functions are covered by <code>testthat</code> tests in <code>tests/testthat/</code>. Run them with <code>Rscript tests/testthat.R</code>.</p>
+<div class="cell">
+<div id="tbl-tests" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Test files and what they cover.
+</figcaption>
+<div aria-describedby="tbl-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="iswrrorilx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#iswrrorilx table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#iswrrorilx thead, #iswrrorilx tbody, #iswrrorilx tfoot, #iswrrorilx tr, #iswrrorilx td, #iswrrorilx th {
+  border-style: none;
+}
+
+#iswrrorilx p {
+  margin: 0;
+  padding: 0;
+}
+
+#iswrrorilx .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 13px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D5DAE1;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D5DAE1;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#iswrrorilx .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#iswrrorilx .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#iswrrorilx .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#iswrrorilx .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#iswrrorilx .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#iswrrorilx .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#iswrrorilx .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#iswrrorilx .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#iswrrorilx .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#iswrrorilx .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#iswrrorilx .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#iswrrorilx .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#iswrrorilx .gt_row {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#iswrrorilx .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iswrrorilx .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#iswrrorilx .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#iswrrorilx .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#iswrrorilx .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iswrrorilx .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#iswrrorilx .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iswrrorilx .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_striped {
+  background-color: #F7F8FA;
+}
+
+#iswrrorilx .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iswrrorilx .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iswrrorilx .gt_left {
+  text-align: left;
+}
+
+#iswrrorilx .gt_center {
+  text-align: center;
+}
+
+#iswrrorilx .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#iswrrorilx .gt_font_normal {
+  font-weight: normal;
+}
+
+#iswrrorilx .gt_font_bold {
+  font-weight: bold;
+}
+
+#iswrrorilx .gt_font_italic {
+  font-style: italic;
+}
+
+#iswrrorilx .gt_super {
+  font-size: 65%;
+}
+
+#iswrrorilx .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#iswrrorilx .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#iswrrorilx .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#iswrrorilx .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#iswrrorilx .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#iswrrorilx .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#iswrrorilx .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#iswrrorilx .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#iswrrorilx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 8%">
+<col>
+</colgroup>
+<thead>
+<tr class="gt_col_headings header">
+<th id="File" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">File</th>
+<th id="Tests" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Tests</th>
+<th id="Covers" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Covers</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">test-assumptions.R</td>
+<td class="gt_row gt_right" headers="Tests">3</td>
+<td class="gt_row gt_left" headers="Covers">Register loads and validates; unknown IDs rejected; draws stay within ranges</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="File">test-cache.R</td>
+<td class="gt_row gt_right gt_striped" headers="Tests">1</td>
+<td class="gt_row gt_left gt_striped" headers="Covers">Saving, loading and stale detection</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">test-loss-model.R</td>
+<td class="gt_row gt_right" headers="Tests">5</td>
+<td class="gt_row gt_left" headers="Covers">Severity continuity at the splice, monotonicity and cap; lognormal option; count monotonicity under common random numbers; ransomware frequency adjustment; agreement with a direct simulation</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="File">test-response.R</td>
+<td class="gt_row gt_right gt_striped" headers="Tests">4</td>
+<td class="gt_row gt_left gt_striped" headers="Covers">Response-curve properties; overlaps only when both levers are present; effect map; multipliers bounded and never rising with spend</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">test-simulator.R</td>
+<td class="gt_row gt_right" headers="Tests">5</td>
+<td class="gt_row gt_left" headers="Covers">Zero spend matches the baseline; each scenario affected only by its own levers; candidate levers inert; output structure; runtime</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="File">test-search-space.R</td>
+<td class="gt_row gt_right gt_striped" headers="Tests">4</td>
+<td class="gt_row gt_left gt_striped" headers="Covers">Repair sums to the budget, respects the cap and is deterministic; variable-budget scaling; Pareto front</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">test-optimize.R</td>
+<td class="gt_row gt_right" headers="Tests">1</td>
+<td class="gt_row gt_left" headers="Covers">Quick V1 and V2 runs return the documented structure</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="File">test-robustness.R</td>
+<td class="gt_row gt_right gt_striped" headers="Tests">5</td>
+<td class="gt_row gt_left gt_striped" headers="Covers">Draws, shrink and widen change only their target rows; verdict thresholds; regret</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">test-figures.R</td>
+<td class="gt_row gt_right" headers="Tests">1</td>
+<td class="gt_row gt_left" headers="Covers">Every figure and table function runs on quick-run results</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table</strong> <br> Each row is one test file. <em>Tests</em> counts the test blocks it contains, and <em>Covers</em> lists what they check. Every block contains one or more expectations. The suite runs in a few minutes, mostly because the runtime test simulates 400,000 years and the optimizer test fits small Gaussian processes. The figure tests need the quick cache from <code>Rscript scripts/run_all.R --quick</code>.</p>
+<p><strong>What the table tells you</strong> <br> The tests encode the plan’s specification: if a formula, the effect map or the common-random-number design changes, a test fails before any result is published. They check the code, not the inputs. A wrong register value passes every test, which is why the register is published in full with its evidence grades on the <a href="./model.html#the-assumptions-register">Model</a> page.</p>
+</section>
+<section id="caching" class="level2">
+<h2 class="anchored" data-anchor-id="caching">Caching</h2>
+<ul>
+<li><strong>Result cache (<code>cache/*.rds</code>).</strong> <code>scripts/run_all.R</code> writes one file per pipeline step, with the MD5 hashes of the register and configuration, the build time, the runtime and key package versions. A step is skipped when its file exists and the hashes match. Once a step is rebuilt, every later step is rebuilt too. Force a full rebuild with <code>--force</code>. The cache is not in git: it is regenerated by the pipeline.</li>
+<li><strong>Quick cache (<code>cache/quick/</code>).</strong> Written by <code>--quick</code> with small settings, for checking code and layout only. Its numbers are not results.</li>
+<li><strong>Quarto freeze (<code>_freeze/</code>).</strong> <code>_quarto.yml</code> sets <code>freeze: auto</code>, so a full <code>quarto render</code> re-executes a page only when that page’s <code>.qmd</code> file changes. Changes to <code>R/</code> scripts or to the cache do not count. After rerunning the pipeline or editing code, run <code>rm -rf _freeze &amp;&amp; quarto render</code>.</li>
+</ul>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Known limitations</h2>
+<section id="repro-limits" class="level3">
+<h3 class="anchored" data-anchor-id="repro-limits">Limits of reproducibility</h3>
+<ul>
+<li>Bit-for-bit equality is expected only on the same platform and package versions. Floating-point and BLAS differences across machines can change low-order digits. Through the Gaussian process fit, that can steer the optimizer to slightly different allocations with near-identical scores.</li>
+<li>The pipeline runs on a socket cluster of up to eight workers. Each run seeds itself, so the worker count does not change results, but runtimes scale with the cores available.</li>
+<li>Quarto versions affect rendering, not the numbers.</li>
+</ul>
+</section>
+<section id="sec-limitations" class="level3">
+<h3 class="anchored" data-anchor-id="sec-limitations">Model limitations</h3>
+<ol type="1">
+<li><strong>Synthetic firm and inputs.</strong> The firm, its baseline maturity and the control costs are design choices. Results show how the method behaves, not what any real firm should spend.</li>
+<li><strong>Control effects are weakly evidenced.</strong> Most control-effect rows are graded weak, expert or gap. The allocation depends on them directly; the robustness tests show how much, but cannot replace measurement.</li>
+<li><strong>Independent scenarios.</strong> Scenarios are simulated independently within a year. A common driver, such as one intrusion causing both a breach and ransomware, would fatten the tail and raise the value of controls that act on several scenarios.</li>
+<li><strong>Static, one-year view.</strong> Spend buys an immediate, constant effect. Deployment lags, decay and attacker adaptation are not modeled.</li>
+<li><strong>Tail model.</strong> The spliced tail is lighter than a plain lognormal at these inputs (<a href="./model.html#simulator-checks">Model</a>). Worst-year results depend on the tail shape, which is weakly evidenced.</li>
+<li><strong>Reduced production settings.</strong> To keep the runtime manageable, the study used fewer optimizer seeds and robustness draws than the original plan (5 instead of 10 EI seeds; 25 instead of 30 draws). The robustness verdict carries a standard error of several percentage points.</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What would change the conclusions</th>
+<th style="text-align: left;">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Measured control effects much smaller than the register’s</td>
+<td style="text-align: left;">Higher worst-year loss at every budget; the frontier shifts up and the appetite costs more to reach</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Correlated scenarios</td>
+<td style="text-align: left;">Fatter tail; more value from levers acting on several scenarios (logging, resilience)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A ransomware loss median nearer the high end of its range</td>
+<td style="text-align: left;">The largest single swing in worst-year loss (tornado chart)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A lower appetite</td>
+<td style="text-align: left;">More spend needed; the frontier shows the cost directly</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Synthetic assumption</th>
+<th style="text-align: left;">Client data that would replace it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Scenario frequencies (insurance-based, scaled by size)</td>
+<td style="text-align: left;">The firm’s incident history and its insurer’s loss data</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Severity medians and spreads</td>
+<td style="text-align: left;">The firm’s incident costs, business-interruption estimates and claims data</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Control effects and half-effect spend</td>
+<td style="text-align: left;">Structured expert elicitation, vendor pilots, control-testing results</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Current maturity (baselines)</td>
+<td style="text-align: left;">Control assessments, such as endpoint coverage and patch latency</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Use the results</strong> to compare allocations and budgets on a consistent basis, to see which inputs matter most, and to frame the board’s questions. <strong>Do not use them</strong> as loss forecasts, as precise optimal allocations, or as evidence that a control works.</p>
+</section>
+</section>
+<section id="licenses" class="level2">
+<h2 class="anchored" data-anchor-id="licenses">Licenses</h2>
+<p>The code on this site is released under the <a href="./license.html">MIT License</a>. The simulated data are generated by the project’s code from published values and carry the same license. The cited studies keep their own terms; the register quotes summary figures, not their data. Third-party software keeps its own terms:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Terms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">mlr3, mlr3mbo, bbotk, paradox, mlr3learners</td>
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=mlr3mbo">LGPL-3</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DiceKriging</td>
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=DiceKriging">GPL-2 or GPL-3</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ranger</td>
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=ranger">GPL-3</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lhs</td>
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=lhs">GPL-3</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">emoa</td>
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=emoa">GPL-2</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">data.table</td>
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=data.table">MPL-2.0</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ggplot2, gt, withr, testthat</td>
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=ggplot2">MIT</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="session-info" class="level2">
+<h2 class="anchored" data-anchor-id="session-info">Session information</h2>
+<p>The site was built with R and Quarto. The analysis loads <code>ggplot2</code>, <code>mlr3</code>, <code>mlr3mbo</code>, <code>bbotk</code>, <code>paradox</code> and <code>mlr3learners</code>, and also calls <code>DiceKriging</code>, <code>ranger</code>, <code>lhs</code>, <code>emoa</code>, <code>data.table</code>, <code>gt</code>, <code>digest</code>, <code>withr</code>, <code>lgr</code>, <code>yaml</code>, <code>knitr</code>, <code>dplyr</code>, <code>tibble</code>, <code>purrr</code> and <code>sessioninfo</code>. Package versions are pinned in <code>renv.lock</code>; run <code>renv::restore()</code> to install them.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Full R session information
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; ─ Session info ───────────────────────────────────────────────────────────────
+#&gt;  setting  value
+#&gt;  version  R version 4.5.2 (2025-10-31)
+#&gt;  os       macOS Tahoe 26.6.2
+#&gt;  system   aarch64, darwin20
+#&gt;  ui       X11
+#&gt;  language (EN)
+#&gt;  collate  C.UTF-8
+#&gt;  ctype    C.UTF-8
+#&gt;  tz       America/New_York
+#&gt;  date     2026-11-30
+#&gt;  pandoc   3.6.3 @ /Applications/quarto/bin/tools/ (via rmarkdown)
+#&gt;  quarto   1.8.26 @ /usr/local/bin/quarto
+#&gt; 
+#&gt; ─ Packages ───────────────────────────────────────────────────────────────────
+#&gt;  ! package        * version  date (UTC) lib source
+#&gt;  P backports        1.5.0    2024-05-23 [?] CRAN (R 4.5.0)
+#&gt;  P bbotk          * 1.13.1   2026-09-17 [?] CRAN (R 4.5.2)
+#&gt;  P checkmate        2.3.3    2025-08-18 [?] CRAN (R 4.5.0)
+#&gt;  P cli              3.6.6    2026-04-09 [?] CRAN (R 4.5.2)
+#&gt;  P codetools        0.2-20   2024-03-31 [?] CRAN (R 4.5.2)
+#&gt;  P crayon           1.5.3    2024-06-20 [?] CRAN (R 4.5.0)
+#&gt;  P data.table       1.18.6.1 2026-08-24 [?] CRAN (R 4.5.2)
+#&gt;  P DiceKriging      1.6.1    2025-10-21 [?] CRAN (R 4.5.0)
+#&gt;  P digest           0.6.39   2025-11-19 [?] CRAN (R 4.5.2)
+#&gt;  P dplyr            1.2.1    2026-04-03 [?] CRAN (R 4.5.2)
+#&gt;  P emoa             0.5-3    2024-09-06 [?] CRAN (R 4.5.0)
+#&gt;  P evaluate         1.0.5    2025-08-27 [?] CRAN (R 4.5.0)
+#&gt;  P farver           2.1.2    2024-05-13 [?] CRAN (R 4.5.0)
+#&gt;  P fastmap          1.2.0    2024-05-15 [?] CRAN (R 4.5.0)
+#&gt;  P fs               2.1.0    2026-04-18 [?] CRAN (R 4.5.2)
+#&gt;  P future           1.68.0   2025-11-17 [?] CRAN (R 4.5.2)
+#&gt;  P generics         0.1.4    2025-05-09 [?] CRAN (R 4.5.0)
+#&gt;  P ggplot2        * 4.0.4    2026-11-14 [?] CRAN (R 4.5.2)
+#&gt;  P globals          0.18.0   2025-05-08 [?] CRAN (R 4.5.0)
+#&gt;  P glue             1.8.1    2026-04-17 [?] CRAN (R 4.5.2)
+#&gt;  P gt               1.4.0    2026-10-15 [?] CRAN (R 4.5.2)
+#&gt;  P gtable           0.3.6    2024-10-25 [?] CRAN (R 4.5.0)
+#&gt;  P htmltools        0.5.9    2025-12-04 [?] CRAN (R 4.5.2)
+#&gt;  P htmlwidgets      1.6.4    2023-12-06 [?] CRAN (R 4.5.0)
+#&gt;  P jsonlite         2.0.0    2025-03-27 [?] CRAN (R 4.5.0)
+#&gt;  P knitr            1.50     2025-03-16 [?] CRAN (R 4.5.0)
+#&gt;  P lattice          0.22-7   2025-04-02 [?] CRAN (R 4.5.2)
+#&gt;  P lgr              0.5.2    2026-01-30 [?] CRAN (R 4.5.2)
+#&gt;  P lhs              1.3.0    2026-04-27 [?] CRAN (R 4.5.2)
+#&gt;  P lifecycle        1.0.5    2026-01-08 [?] CRAN (R 4.5.2)
+#&gt;  P listenv          0.10.0   2025-11-02 [?] CRAN (R 4.5.0)
+#&gt;  P magrittr         2.0.5    2026-04-04 [?] CRAN (R 4.5.2)
+#&gt;  P Matrix           1.7-4    2025-08-28 [?] CRAN (R 4.5.2)
+#&gt;  P matrixStats      1.5.0    2025-01-07 [?] CRAN (R 4.5.0)
+#&gt;  P mlr3           * 1.8.0    2026-08-21 [?] CRAN (R 4.5.2)
+#&gt;  P mlr3learners   * 0.16.0   2026-09-08 [?] CRAN (R 4.5.2)
+#&gt;  P mlr3mbo        * 1.3.0    2026-11-20 [?] CRAN (R 4.5.2)
+#&gt;  P mlr3misc         0.24.0   2026-11-21 [?] CRAN (R 4.5.2)
+#&gt;  P mlr3tuning     * 1.7.0    2026-09-02 [?] CRAN (R 4.5.2)
+#&gt;  P moocore          0.3.2    2026-07-12 [?] CRAN (R 4.5.2)
+#&gt;  P palmerpenguins   0.1.1    2022-08-15 [?] CRAN (R 4.5.0)
+#&gt;  P paradox        * 1.0.1    2024-07-09 [?] CRAN (R 4.5.0)
+#&gt;  P parallelly       1.45.1   2025-07-24 [?] CRAN (R 4.5.0)
+#&gt;  P pillar           1.11.1   2025-09-17 [?] CRAN (R 4.5.0)
+#&gt;  P pkgconfig        2.0.3    2019-09-22 [?] CRAN (R 4.5.0)
+#&gt;  P purrr            1.2.2    2026-04-10 [?] CRAN (R 4.5.2)
+#&gt;  P R6               2.6.1    2025-02-15 [?] CRAN (R 4.5.0)
+#&gt;  P ranger           0.18.0   2026-01-16 [?] RSPM
+#&gt;  P rbibutils        2.4      2025-11-07 [?] CRAN (R 4.5.0)
+#&gt;  P RColorBrewer     1.1-3    2022-04-03 [?] CRAN (R 4.5.0)
+#&gt;  P Rcpp             1.1.2    2026-07-05 [?] CRAN (R 4.5.2)
+#&gt;  P Rdpack           2.6.4    2025-04-09 [?] CRAN (R 4.5.0)
+#&gt;    renv             1.3.1    2026-10-06 [1] CRAN (R 4.5.2)
+#&gt;  P rlang            1.3.0    2026-07-05 [?] CRAN (R 4.5.2)
+#&gt;  P rmarkdown        2.30     2025-09-28 [?] CRAN (R 4.5.0)
+#&gt;  P S7               0.2.2    2026-04-22 [?] CRAN (R 4.5.2)
+#&gt;  P sass             0.4.10   2025-04-11 [?] CRAN (R 4.5.0)
+#&gt;  P scales           1.4.0    2025-04-24 [?] CRAN (R 4.5.0)
+#&gt;  P sessioninfo      1.2.3    2025-02-05 [?] CRAN (R 4.5.2)
+#&gt;  P spacefillr       0.4.0    2025-02-24 [?] CRAN (R 4.5.0)
+#&gt;  P tibble           3.3.1    2026-01-11 [?] CRAN (R 4.5.2)
+#&gt;  P tidyselect       1.2.1    2024-03-11 [?] CRAN (R 4.5.0)
+#&gt;  P uuid             1.2-1    2024-07-29 [?] CRAN (R 4.5.0)
+#&gt;  P vctrs            0.7.3    2026-04-11 [?] CRAN (R 4.5.2)
+#&gt;  P withr            3.0.3    2026-06-19 [?] CRAN (R 4.5.2)
+#&gt;  P xfun             0.54     2025-10-30 [?] CRAN (R 4.5.0)
+#&gt;  P xml2             1.4.1    2025-10-27 [?] CRAN (R 4.5.0)
+#&gt;  P yaml             2.3.10   2024-07-26 [?] CRAN (R 4.5.0)
+#&gt; 
+#&gt;  [1] /Users/patricklefler/Claude/r/2026-12-03_rQuarto_bayesian_optimazation_spend_frontier/renv/library/macos/R-4.5/aarch64-apple-darwin20
+#&gt;  [2] /Users/patricklefler/Library/Caches/org.R-project.R/R/renv/sandbox/macos/R-4.5/aarch64-apple-darwin20/4cd76b74
+#&gt; 
+#&gt;  * ── Packages attached to the search path.
+#&gt;  P ── Loaded and on-disk path mismatch.
+#&gt; 
+#&gt; ──────────────────────────────────────────────────────────────────────────────</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
+      <a href="./robustness.html" class="pagination-link" aria-label="Robustness">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Robustness</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Reproducibility"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Spending to the Frontier: how to rerun the analysis and where the results can mislead"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">knitr:</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">  opts_chunk:</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">    comment: "#&gt;"</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r load}</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/_setup.R"</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/repro_env.R"</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_all</span>()</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>Every number on this site is computed from three versioned inputs: the assumptions register (<span class="in">`data/assumptions_register.csv`</span>), the study configuration (<span class="in">`config/study.yml`</span>) and the bibliography (<span class="in">`references.bib`</span>). Nothing is downloaded during a render. The pipeline writes its results to <span class="in">`cache/`</span>, and the pages only read them, so rendering the same commit with the same package versions and the same cache gives the same results. This page explains how to rebuild the site, records the environment it was built in, and states where the results can mislead.</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quick start {#quick-start}</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>The code and data are in the GitHub repository <span class="co">[</span><span class="ot">seeking-eureka/bayesian-optimization-cyber-budget</span><span class="co">](https://github.com/seeking-eureka/bayesian-optimization-cyber-budget)</span>. To rebuild everything from a clean copy:</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="in">``` bash</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/seeking-eureka/bayesian-optimization-cyber-budget</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> bayesian-optimization-cyber-budget</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'renv::restore()'</span>   <span class="co"># once: install the package versions pinned in renv.lock</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run_all.R      <span class="co"># simulations and optimization runs, written to cache/</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> _freeze <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>The rendered site is written to <span class="in">`docs/`</span>. <span class="in">`scripts/run_all.R`</span> runs every pipeline step in order (see <span class="co">[</span><span class="ot">Pipeline</span><span class="co">](#pipeline)</span>). <span class="in">`Rscript scripts/run_all.R --quick`</span> runs a small version of every step in about a minute and writes to <span class="in">`cache/quick/`</span>; render against it with <span class="in">`SF_CACHE_DIR=cache/quick quarto render`</span>.</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="fu">## Environment {#environment}</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="in">```{r env}</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="fu">repro_env_table</span>(<span class="at">packages =</span> <span class="fu">c</span>(<span class="st">"mlr3mbo"</span>, <span class="st">"bbotk"</span>, <span class="st">"DiceKriging"</span>, <span class="st">"ranger"</span>, <span class="st">"ggplot2"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_house</span>()</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>**How to read the table** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>Each row is one piece of software this page was built with and its version. The "Packages" row says whether the installed R packages match the versions pinned in <span class="in">`renv.lock`</span>. The named packages are those the results depend on most: the Bayesian optimization framework, its optimization core, the Gaussian process surrogate, the random-forest surrogate used as a check, and the plotting package.</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>**What the table tells you** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>If your versions match these and the packages are in sync, rebuilding the project should give the same numbers. If they differ, small differences in the results may come from the software rather than the analysis. The Gaussian process fit is the most version-sensitive step, because its internal optimizer can settle on slightly different settings and so propose different allocations.</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pipeline {#pipeline}</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Script <span class="pp">|</span> What it does <span class="pp">|</span> Main outputs <span class="pp">|</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----------------|:-----------------------------------|:-----------------------|</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/_setup.R`</span> <span class="pp">|</span> Loads packages, sources <span class="in">`R/01`</span> to <span class="in">`R/11`</span>, reads the configuration and register, validates the register <span class="pp">|</span> <span class="in">`cfg`</span>, <span class="in">`reg`</span> <span class="pp">|</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/01_assumptions.R`</span> <span class="pp">|</span> Register reader, validator, parameter draws, lever lists <span class="pp">|</span> <span class="in">`param()`</span>, <span class="in">`draw_parameters()`</span>, <span class="in">`active_levers()`</span> <span class="pp">|</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/02_loss_model.R`</span> <span class="pp">|</span> Spliced severity, common random numbers, event counts, scenario losses <span class="pp">|</span> <span class="in">`make_crn()`</span>, <span class="in">`simulate_scenario()`</span> <span class="pp">|</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/03_response_curves.R`</span> <span class="pp">|</span> Response curves, effect map, overlaps, allocation-to-multiplier conversion <span class="pp">|</span> <span class="in">`allocation_to_multipliers()`</span> <span class="pp">|</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/04_simulator.R`</span> <span class="pp">|</span> One evaluation of an allocation; verification checks <span class="pp">|</span> <span class="in">`simulate_allocation()`</span>, <span class="in">`verify_simulator()`</span> <span class="pp">|</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/05_optimize.R`</span> <span class="pp">|</span> Search spaces, objectives, V1/V2/V3 Bayesian optimization, finalists, frontier <span class="pp">|</span> <span class="in">`run_bo_single()`</span>, <span class="in">`run_bo_multi()`</span> <span class="pp">|</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/06_baselines.R`</span> <span class="pp">|</span> Comparison methods, ground-truth grid, regret and hypervolume <span class="pp">|</span> <span class="in">`baseline_*()`</span>, <span class="in">`ground_truth_frontier()`</span> <span class="pp">|</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/07_robustness.R`</span> <span class="pp">|</span> Parameter draws, stress tests, tornado, identity case <span class="pp">|</span> <span class="in">`frontier_under_draws()`</span>, <span class="in">`tornado_swings()`</span> <span class="pp">|</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/08_figures.R`</span>, <span class="in">`R/11_report.R`</span> <span class="pp">|</span> Figures, tables and summaries for the pages <span class="pp">|</span> Plots and tables <span class="pp">|</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/09_cache.R`</span>, <span class="in">`R/10_parallel.R`</span> <span class="pp">|</span> Result cache with input hashes; socket-cluster parallel map <span class="pp">|</span> <span class="in">`save_result()`</span>, <span class="in">`par_map()`</span> <span class="pp">|</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scripts/run_all.R`</span> <span class="pp">|</span> Runs every pipeline step in order, skipping fresh cached results <span class="pp">|</span> <span class="in">`cache/*.rds`</span> <span class="pp">|</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>Each page sources <span class="in">`R/_setup.R`</span> in a hidden first chunk and reads results with <span class="in">`load_result()`</span>. No page runs the optimizer.</span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-runtimes</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Pipeline steps: measured wall-clock runtime of the production run and when each result was built."</span></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>steps <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"calibration"</span>, <span class="st">"verification"</span>, <span class="st">"surrogate_demo"</span>, <span class="st">"v1"</span>, <span class="st">"v2"</span>, <span class="st">"v3"</span>, <span class="st">"finalists"</span>,</span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>           <span class="st">"baselines"</span>, <span class="st">"ground_truth"</span>, <span class="st">"efficiency"</span>, <span class="st">"robustness"</span>, <span class="st">"identity"</span>)</span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>rt <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(steps, <span class="cf">function</span>(s) {</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">load_result</span>(s, <span class="at">meta =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>meta</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">Step =</span> s, <span class="at">Runtime =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(m)) <span class="cn">NA_real_</span> <span class="cf">else</span> m<span class="sc">$</span>runtime_sec <span class="sc">/</span> <span class="dv">60</span>,</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>             <span class="at">Built =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(m)) <span class="st">"not yet built"</span> <span class="cf">else</span> <span class="fu">format</span>(m<span class="sc">$</span>created, <span class="st">"%Y-%m-%d %H:%M"</span>))</span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="fu">gt_house</span>(rt) <span class="sc">|&gt;</span> gt<span class="sc">::</span><span class="fu">fmt_number</span>(Runtime, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> gt<span class="sc">::</span><span class="fu">sub_missing</span>(<span class="at">missing_text =</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_label</span>(<span class="at">Runtime =</span> <span class="st">"Runtime (minutes)"</span>)</span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>**How to read the table** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>Each row is one step of <span class="in">`scripts/run_all.R`</span>, in the order it runs. *Runtime* is the measured wall-clock time of the production run on `r parallel::detectCores()` cores, with up to eight parallel workers. *Built* is when the cached result was written. Steps run in sequence because later steps read earlier results: the finalists need V1, and the robustness tests need the finalists and the frontier.</span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>**What the table tells you** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>The full pipeline took <span class="in">`r sprintf("%.0f", sum(rt$Runtime, na.rm = TRUE))`</span> minutes. The robustness step is the longest because it re-runs the optimizer in every parameter draw, so most of a rebuild is spent on robustness, not on the main results. A reader who changes only the register's control effects must rerun every step, because each result records the hashes of the register and configuration it was built from.</span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data {#data}</span></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>There are no external data files. The register's values are taken from published studies cited in <span class="in">`references.bib`</span>; the simulated losses are generated by the project's code from those values. The checksums below identify the exact inputs used in this render. A different checksum means a different file.</span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a><span class="in">```{r data-checksums}</span></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>data_files <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"data/assumptions_register.csv"</span>, <span class="st">"config/study.yml"</span>, <span class="st">"references.bib"</span>)</span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>  <span class="at">File =</span> data_files,</span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Size (KB)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">file.size</span>(data_files) <span class="sc">/</span> <span class="fl">1e3</span>,</span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>  <span class="at">MD5 =</span> <span class="fu">unname</span>(tools<span class="sc">::</span><span class="fu">md5sum</span>(data_files))</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_house</span>() <span class="sc">|&gt;</span></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="st">`</span><span class="at">Size (KB)</span><span class="st">`</span>, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_align</span>(<span class="at">align =</span> <span class="st">"left"</span>, <span class="at">columns =</span> <span class="fu">c</span>(File, MD5))</span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>**How to read the table** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>Each row is one input file. The MD5 column is a checksum: a short fingerprint computed from the file's exact contents, so changing even one character gives a completely different fingerprint. The register holds every model input, the configuration holds the simulation and optimizer settings, and the bibliography holds the sources behind the register's evidence grades.</span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>**What the table tells you** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>Anyone rerunning the analysis can compute the same checksums on their copies. If every fingerprint matches, they are working from identical inputs; a mismatch means a file differs, and any difference in results should be traced to that file first. The pipeline makes the same check automatically: each cached result stores hashes of the register and configuration, and a mismatch triggers a rebuild.</span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a><span class="fu">## Parameters and seeds {#parameters}</span></span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a>All model inputs live in <span class="in">`data/assumptions_register.csv`</span>, each with a range, an evidence grade and its sources (<span class="co">[</span><span class="ot">Model</span><span class="co">](model.qmd#the-assumptions-register)</span>). Simulation, optimizer and robustness settings live in <span class="in">`config/study.yml`</span>, shown below. Randomness is seeded explicitly from <span class="in">`study: seed`</span> (<span class="in">`r cfg$study$seed`</span>):</span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The base-case common random numbers use the seed itself. Every allocation is scored on the same <span class="in">`r format(cfg$simulation$n_years, big.mark = ",")`</span> simulated years.</span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Optimizer replicate *k* uses seed + *k*. Finalist re-scoring uses seed + 1,000 + *k*. Robustness draws use seed + 500 (main) and seed + 700 (widened ranges), and the V1 re-run in draw *i* uses that offset + *i*.</span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Each run seeds itself with <span class="in">`withr::with_seed()`</span>, so results do not depend on the number of cores or the order in which parallel workers finish.</span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false" collapse="true"}</span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## config/study.yml</span></span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{r params-yaml}</span></span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"```yaml</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">paste</span>(<span class="fu">readLines</span>(<span class="st">"config/study.yml"</span>), <span class="at">collapse =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">```</span><span class="sc">\n</span><span class="st">"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tests {#tests}</span></span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>Core functions are covered by <span class="in">`testthat`</span> tests in <span class="in">`tests/testthat/`</span>. Run them with <span class="in">`Rscript tests/testthat.R`</span>.</span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-tests</span></span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Test files and what they cover."</span></span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>tests <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a>  <span class="at">File =</span> <span class="fu">c</span>(<span class="st">"test-assumptions.R"</span>, <span class="st">"test-cache.R"</span>, <span class="st">"test-loss-model.R"</span>, <span class="st">"test-response.R"</span>, <span class="st">"test-simulator.R"</span>,</span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a>           <span class="st">"test-search-space.R"</span>, <span class="st">"test-optimize.R"</span>, <span class="st">"test-robustness.R"</span>, <span class="st">"test-figures.R"</span>),</span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>  <span class="at">Covers =</span> <span class="fu">c</span>(<span class="st">"Register loads and validates; unknown IDs rejected; draws stay within ranges"</span>,</span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Saving, loading and stale detection"</span>,</span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Severity continuity at the splice, monotonicity and cap; lognormal option; count monotonicity under common random numbers; ransomware frequency adjustment; agreement with a direct simulation"</span>,</span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Response-curve properties; overlaps only when both levers are present; effect map; multipliers bounded and never rising with spend"</span>,</span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Zero spend matches the baseline; each scenario affected only by its own levers; candidate levers inert; output structure; runtime"</span>,</span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Repair sums to the budget, respects the cap and is deterministic; variable-budget scaling; Pareto front"</span>,</span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Quick V1 and V2 runs return the documented structure"</span>,</span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Draws, shrink and widen change only their target rows; verdict thresholds; regret"</span>,</span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Every figure and table function runs on quick-run results"</span>))</span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a>tests<span class="sc">$</span>Tests <span class="ot">&lt;-</span> <span class="fu">vapply</span>(tests<span class="sc">$</span>File, <span class="cf">function</span>(f) <span class="fu">sum</span>(<span class="fu">grepl</span>(<span class="st">"^test_that</span><span class="sc">\\</span><span class="st">("</span>, <span class="fu">readLines</span>(<span class="fu">file.path</span>(<span class="st">"tests/testthat"</span>, f)))), <span class="dv">0</span>L)</span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a><span class="fu">gt_house</span>(tests[, <span class="fu">c</span>(<span class="st">"File"</span>, <span class="st">"Tests"</span>, <span class="st">"Covers"</span>)]) <span class="sc">|&gt;</span> gt<span class="sc">::</span><span class="fu">cols_width</span>(File <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">22</span>), Tests <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">8</span>))</span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a>**How to read the table** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a>Each row is one test file. *Tests* counts the test blocks it contains, and *Covers* lists what they check. Every block contains one or more expectations. The suite runs in a few minutes, mostly because the runtime test simulates <span class="in">`r format(cfg$simulation$n_years, big.mark = ",")`</span> years and the optimizer test fits small Gaussian processes. The figure tests need the quick cache from <span class="in">`Rscript scripts/run_all.R --quick`</span>.</span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a>**What the table tells you** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a>The tests encode the plan's specification: if a formula, the effect map or the common-random-number design changes, a test fails before any result is published. They check the code, not the inputs. A wrong register value passes every test, which is why the register is published in full with its evidence grades on the <span class="co">[</span><span class="ot">Model</span><span class="co">](model.qmd#the-assumptions-register)</span> page.</span>
+<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caching {#caching}</span></span>
+<span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Result cache (`cache/*.rds`).** <span class="in">`scripts/run_all.R`</span> writes one file per pipeline step, with the MD5 hashes of the register and configuration, the build time, the runtime and key package versions. A step is skipped when its file exists and the hashes match. Once a step is rebuilt, every later step is rebuilt too. Force a full rebuild with <span class="in">`--force`</span>. The cache is not in git: it is regenerated by the pipeline.</span>
+<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Quick cache (`cache/quick/`).** Written by <span class="in">`--quick`</span> with small settings, for checking code and layout only. Its numbers are not results.</span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Quarto freeze (`_freeze/`).** <span class="in">`_quarto.yml`</span> sets <span class="in">`freeze: auto`</span>, so a full <span class="in">`quarto render`</span> re-executes a page only when that page's <span class="in">`.qmd`</span> file changes. Changes to <span class="in">`R/`</span> scripts or to the cache do not count. After rerunning the pipeline or editing code, run <span class="in">`rm -rf _freeze &amp;&amp; quarto render`</span>.</span>
+<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a><span class="fu">## Known limitations {#limitations}</span></span>
+<span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a><span class="fu">### Limits of reproducibility {#repro-limits}</span></span>
+<span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Bit-for-bit equality is expected only on the same platform and package versions. Floating-point and BLAS differences across machines can change low-order digits. Through the Gaussian process fit, that can steer the optimizer to slightly different allocations with near-identical scores.</span>
+<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>The pipeline runs on a socket cluster of up to eight workers. Each run seeds itself, so the worker count does not change results, but runtimes scale with the cores available.</span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Quarto versions affect rendering, not the numbers.</span>
+<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a><span class="fu">### Model limitations {#sec-limitations}</span></span>
+<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Synthetic firm and inputs.** The firm, its baseline maturity and the control costs are design choices. Results show how the method behaves, not what any real firm should spend.</span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Control effects are weakly evidenced.** Most control-effect rows are graded weak, expert or gap. The allocation depends on them directly; the robustness tests show how much, but cannot replace measurement.</span>
+<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Independent scenarios.** Scenarios are simulated independently within a year. A common driver, such as one intrusion causing both a breach and ransomware, would fatten the tail and raise the value of controls that act on several scenarios.</span>
+<span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**Static, one-year view.** Spend buys an immediate, constant effect. Deployment lags, decay and attacker adaptation are not modeled.</span>
+<span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>**Tail model.** The spliced tail is lighter than a plain lognormal at these inputs (<span class="co">[</span><span class="ot">Model</span><span class="co">](model.qmd#simulator-checks)</span>). Worst-year results depend on the tail shape, which is weakly evidenced.</span>
+<span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a><span class="ss">6.  </span>**Reduced production settings.** To keep the runtime manageable, the study used fewer optimizer seeds and robustness draws than the original plan (5 instead of 10 EI seeds; <span class="in">`r cfg$robustness$n_effect_draws`</span> instead of 30 draws). The robustness verdict carries a standard error of several percentage points.</span>
+<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> What would change the conclusions <span class="pp">|</span> Effect <span class="pp">|</span></span>
+<span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---------------------------------|:---------------------------------|</span></span>
+<span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Measured control effects much smaller than the register's <span class="pp">|</span> Higher worst-year loss at every budget; the frontier shifts up and the appetite costs more to reach <span class="pp">|</span></span>
+<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Correlated scenarios <span class="pp">|</span> Fatter tail; more value from levers acting on several scenarios (logging, resilience) <span class="pp">|</span></span>
+<span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> A ransomware loss median nearer the high end of its range <span class="pp">|</span> The largest single swing in worst-year loss (tornado chart) <span class="pp">|</span></span>
+<span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> A lower appetite <span class="pp">|</span> More spend needed; the frontier shows the cost directly <span class="pp">|</span></span>
+<span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Synthetic assumption <span class="pp">|</span> Client data that would replace it <span class="pp">|</span></span>
+<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---------------------------------|:---------------------------------|</span></span>
+<span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Scenario frequencies (insurance-based, scaled by size) <span class="pp">|</span> The firm's incident history and its insurer's loss data <span class="pp">|</span></span>
+<span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Severity medians and spreads <span class="pp">|</span> The firm's incident costs, business-interruption estimates and claims data <span class="pp">|</span></span>
+<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Control effects and half-effect spend <span class="pp">|</span> Structured expert elicitation, vendor pilots, control-testing results <span class="pp">|</span></span>
+<span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Current maturity (baselines) <span class="pp">|</span> Control assessments, such as endpoint coverage and patch latency <span class="pp">|</span></span>
+<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a>**Use the results** to compare allocations and budgets on a consistent basis, to see which inputs matter most, and to frame the board's questions. **Do not use them** as loss forecasts, as precise optimal allocations, or as evidence that a control works.</span>
+<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a><span class="fu">## Licenses {#licenses}</span></span>
+<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a>The code on this site is released under the <span class="co">[</span><span class="ot">MIT License</span><span class="co">](license.qmd)</span>. The simulated data are generated by the project's code from published values and carry the same license. The cited studies keep their own terms; the register quotes summary figures, not their data. Third-party software keeps its own terms:</span>
+<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Source <span class="pp">|</span> Terms <span class="pp">|</span></span>
+<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a><span class="pp">|:----------------------|:--------------------------------------------------------|</span></span>
+<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> mlr3, mlr3mbo, bbotk, paradox, mlr3learners <span class="pp">|</span> <span class="co">[</span><span class="ot">LGPL-3</span><span class="co">](https://cran.r-project.org/package=mlr3mbo)</span> <span class="pp">|</span></span>
+<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> DiceKriging <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-2 or GPL-3</span><span class="co">](https://cran.r-project.org/package=DiceKriging)</span> <span class="pp">|</span></span>
+<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> ranger <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-3</span><span class="co">](https://cran.r-project.org/package=ranger)</span> <span class="pp">|</span></span>
+<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> lhs <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-3</span><span class="co">](https://cran.r-project.org/package=lhs)</span> <span class="pp">|</span></span>
+<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> emoa <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-2</span><span class="co">](https://cran.r-project.org/package=emoa)</span> <span class="pp">|</span></span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> data.table <span class="pp">|</span> <span class="co">[</span><span class="ot">MPL-2.0</span><span class="co">](https://cran.r-project.org/package=data.table)</span> <span class="pp">|</span></span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> ggplot2, gt, withr, testthat <span class="pp">|</span> <span class="co">[</span><span class="ot">MIT</span><span class="co">](https://cran.r-project.org/package=ggplot2)</span> <span class="pp">|</span></span>
+<span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a><span class="fu">## Session information {#session-info}</span></span>
+<span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a>The site was built with R and Quarto. The analysis loads <span class="in">`ggplot2`</span>, <span class="in">`mlr3`</span>, <span class="in">`mlr3mbo`</span>, <span class="in">`bbotk`</span>, <span class="in">`paradox`</span> and <span class="in">`mlr3learners`</span>, and also calls <span class="in">`DiceKriging`</span>, <span class="in">`ranger`</span>, <span class="in">`lhs`</span>, <span class="in">`emoa`</span>, <span class="in">`data.table`</span>, <span class="in">`gt`</span>, <span class="in">`digest`</span>, <span class="in">`withr`</span>, <span class="in">`lgr`</span>, <span class="in">`yaml`</span>, <span class="in">`knitr`</span>, <span class="in">`dplyr`</span>, <span class="in">`tibble`</span>, <span class="in">`purrr`</span> and <span class="in">`sessioninfo`</span>. Package versions are pinned in <span class="in">`renv.lock`</span>; run <span class="in">`renv::restore()`</span> to install them.</span>
+<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false" collapse="true"}</span>
+<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a><span class="fu">## Full R session information</span></span>
+<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a><span class="in">```{r session-information}</span></span>
+<span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a>sessioninfo<span class="sc">::</span><span class="fu">session_info</span>()</span>
+<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a>:::</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Patrick Lefler ⦁ <a href="./license.html">MIT License</a> ⦁ Built with R &amp; Quarto</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

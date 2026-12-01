@@ -1,0 +1,61 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - model.qmd
+    - optimization.qmd
+    - robustness.qmd
+    - reproducibility.qmd
+    - license.qmd
+
+website:
+  title: "Spending to the Frontier"
+  favicon: assets/images/favicon.svg
+  search: false
+  page-navigation: true
+  sidebar:
+    logo: assets/images/logo.svg
+    logo-alt: "Seeking Eureka"
+    style: floating
+    contents:
+      - href: index.qmd
+        text: Overview
+      - href: model.qmd
+        text: Model
+      - href: optimization.qmd
+        text: Optimization
+      - href: robustness.qmd
+        text: Robustness
+      - href: reproducibility.qmd
+        text: Reproducibility
+  page-footer:
+    center: "© 2026 Patrick Lefler ⦁ [MIT License](license.qmd) ⦁ Built with R & Quarto"
+
+bibliography: references.bib
+
+format:
+  html:
+    code-copy: true
+    code-fold: true
+    code-overflow: wrap
+    code-summary: "Display code"
+    code-tools: true
+    fig-height: 7
+    fig-width: 10
+    lightbox: true
+    linkcolor: "#0166CC"
+    page-layout: full
+    smooth-scroll: true
+    theme: [sandstone, theme.scss]
+    toc: true
+    toc-title: "Contents"
+
+execute:
+  freeze: auto
+  warning: false
+  message: false
+
+knitr:
+  opts_chunk:
+    comment: "#>"

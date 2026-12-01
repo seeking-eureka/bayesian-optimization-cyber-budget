@@ -1,0 +1,183 @@
+---
+title: "Spending to the Frontier: the Model"
+subtitle: "The synthetic firm, its loss model, the six control levers and the simulator checks"
+---
+
+```{r setup}
+#| include: false
+source("R/_setup.R")
+res <- load_all()
+cal <- res$calibration
+ver <- res$verification
+app <- param(reg, "ORG_APPETITE_TVAR95")
+sc_names <- unlist(cfg$scenarios)
+```
+
+*All values are illustrative. The firm is synthetic; every input comes from the assumptions register in `data/assumptions_register.csv`.*
+
+## The firm and its four loss scenarios
+
+The study models a synthetic US financial services firm with `r fmt_value(param(reg, "ORG_REVENUE"), "USD")` of annual revenue and `r format(param(reg, "ORG_EMPLOYEES"), big.mark = ",")` employees. The board has approved `r fmt_m(param(reg, "BUDGET_TOTAL"), 1)` a year of new control spend, with no single control taking more than `r fmt_pct(param(reg, "BUDGET_MAX_SHARE"))` of it. Losses come from four scenarios: `r paste(tolower(sc_names), collapse = "; ")`.
+
+## The assumptions register
+
+Every number the model uses is a row in the assumptions register, and each row carries an evidence grade. *Strong* and *moderate* rows rest on peer-reviewed or large-sample sources; *weak* rows on thin or indirect evidence; *expert* rows on judgment; *gap* rows on nothing better than a placeholder; *design* rows are choices about the synthetic firm.
+
+```{r}
+#| label: tbl-grades
+#| tbl-cap: "Register rows by block and evidence grade."
+grade_summary(reg)
+```
+
+```{r}
+#| include: false
+gs <- table(reg$evidence_grade)
+n_ce <- sum(reg$block == "control_effect")
+n_ce_weak <- sum(reg$block == "control_effect" & reg$evidence_grade %in% c("weak", "expert", "gap"))
+```
+
+**How to read the table.** Each row is one block of the register, such as loss frequency, loss severity or control effects. Each column counts the inputs in that block that carry a given evidence grade, from *strong* (peer-reviewed, large samples) to *gap* (no usable evidence) and *design* (a choice about the synthetic firm). The Total column gives the block's size; the register holds `r nrow(reg)` rows in all, `r gs[["strong"]]` of them graded strong.
+
+**What the table tells you.** Evidence is thinnest where the decision is made. Of the `r n_ce` control-effect rows, `r n_ce_weak` are graded weak, expert or gap, while loss sizes are better grounded. The optimizer can only redistribute the budget according to these effect sizes, so the recommendation inherits their uncertainty. That is why the [Robustness](robustness.qmd) page re-runs the search under random draws, halved weak effects and widened ranges.
+
+::: {.callout-note collapse="true" icon="false"}
+## Full assumptions register (`r nrow(reg)` rows)
+
+```{r}
+#| label: tbl-register
+#| tbl-cap: "The assumptions register: base value, range, evidence grade, sources and status for every model input."
+register_table(reg, unique(reg$block))
+```
+
+**How to read the table.** Each row is one model input. *Base* is the value used in the main results; *Range* is the low-to-high span used in the robustness draws. *Applies* lists the scenarios the input affects. *Evidence* gives its grade and *Sources* its citations. *Status* marks whether it enters the main model (active), only the identity sensitivity case (candidate) or nothing (excluded).
+
+**What the table tells you.** This table is the single source of truth: no number on the site is typed by hand. Two rows were changed under the calibration choice the study calls Option D. Ransomware frequency is multiplied by the under-reporting factor of `r param(reg, "UNDERREPORT_RAN")`, and the appetite is now `r fmt_m(app, 0)` on the worst-year measure. Phishing training is listed but excluded, so it never enters the search.
+:::
+
+## The loss model
+
+Each simulated year draws a number of events for each scenario and a loss for each event, then adds them up. The model runs `r safe(format(cal$n_years, big.mark = ","))` simulated years for every candidate allocation.
+
+- **How often.** Event counts follow a negative binomial distribution with mean equal to the scenario's frequency and dispersion `r param(reg, "NB_SIZE")`. Repeat incidents in the same year are common. Ransomware frequency is the insurance-based rate of `r param(reg, "FREQ_RAN")` a year multiplied by `r param(reg, "UNDERREPORT_RAN")` to correct for under-reporting, giving `r safe(sprintf("%.3f", cal$freq[["RAN"]]))` events a year.
+- **How large.** Each event's loss follows a lognormal body up to its `r fmt_pct(param(reg, "TAIL_SPLICE_Q"))` quantile, joined to a generalized Pareto tail with shape `r param(reg, "TAIL_XI")`. The tail's scale is set so that the density is continuous where the two parts meet. No single event can exceed `r fmt_value(param(reg, "EVENT_CAP"), "USD")`.
+- **Same years for every allocation.** All allocations are scored on the same simulated years (common random numbers). A cheaper allocation can never look better just because it drew a quieter set of years, and cutting a control's spend can never lower a count.
+
+The board's tail measure is **TVaR95**: the average loss in the worst 1-in-20 years. It looks inside the bad years rather than at a single cut-off, so it reflects how bad the bad years are, not just how often they happen.
+
+```{r}
+#| label: tbl-calibration
+#| tbl-cap: "Zero-spend calibration by scenario: annual event frequency, severity inputs and contribution to the expected annual loss."
+#| results: asis
+if (is.null(cal)) missing_result("calibration") else {
+  sp <- severity_params(reg, cfg)
+  d <- data.frame(Scenario = sc_names, freq = cal$freq, median = sp$median / 1e6, sigma = sp$sigma,
+                  ale = cal$by_scenario / 1e6, share = cal$by_scenario / sum(cal$by_scenario))
+  d <- rbind(d, data.frame(Scenario = "All scenarios", freq = sum(cal$freq), median = NA, sigma = NA,
+                           ale = cal$ale / 1e6, share = 1))
+  gt_house(d) |>
+    gt::fmt_number(freq, decimals = 3) |>
+    gt::fmt_currency(c(median, ale), decimals = 2, pattern = "{x}M") |>
+    gt::fmt_number(sigma, decimals = 1) |>
+    gt::fmt_percent(share, decimals = 0) |>
+    gt::sub_missing(missing_text = "") |>
+    gt::cols_label(freq = "Events a year", median = "Median event loss", sigma = "Lognormal sigma",
+                   ale = "Expected annual loss", share = "Share of loss") |>
+    gt::tab_style(gt::cell_text(weight = "bold"), gt::cells_body(rows = Scenario == "All scenarios"))
+}
+```
+
+**How to read the table.** Each row is one loss scenario before any new spending. *Events a year* is the expected number of incidents; *Median event loss* is the typical size of one incident. *Lognormal sigma* sets how widely losses spread around that median: higher means more very large losses. *Expected annual loss* is the long-run average cost a year, and the last column is each scenario's share of the total.
+
+**What the table tells you.** With no new spending the firm expects to lose `r safe(fmt_m(cal$ale))` a year, and ransomware supplies `r safe(fmt_pct(cal$by_scenario[["RAN"]] / cal$ale))` of it. The average hides the tail: in the worst 1-in-20 years the average loss is `r safe(fmt_m(cal$tvar, 1))`, above the board's `r fmt_m(app, 0)` appetite. A loss occurs in only `r safe(fmt_pct(cal$share_loss_years))` of years, so the case for spending rests on the bad years, not the average.
+
+```{r}
+#| label: fig-baseline-lec
+#| fig-cap: "Loss-exceedance curve: the chance that total annual loss exceeds each amount, with no new spending and with the recommended allocation."
+#| fig-alt: "A log-log chart of annual loss against the chance of exceeding it. Two falling curves; the recommended allocation's curve sits below the no-spend curve across the range of large losses."
+#| fig-height: 5.2
+#| results: asis
+if (is.null(cal)) missing_result("calibration") else plot_lec(cal$lec, res$finalists$lec, app)
+```
+
+```{r}
+#| include: false
+lec_at <- function(lec, x) safe(lec$exceed[which.min(abs(lec$loss - x))])
+```
+
+**How to read the plot.** The horizontal axis is a total annual loss and the vertical axis is the chance of losing more than that in a year; both use log scales, so each step is a factor of ten. The amber curve is the firm with no new spending and the navy curve is the firm with the recommended allocation. The dashed line marks a 1-in-20 chance.
+
+**What the plot tells you.** With no new spending, the chance of losing more than $10M in a year is `r safe(fmt_pct(lec_at(cal$lec, 1e7), 1))`. With the recommended allocation it falls to `r safe(fmt_pct(lec_at(res$finalists$lec, 1e7), 1))`. The two curves start together because small annual losses are common either way. The gap opens in the tail, where the controls remove large ransomware and breach years. The curves cross the 1-in-20 line far below the losses that drive TVaR95.
+
+## The control levers
+
+Each lever reduces how often incidents happen, how much they cost, or both, with diminishing returns. A lever's added reduction at spend $x$ is
+
+$$r(x) = m\,(1 - b)\,\frac{x}{x + k_{50}},$$
+
+where $m$ is its maximum achievable reduction, $b$ the share of that maximum already in place and $k_{50}$ the spend that closes half of the remaining gap. Reductions on the same scenario multiply: the frequency multiplier is $\prod_\ell (1 - r_\ell)$, and the same holds for severity. Two pairs overlap. Hardening and patching both close exploitable exposure, so the patching effect is discounted by `r fmt_pct(param(reg, "INT_HARD_PATCH"))`. EDR and logging both shorten dwell time, so the logging severity effect is discounted by `r fmt_pct(param(reg, "INT_EDR_LOG"))`. Each discount applies only on scenarios where both levers act.
+
+```{r}
+#| label: fig-response-curves
+#| fig-cap: "Response curves: added reduction in each lever's main effect as its spend rises, from the register's base values."
+#| fig-alt: "Seven rising, flattening curves, one per lever, showing the added reduction from 0 to 2 million dollars of spend. Hardening and patching rise fastest; identity and MFA is dashed because it is a candidate only."
+#| fig-height: 5.4
+plot_response_curves(reg, cfg)
+```
+
+```{r}
+#| include: false
+rc_at <- function(lv, x = 1e6) {
+  pid <- reg$param_id[reg$lever == lv & reg$block == "control_effect"][1]
+  response_effect(x, param(reg, pid), param(reg, paste0(lv, "_K50")), param(reg, paste0(lv, "_BASELINE")))
+}
+rc1 <- vapply(active_levers(cfg), rc_at, 0)
+```
+
+**How to read the plot.** The horizontal axis is new spend on one lever, from zero to $2M a year. The vertical axis is the extra reduction that lever delivers in its main effect, the first effect listed for it in the register. Each line is a lever. The dashed line is identity and MFA, which enters only the sensitivity case. Each curve flattens because each extra dollar closes a smaller part of the remaining gap.
+
+**What the plot tells you.** At $1M of spend the largest added reduction comes from `r lab_lower(lever_labels(cfg, names(which.max(rc1))))` (`r fmt_pct(max(rc1))`) and the smallest from `r lab_lower(lever_labels(cfg, names(which.min(rc1))))` (`r fmt_pct(min(rc1))`). Curves alone do not rank levers. Each acts on different scenarios, and ransomware dominates the loss, so a lever that touches ransomware is worth more than its curve suggests. EDR's curve is low partly because `r fmt_pct(param(reg, "EDR_BASELINE"))` of its maximum is already in place.
+
+```{r}
+#| label: tbl-lever-matrix
+#| tbl-cap: "Lever-by-scenario effects: the maximum frequency and severity reduction each lever can deliver on each scenario."
+lm_d <- lever_scenario_matrix(reg, cfg)
+names(lm_d)[3:6] <- sc_names
+gt_house(lm_d) |> gt::cols_width(Lever ~ gt::pct(18), Status ~ gt::pct(9))
+```
+
+**How to read the table.** Each row is a control lever and each column a loss scenario. A cell gives the largest reduction the lever could ever deliver on that scenario, in frequency (how often incidents happen), severity (how much each costs), or both. A dash means the lever has no effect there. *Status* shows whether the lever is in the main search or only the identity sensitivity case.
+
+**What the table tells you.** Only logging and resilience act on every scenario, and business email compromise is touched by little else in the main search. Ransomware, the largest loss, is reached by all six levers. The table also explains the identity case: identity and MFA is the one lever with a large effect on business email compromise. Leaving it out of the main search is a choice the board should see; the [Robustness](robustness.qmd#identity-and-mfa) page tests it.
+
+## Simulator checks
+
+Before any optimization, the simulator must pass five checks. A failed check is reported, not hidden.
+
+```{r}
+#| label: tbl-verification
+#| tbl-cap: "Simulator verification: each check, what was measured and the result."
+#| results: asis
+if (is.null(ver)) missing_result("verification") else {
+  gt_house(ver$table) |>
+    gt::cols_label(check = "Check", detail = "What was measured", status = "Result") |>
+    gt::cols_width(check ~ gt::pct(28), status ~ gt::pct(10)) |>
+    gt::tab_style(gt::cell_text(weight = "bold", color = "#A12A2A"), gt::cells_body(columns = status, rows = status == "Fail")) |>
+    gt::tab_style(gt::cell_text(weight = "bold", color = "#8A5A00"), gt::cells_body(columns = status, rows = status == "Finding"))
+}
+```
+
+```{r}
+#| include: false
+vt <- safe(ver$table)
+n_pass <- safe(sum(vt$status == "Pass"))
+```
+
+**How to read the table.** Each row is one test of the simulator. *What was measured* gives the evidence, and *Result* is Pass, Fail, or Finding. A Finding is a check whose expected direction did not hold for a reason that lies in the model's inputs, not in the code. Each simulator run took a median of `r safe(sprintf("%.2f", median(ver$timing)))` seconds over 50 timed runs, inside the 0.5-second target.
+
+**What the table tells you.** `r n_pass` of `r safe(nrow(vt))` checks pass. The simulator reproduces the no-spend baseline exactly, each lever moves only its own scenarios, and more spending never raises expected or worst-year loss. The Finding concerns the tail model, explained below. The plan expected the Pareto tail to be heavier than a plain lognormal, but with these inputs it is lighter. That direction feeds the tail stress test on the [Robustness](robustness.qmd#stress-tests) page.
+
+::: {.callout-warning icon="false"}
+## Finding: the spliced tail is lighter than the plain lognormal at these inputs
+
+The Pareto tail is joined to the lognormal body with matching density at the `r fmt_pct(param(reg, "TAIL_SPLICE_Q"))` quantile. A lognormal with a large sigma (`r paste(severity_params(reg, cfg)$sigma, collapse = ", ")` here) behaves locally like a Pareto tail with shape well above `r param(reg, "TAIL_XI")`. The spliced tail therefore sits *below* the plain lognormal until extreme quantiles, where the power-law tail eventually dominates. The register's calibration note expected the opposite. The inputs were not changed to force the expected direction; the tail-shape uncertainty is carried into the robustness draws (shape `r param(reg, "TAIL_XI", "low")` to `r param(reg, "TAIL_XI", "high")`).
+:::

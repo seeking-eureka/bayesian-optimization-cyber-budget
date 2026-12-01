@@ -1,0 +1,13 @@
+test_that("quick V1 and V2 runs return the documented structure", {
+  skip_if_not_installed("mlr3mbo")
+  crn <- make_crn(reg, cfg, n_years = 2000)
+  r <- run_bo_single(reg, cfg, crn, seed = 1, n_init = 8, n_evals = 11)
+  expect_true(all(c("archive", "best", "best_alloc", "history", "settings", "runtime_sec") %in% names(r)))
+  expect_equal(nrow(r$archive), 11)
+  expect_equal(sum(r$best_alloc), param(reg, "BUDGET_TOTAL"), tolerance = 1e-6)
+  expect_true(all(paste0("alloc_", active_levers(cfg)) %in% names(r$archive)))
+  expect_true(all(diff(r$history$best_so_far) <= 0))
+  m <- run_bo_multi(reg, cfg, crn, "v2", seed = 1, method = "parego", n_init = 8, n_evals = 11)
+  expect_true(all(c("archive", "front", "settings") %in% names(m)))
+  expect_gte(nrow(m$front), 1)
+})

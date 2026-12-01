@@ -1,0 +1,79 @@
+# Study configuration: simulation, optimization and robustness settings.
+# Model inputs (frequencies, severities, control effects) live in
+# data/assumptions_register.csv, not here.
+
+study:
+  title: "Spending to the Frontier"
+  version: "1.0.0"
+  seed: 20261130
+
+scenarios:
+  RAN: "Ransomware"
+  BEC: "Business email compromise and funds-transfer fraud"
+  DB:  "Data breach involving sensitive records"
+  TP:  "Third-party or supplier compromise"
+
+levers:
+  HARD:  { label: "Configuration hardening",          status: active }
+  PAM:   { label: "Privileged access management",     status: active }
+  EDR:   { label: "EDR and managed response",         status: active }
+  LOG:   { label: "Logging, monitoring and SOC",      status: active }
+  PATCH: { label: "Patch velocity",                   status: active }
+  RES:   { label: "Resilience: backups and IR",       status: active }
+  ID:    { label: "Identity and MFA",                 status: candidate }  # sensitivity case only
+  TRAIN: { label: "Phishing training",                status: excluded }   # teaching point only
+
+simulation:
+  n_years: 400000           # raised from 20,000: se(TVaR) was 6.6% (zero spend) and 3.7% (equal split) of TVaR at lower counts; limit 3%
+  common_random_numbers: true
+  tail_measure: tvar        # board tail measure: mean loss in the worst 5% of years
+  tail_quantile: 0.95
+  n_batches: 20             # batch means for Monte Carlo standard errors
+  max_tail_se_share: 0.03   # raise n_years if se(TVaR) exceeds 3% of TVaR
+  sev_pool_buffer: 0.10     # extra severity uniforms beyond zero-spend counts
+
+optimization:
+  n_init: 24                # Latin hypercube initial design (about 4 per lever)
+  n_evals: 120              # total simulator runs per optimizer run
+  surrogate: "gp_noisy"     # GP, Matern 5/2, nugget estimated; check: random forest
+  acq_single: "ei"          # comparison: "cb"
+  acq_multi: "parego"       # comparison: "smsego"
+  cb_lambda: 2
+  acq_batch_size: 1000
+  acq_n_evals: 10000
+  stop_no_improve: 20       # V1 only
+  finalist_top: 5
+  finalist_repeats: 10
+
+variants:
+  v1_single:   { objectives: [tcor],       budget: fixed }
+  v2_two_obj:  { objectives: [ale, tvar],  budget: fixed }
+  v3_frontier: { objectives: [spend, tvar], budget: variable, budget_max: 5000000 }
+  frontier_targets: [1500000, 3000000, 5000000]
+
+# Production seeds (reduced from the plan to keep the total near 8,500 runs)
+production:
+  v1: { ei_seeds: 5, cb_seeds: 3, rf_seeds: 1 }
+  multi: { parego_seeds: 3, smsego_seeds: 2 }
+
+baselines: [equal_split, insurer_checklist, random_search, space_filling]
+baselines_spec:
+  n_seeds: 5
+  insurer_checklist: { EDR: 0.25, PAM: 0.20, RES: 0.20, PATCH: 0.15, HARD: 0.10, LOG: 0.10 }
+
+ground_truth: { levers: [HARD, EDR, RES], grid_step_share: 0.01, n_evals: 40, n_init: 8, n_seeds: 10 }
+
+robustness:
+  n_effect_draws: 25
+  n_widen_draws: 15
+  n_evals_per_draw: 60
+  shrink_associational: 0.5
+  widen_factor: 1.5
+  budgets: [1500000, 3000000, 5000000]
+  tail_models: [lognormal, lognormal_gpd]
+  regret_tolerance: 0.05
+  stable_share: 0.80
+  conditional_share: 0.50
+  tornado_top: 15
+
+quick: { n_years: 2000, n_init: 8, n_evals: 20, n_effect_draws: 3, n_widen_draws: 2, n_seeds: 2, gt_n_evals: 12 }

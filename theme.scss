@@ -1,0 +1,37 @@
+/*-- scss:defaults --*/
+
+/*-- scss:rules --*/
+/* Sidebar header holds only the logo: full sidebar width, keep aspect ratio */
+#quarto-sidebar .sidebar-header { padding: 0 0 0.5rem 0; }
+#quarto-sidebar .sidebar-logo-link { display: block; }
+#quarto-sidebar .sidebar-logo {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+  padding: 0;
+}
+
+#quarto-sidebar .sidebar-menu-container::before {
+  content: "In this project";
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 0.3rem 0 0.4rem;
+}
+
+/* Evidence grade labels in register tables */
+.grade-strong   { color: #1B5E20; font-weight: 600; }
+.grade-moderate { color: #2E4057; font-weight: 600; }
+.grade-weak     { color: #8A5A00; font-weight: 600; }
+.grade-expert   { color: #8A5A00; font-style: italic; }
+.grade-gap      { color: #A12A2A; font-weight: 600; }
+.grade-design   { color: #555555; }
+
+/* Headline numbers on the overview page */
+.headline {
+  background: #F6F7F9;
+  border-left: 4px solid #E09F1F;
+  padding: 0.6rem 0.9rem;
+  margin: 1rem 0;
+}

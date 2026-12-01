@@ -1,0 +1,3227 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Spending to the Frontier: Optimization – Spending to the Frontier</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./robustness.html" rel="next">
+<link href="./model.html" rel="prev">
+<link href="./assets/images/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0a1cf115e0fde48a76e3fdac923ac010.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./optimization.html">Optimization</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./assets/images/logo.svg" alt="Seeking Eureka" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./assets/images/logo.svg" alt="Seeking Eureka" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./optimization.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Optimization</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Robustness</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reproducibility</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#how-bayesian-optimization-works" id="toc-how-bayesian-optimization-works" class="nav-link active" data-scroll-target="#how-bayesian-optimization-works">How Bayesian optimization works</a></li>
+  <li><a href="#the-three-study-variants" id="toc-the-three-study-variants" class="nav-link" data-scroll-target="#the-three-study-variants">The three study variants</a></li>
+  <li><a href="#v1-the-recommended-allocation" id="toc-v1-the-recommended-allocation" class="nav-link" data-scroll-target="#v1-the-recommended-allocation">V1: the recommended allocation</a></li>
+  <li><a href="#v2-average-loss-against-worst-year-loss" id="toc-v2-average-loss-against-worst-year-loss" class="nav-link" data-scroll-target="#v2-average-loss-against-worst-year-loss">V2: average loss against worst-year loss</a></li>
+  <li><a href="#v3-the-board-frontier" id="toc-v3-the-board-frontier" class="nav-link" data-scroll-target="#v3-the-board-frontier">V3: the board frontier</a></li>
+  <li><a href="#comparison-with-simpler-methods" id="toc-comparison-with-simpler-methods" class="nav-link" data-scroll-target="#comparison-with-simpler-methods">Comparison with simpler methods</a></li>
+  <li><a href="#ground-truth-and-search-efficiency" id="toc-ground-truth-and-search-efficiency" class="nav-link" data-scroll-target="#ground-truth-and-search-efficiency">Ground truth and search efficiency</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Spending to the Frontier: Optimization</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">How Bayesian optimization searched the budget, what it found and how it compares with simpler methods</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="how-bayesian-optimization-works" class="level2">
+<h2 class="anchored" data-anchor-id="how-bayesian-optimization-works">How Bayesian optimization works</h2>
+<p>Each simulator run takes a fraction of a second, but a careful search of six levers would need thousands of them, and every robustness draw repeats the search. Bayesian optimization keeps the number of runs small. It fits a cheap statistical stand-in for the simulator (the <em>surrogate</em>, here a Gaussian process) to the runs so far. It then uses an <em>acquisition</em> rule, expected improvement, to pick the next allocation where improvement is most likely or the surrogate is most unsure. The example below shows this on a one-lever problem.</p>
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(res<span class="sc">$</span>surrogate_demo)) <span class="fu">missing_result</span>(<span class="st">"surrogate_demo"</span>) <span class="cf">else</span> <span class="fu">plot_surrogate_steps</span>(res<span class="sc">$</span>surrogate_demo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-surrogate-steps" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three panels showing the surrogate after 4, 6 and 9 simulator runs. The uncertainty band narrows around the runs, the estimate converges on the dashed true curve near its minimum, and the expected-improvement area shrinks and concentrates near the best share.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-surrogate-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="optimization_files/figure-html/fig-surrogate-steps-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Teaching example: splitting the budget between resilience and privileged access to minimize TVaR95. The navy line is the surrogate’s estimate, the gray band its uncertainty, the dashed line the true curve and the amber area the expected improvement; the amber line marks the next run."><img src="optimization_files/figure-html/fig-surrogate-steps-1.png" class="img-fluid figure-img" alt="Three panels showing the surrogate after 4, 6 and 9 simulator runs. The uncertainty band narrows around the runs, the estimate converges on the dashed true curve near its minimum, and the expected-improvement area shrinks and concentrates near the best share." width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-surrogate-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Teaching example: splitting the budget between resilience and privileged access to minimize TVaR95. The navy line is the surrogate’s estimate, the gray band its uncertainty, the dashed line the true curve and the amber area the expected improvement; the amber line marks the next run.
+</figcaption>
+</figure>
+</div>
+<p><strong>How to read the plot.</strong> Each panel is one stage of the search. The horizontal axis is the share of the $3M budget given to resilience, with the rest going to privileged access. The circles are simulator runs. The navy line and gray band are the surrogate’s best guess and its uncertainty. The amber area at the bottom is expected improvement, and the amber vertical line is the run it picks next.</p>
+<p><strong>What the plot tells you.</strong> With four runs the surrogate is unsure between them, so expected improvement is spread out. After 9 runs the band is narrow near the bottom of the curve, and the search is closing in on the true best share of about 44%. The method spends runs where they can still change the answer, not evenly across the range. The six-lever search applies the same idea in six dimensions.</p>
+</section>
+<section id="the-three-study-variants" class="level2">
+<h2 class="anchored" data-anchor-id="the-three-study-variants">The three study variants</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variant</th>
+<th>Question</th>
+<th>Budget</th>
+<th>Objectives (minimized)</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1</td>
+<td>How should the fixed budget be split?</td>
+<td>$3.0M</td>
+<td>Total cost of risk (expected annual loss plus spend)</td>
+<td>Expected improvement (EI); confidence-bound (CB) and random-forest checks</td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td>What is the trade-off between average and worst-year loss at that budget?</td>
+<td>$3.0M</td>
+<td>Expected annual loss, TVaR95</td>
+<td>ParEGO and SMS-EGO</td>
+</tr>
+<tr class="odd">
+<td>V3</td>
+<td>How much worst-year loss does each extra dollar buy?</td>
+<td>Up to $5M</td>
+<td>Spend, TVaR95</td>
+<td>ParEGO and SMS-EGO</td>
+</tr>
+</tbody>
+</table>
+<p>Every run starts from a 24-point Latin hypercube design and uses 120 simulator runs in total. The surrogate is a Gaussian process with a Matérn 5/2 kernel and an estimated noise term. Expected improvement is maximized by evaluating 10,000 random candidates. V1 also stops after 20 runs without improvement. V1 used 5 independent EI seeds, 3 CB seeds and 1 random-forest seed. V2 and V3 used 3 ParEGO and 2 SMS-EGO seeds each.</p>
+</section>
+<section id="v1-the-recommended-allocation" class="level2">
+<h2 class="anchored" data-anchor-id="v1-the-recommended-allocation">V1: the recommended allocation</h2>
+<p>V1 asks the board’s first question: given $3.0M, where should it go? The five best allocations across the EI seeds were re-scored on 10 fresh sets of simulated years. The recommendation has the lowest average total cost of risk; among finalists within one standard error of it, the one with the lower TVaR95 wins.</p>
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(fin)) <span class="fu">missing_result</span>(<span class="st">"finalists"</span>) <span class="cf">else</span> <span class="fu">allocation_table</span>(fin<span class="sc">$</span>recommended_alloc, cfg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-v1-best" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-v1-best-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Recommended allocation of the fixed budget (V1).
+</figcaption>
+<div aria-describedby="tbl-v1-best-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="ddmpacqehq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ddmpacqehq table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ddmpacqehq thead, #ddmpacqehq tbody, #ddmpacqehq tfoot, #ddmpacqehq tr, #ddmpacqehq td, #ddmpacqehq th {
+  border-style: none;
+}
+
+#ddmpacqehq p {
+  margin: 0;
+  padding: 0;
+}
+
+#ddmpacqehq .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 13px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D5DAE1;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D5DAE1;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ddmpacqehq .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ddmpacqehq .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ddmpacqehq .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ddmpacqehq .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ddmpacqehq .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ddmpacqehq .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ddmpacqehq .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ddmpacqehq .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ddmpacqehq .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ddmpacqehq .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ddmpacqehq .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ddmpacqehq .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ddmpacqehq .gt_row {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ddmpacqehq .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ddmpacqehq .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ddmpacqehq .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ddmpacqehq .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ddmpacqehq .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ddmpacqehq .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ddmpacqehq .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ddmpacqehq .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_striped {
+  background-color: #F7F8FA;
+}
+
+#ddmpacqehq .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ddmpacqehq .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ddmpacqehq .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ddmpacqehq .gt_left {
+  text-align: left;
+}
+
+#ddmpacqehq .gt_center {
+  text-align: center;
+}
+
+#ddmpacqehq .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ddmpacqehq .gt_font_normal {
+  font-weight: normal;
+}
+
+#ddmpacqehq .gt_font_bold {
+  font-weight: bold;
+}
+
+#ddmpacqehq .gt_font_italic {
+  font-style: italic;
+}
+
+#ddmpacqehq .gt_super {
+  font-size: 65%;
+}
+
+#ddmpacqehq .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ddmpacqehq .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ddmpacqehq .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ddmpacqehq .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ddmpacqehq .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ddmpacqehq .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ddmpacqehq .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ddmpacqehq .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ddmpacqehq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Lever" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Lever</th>
+<th id="Spend" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Annual spend</th>
+<th id="Share" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Share of budget</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Lever">Configuration hardening</td>
+<td class="gt_row gt_right" headers="Spend">$0.60M</td>
+<td class="gt_row gt_right" headers="Share">20%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Lever">Privileged access management</td>
+<td class="gt_row gt_right gt_striped" headers="Spend">$0.81M</td>
+<td class="gt_row gt_right gt_striped" headers="Share">27%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Lever">EDR and managed response</td>
+<td class="gt_row gt_right" headers="Spend">$0.31M</td>
+<td class="gt_row gt_right" headers="Share">10%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Lever">Logging, monitoring and SOC</td>
+<td class="gt_row gt_right gt_striped" headers="Spend">$0.38M</td>
+<td class="gt_row gt_right gt_striped" headers="Share">13%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Lever">Patch velocity</td>
+<td class="gt_row gt_right" headers="Spend">$0.42M</td>
+<td class="gt_row gt_right" headers="Share">14%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Lever">Resilience: backups and IR</td>
+<td class="gt_row gt_right gt_striped" headers="Spend">$0.50M</td>
+<td class="gt_row gt_right gt_striped" headers="Share">17%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Lever" style="font-weight: bold">Total</td>
+<td class="gt_row gt_right" headers="Spend" style="font-weight: bold">$3.00M</td>
+<td class="gt_row gt_right" headers="Share" style="font-weight: bold">100%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</figure>
+</div>
+<p><strong>How to read the table.</strong> Each row is one control lever: the annual amount the recommendation puts on it and that amount’s share of the $3.0M budget. The Total row confirms the allocation spends the whole budget. No lever can take more than 40%, the board’s concentration cap, so shares near that limit show where the optimizer would have liked to go further.</p>
+<p><strong>What the table tells you.</strong> The recommendation leans on privileged access management (27%), configuration hardening (20%), resilience: backups and IR (17%). With it, expected annual loss falls from $0.81M to $0.36M, and TVaR95 from $14.5M to $6.8M. That is inside the $10M appetite. The spend buys only $0.45M a year of expected loss, so the case for spending rests on the worst years.</p>
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(fin)) <span class="fu">missing_result</span>(<span class="st">"finalists"</span>) <span class="cf">else</span> {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  ft <span class="ot">&lt;-</span> fin<span class="sc">$</span>table</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Finalist =</span> ft<span class="sc">$</span>finalist, <span class="at">search =</span> ft<span class="sc">$</span>search_tcor <span class="sc">/</span> <span class="fl">1e6</span>, <span class="at">mean =</span> ft<span class="sc">$</span>mean_tcor <span class="sc">/</span> <span class="fl">1e6</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">se =</span> ft<span class="sc">$</span>se_tcor <span class="sc">/</span> <span class="fl">1e6</span>, <span class="at">tvar =</span> ft<span class="sc">$</span>mean_tvar <span class="sc">/</span> <span class="fl">1e6</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">top =</span> <span class="fu">vapply</span>(fin<span class="sc">$</span>allocations, top_levers_text, <span class="st">""</span>, <span class="at">cfg =</span> cfg, <span class="at">n =</span> <span class="dv">2</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Recommended =</span> <span class="fu">ifelse</span>(ft<span class="sc">$</span>recommended, <span class="st">"Yes"</span>, <span class="st">""</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_house</span>(d) <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_currency</span>(<span class="fu">c</span>(search, mean, se, tvar), <span class="at">decimals =</span> <span class="dv">3</span>, <span class="at">pattern =</span> <span class="st">"{x}M"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">cols_label</span>(<span class="at">search =</span> <span class="st">"Cost of risk in search"</span>, <span class="at">mean =</span> <span class="st">"Mean on fresh years"</span>, <span class="at">se =</span> <span class="st">"Standard error"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>                   <span class="at">tvar =</span> <span class="st">"Mean TVaR95"</span>, <span class="at">top =</span> <span class="st">"Largest shares"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">tab_style</span>(gt<span class="sc">::</span><span class="fu">cell_text</span>(<span class="at">weight =</span> <span class="st">"bold"</span>), gt<span class="sc">::</span><span class="fu">cells_body</span>(<span class="at">rows =</span> Recommended <span class="sc">==</span> <span class="st">"Yes"</span>))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-finalists" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-finalists-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Finalist confirmation: the five best V1 allocations re-scored on fresh simulated years.
+</figcaption>
+<div aria-describedby="tbl-finalists-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="lzkfeyskds" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lzkfeyskds table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#lzkfeyskds thead, #lzkfeyskds tbody, #lzkfeyskds tfoot, #lzkfeyskds tr, #lzkfeyskds td, #lzkfeyskds th {
+  border-style: none;
+}
+
+#lzkfeyskds p {
+  margin: 0;
+  padding: 0;
+}
+
+#lzkfeyskds .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 13px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D5DAE1;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D5DAE1;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#lzkfeyskds .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#lzkfeyskds .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#lzkfeyskds .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#lzkfeyskds .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#lzkfeyskds .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#lzkfeyskds .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#lzkfeyskds .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#lzkfeyskds .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#lzkfeyskds .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#lzkfeyskds .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#lzkfeyskds .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#lzkfeyskds .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#lzkfeyskds .gt_row {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#lzkfeyskds .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lzkfeyskds .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#lzkfeyskds .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#lzkfeyskds .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#lzkfeyskds .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lzkfeyskds .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#lzkfeyskds .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lzkfeyskds .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_striped {
+  background-color: #F7F8FA;
+}
+
+#lzkfeyskds .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lzkfeyskds .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lzkfeyskds .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lzkfeyskds .gt_left {
+  text-align: left;
+}
+
+#lzkfeyskds .gt_center {
+  text-align: center;
+}
+
+#lzkfeyskds .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#lzkfeyskds .gt_font_normal {
+  font-weight: normal;
+}
+
+#lzkfeyskds .gt_font_bold {
+  font-weight: bold;
+}
+
+#lzkfeyskds .gt_font_italic {
+  font-style: italic;
+}
+
+#lzkfeyskds .gt_super {
+  font-size: 65%;
+}
+
+#lzkfeyskds .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#lzkfeyskds .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#lzkfeyskds .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#lzkfeyskds .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#lzkfeyskds .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#lzkfeyskds .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#lzkfeyskds .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#lzkfeyskds .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#lzkfeyskds div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Finalist" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Finalist</th>
+<th id="search" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Cost of risk in search</th>
+<th id="mean" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Mean on fresh years</th>
+<th id="se" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Standard error</th>
+<th id="tvar" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Mean TVaR95</th>
+<th id="top" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Largest shares</th>
+<th id="Recommended" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Recommended</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_right" headers="Finalist">1</td>
+<td class="gt_row gt_right" headers="search">$3.355M</td>
+<td class="gt_row gt_right" headers="mean">$3.354M</td>
+<td class="gt_row gt_right" headers="se">$0.002M</td>
+<td class="gt_row gt_right" headers="tvar">$6.802M</td>
+<td class="gt_row gt_left" headers="top">privileged access management (27%), configuration hardening (22%)</td>
+<td class="gt_row gt_left" headers="Recommended"></td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right gt_striped" headers="Finalist">2</td>
+<td class="gt_row gt_right gt_striped" headers="search">$3.355M</td>
+<td class="gt_row gt_right gt_striped" headers="mean">$3.354M</td>
+<td class="gt_row gt_right gt_striped" headers="se">$0.002M</td>
+<td class="gt_row gt_right gt_striped" headers="tvar">$6.804M</td>
+<td class="gt_row gt_left gt_striped" headers="top">privileged access management (25%), configuration hardening (22%)</td>
+<td class="gt_row gt_left gt_striped" headers="Recommended"></td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Finalist" style="font-weight: bold">3</td>
+<td class="gt_row gt_right" headers="search" style="font-weight: bold">$3.355M</td>
+<td class="gt_row gt_right" headers="mean" style="font-weight: bold">$3.354M</td>
+<td class="gt_row gt_right" headers="se" style="font-weight: bold">$0.002M</td>
+<td class="gt_row gt_right" headers="tvar" style="font-weight: bold">$6.798M</td>
+<td class="gt_row gt_left" headers="top" style="font-weight: bold">privileged access management (27%), configuration hardening (20%)</td>
+<td class="gt_row gt_left" headers="Recommended" style="font-weight: bold">Yes</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right gt_striped" headers="Finalist">4</td>
+<td class="gt_row gt_right gt_striped" headers="search">$3.355M</td>
+<td class="gt_row gt_right gt_striped" headers="mean">$3.355M</td>
+<td class="gt_row gt_right gt_striped" headers="se">$0.002M</td>
+<td class="gt_row gt_right gt_striped" headers="tvar">$6.816M</td>
+<td class="gt_row gt_left gt_striped" headers="top">privileged access management (26%), configuration hardening (22%)</td>
+<td class="gt_row gt_left gt_striped" headers="Recommended"></td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="Finalist">5</td>
+<td class="gt_row gt_right" headers="search">$3.355M</td>
+<td class="gt_row gt_right" headers="mean">$3.354M</td>
+<td class="gt_row gt_right" headers="se">$0.002M</td>
+<td class="gt_row gt_right" headers="tvar">$6.807M</td>
+<td class="gt_row gt_left" headers="top">privileged access management (25%), configuration hardening (22%)</td>
+<td class="gt_row gt_left" headers="Recommended"></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</figure>
+</div>
+<p><strong>How to read the table.</strong> Each row is one of the five best allocations from the search. <em>Cost of risk in search</em> is its total cost of risk on the simulated years used during optimization. <em>Mean on fresh years</em> and <em>Standard error</em> come from re-running it on 10 new sets of 400,000 years. <em>Mean TVaR95</em> is its average worst-year loss, and <em>Largest shares</em> names its two biggest levers.</p>
+<p><strong>What the table tells you.</strong> The five finalists differ by only $584 a year in mean cost of risk, about 0.3 standard errors, and by a similar margin in TVaR95. The data cannot separate them on cost alone, which is why the tie-break uses TVaR95. Several different mixes are near-equivalent. The board can treat the recommendation as one member of a family of good allocations, not a precise optimum.</p>
+</section>
+<section id="v2-average-loss-against-worst-year-loss" class="level2">
+<h2 class="anchored" data-anchor-id="v2-average-loss-against-worst-year-loss">V2: average loss against worst-year loss</h2>
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(v2) <span class="sc">||</span> <span class="fu">is.null</span>(res<span class="sc">$</span>baselines)) <span class="fu">missing_result</span>(<span class="st">"v2"</span>) <span class="cf">else</span> <span class="fu">plot_pareto</span>(v2, pts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-v2-pareto" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatter of expected annual loss against TVaR95 for allocations of the fixed budget. Gray points form an almost straight line rising to the upper right. The Pareto front is a single point at the lower left, beside the V1 recommendation; the equal split, random search and space filling sit slightly up the line and the insurer checklist further up.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-v2-pareto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="optimization_files/figure-html/fig-v2-pareto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: V2 trade-off at the fixed budget: every allocation evaluated (gray), the Pareto front (navy) and the comparison methods."><img src="optimization_files/figure-html/fig-v2-pareto-1.png" class="img-fluid figure-img" alt="A scatter of expected annual loss against TVaR95 for allocations of the fixed budget. Gray points form an almost straight line rising to the upper right. The Pareto front is a single point at the lower left, beside the V1 recommendation; the equal split, random search and space filling sit slightly up the line and the insurer checklist further up." width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-v2-pareto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: V2 trade-off at the fixed budget: every allocation evaluated (gray), the Pareto front (navy) and the comparison methods.
+</figcaption>
+</figure>
+</div>
+<p><strong>How to read the plot.</strong> Each gray point is one allocation of the $3.0M budget evaluated during the V2 search. The horizontal axis is expected annual loss and the vertical axis is TVaR95, so lower-left is better on both. The navy step line is the Pareto front: allocations that no other allocation beats on both measures at once. The colored markers are the recommendation and the comparison methods.</p>
+<p><strong>What the plot tells you.</strong> At a fixed budget there is no trade-off. The front collapses to a single allocation, with expected loss $0.355M and TVaR95 $6.81M, beside the V1 recommendation. The gray cloud is almost a straight rising line: ransomware drives both measures, so cutting average loss also cuts worst-year loss. The real trade-off is between spend and worst-year loss, which V3 maps.</p>
+</section>
+<section id="v3-the-board-frontier" class="level2">
+<h2 class="anchored" data-anchor-id="v3-the-board-frontier">V3: the board frontier</h2>
+<p>V3 lets the budget vary from zero to $5M and traces the lowest TVaR95 the firm can buy at each spend level.</p>
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(v3)) <span class="fu">missing_result</span>(<span class="st">"v3"</span>) <span class="cf">else</span> <span class="fu">plot_board_frontier</span>(v3<span class="sc">$</span>frontier, app, <span class="at">zero_tvar =</span> res<span class="sc">$</span>calibration<span class="sc">$</span>tvar)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-v3-frontier" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A falling step line from the zero-spend TVaR95 at the left down to the lowest worst-year loss at 5 million dollars of spend. A dashed amber appetite line at 10 million crosses the curve at low spend. Open circles mark 1.5, 3 and 5 million dollars and an amber diamond marks the knee.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-v3-frontier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="optimization_files/figure-html/fig-v3-frontier-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Board frontier (V3): the lowest TVaR95 found at each level of annual control spend, with the appetite line, the three budget points and the knee."><img src="optimization_files/figure-html/fig-v3-frontier-1.png" class="img-fluid figure-img" alt="A falling step line from the zero-spend TVaR95 at the left down to the lowest worst-year loss at 5 million dollars of spend. A dashed amber appetite line at 10 million crosses the curve at low spend. Open circles mark 1.5, 3 and 5 million dollars and an amber diamond marks the knee." width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-v3-frontier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Board frontier (V3): the lowest TVaR95 found at each level of annual control spend, with the appetite line, the three budget points and the knee.
+</figcaption>
+</figure>
+</div>
+<p><strong>How to read the plot.</strong> The horizontal axis is annual spend on new controls and the vertical axis is TVaR95, the average loss in the worst 1-in-20 years. The navy step line is the best result found at each spend level: no allocation in the search did better for the same money. The dashed amber line is the board’s $10M appetite. Circles mark three budget levels; the diamond is the knee, where returns start to fall off.</p>
+<p><strong>What the plot tells you.</strong> Spending $1.5M brings TVaR95 to $9.0M; $3.0M brings it to $6.9M, and $5.0M to $5.6M. The cheapest point inside the appetite costs $1.10M, well under the approved budget. The knee sits at $1.64M, with TVaR95 of $8.6M. Beyond it each extra million buys less protection: the first $1.5M removes $5.5M of worst-year loss, while the step from $3M to $5M removes $1.4M.</p>
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(v3)) <span class="fu">missing_result</span>(<span class="st">"v3"</span>) <span class="cf">else</span> <span class="fu">plot_allocation_mix</span>(v3<span class="sc">$</span>frontier, cfg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-v3-mix" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal stacked bars, one per frontier point from low to high spend. Each bar is split into colored segments for the six levers; the bars lengthen with spend and the mix shifts as more levers are funded.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-v3-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="optimization_files/figure-html/fig-v3-mix-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Allocation mix along the frontier: how the best allocation changes as total spend rises."><img src="optimization_files/figure-html/fig-v3-mix-1.png" class="img-fluid figure-img" alt="Horizontal stacked bars, one per frontier point from low to high spend. Each bar is split into colored segments for the six levers; the bars lengthen with spend and the mix shifts as more levers are funded." width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-v3-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Allocation mix along the frontier: how the best allocation changes as total spend rises.
+</figcaption>
+</figure>
+</div>
+<p><strong>How to read the plot.</strong> Each bar is one allocation on the frontier, ordered from the lowest spend at the bottom to the highest at the top. The label gives its total spend and the TVaR95 it achieves. Each colored segment is the amount on one lever, so a segment’s length is that lever’s spend and the bar’s length is the total.</p>
+<p><strong>What the plot tells you.</strong> From about $1M upward, privileged access and hardening form the core of every frontier allocation; both cut ransomware and breach frequency. As spend rises, resilience, patching and logging take a growing share. Diminishing returns make the first dollars on each lever the most valuable. The frontier is a sequence of different allocations, not one allocation scaled up, so a board that moves to a larger budget should expect the mix to change.</p>
+</section>
+<section id="comparison-with-simpler-methods" class="level2">
+<h2 class="anchored" data-anchor-id="comparison-with-simpler-methods">Comparison with simpler methods</h2>
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(res<span class="sc">$</span>baselines) <span class="sc">||</span> <span class="fu">is.null</span>(res<span class="sc">$</span>v1)) <span class="fu">missing_result</span>(<span class="st">"baselines"</span>) <span class="cf">else</span> {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  mt <span class="ot">&lt;-</span> <span class="fu">methods_table_data</span>(res)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_house</span>(mt) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_currency</span>(<span class="fu">c</span>(ale, tvar), <span class="at">decimals =</span> <span class="dv">3</span>, <span class="at">pattern =</span> <span class="st">"{x}M"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_percent</span>(excess, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">cols_label</span>(<span class="at">method =</span> <span class="st">"Method"</span>, <span class="at">runs =</span> <span class="st">"Seeds"</span>, <span class="at">ale =</span> <span class="st">"Expected annual loss"</span>, <span class="at">tvar =</span> <span class="st">"TVaR95"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>                   <span class="at">excess =</span> <span class="st">"Excess expected loss"</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-methods" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Fixed-budget comparison: the best allocation each method found, scored on the same simulated years.
+</figcaption>
+<div aria-describedby="tbl-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="tbpylklpsm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tbpylklpsm table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#tbpylklpsm thead, #tbpylklpsm tbody, #tbpylklpsm tfoot, #tbpylklpsm tr, #tbpylklpsm td, #tbpylklpsm th {
+  border-style: none;
+}
+
+#tbpylklpsm p {
+  margin: 0;
+  padding: 0;
+}
+
+#tbpylklpsm .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 13px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D5DAE1;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D5DAE1;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#tbpylklpsm .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#tbpylklpsm .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#tbpylklpsm .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#tbpylklpsm .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#tbpylklpsm .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#tbpylklpsm .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#tbpylklpsm .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#tbpylklpsm .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#tbpylklpsm .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#tbpylklpsm .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#tbpylklpsm .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#tbpylklpsm .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#tbpylklpsm .gt_row {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#tbpylklpsm .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#tbpylklpsm .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#tbpylklpsm .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#tbpylklpsm .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#tbpylklpsm .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_striped {
+  background-color: #F7F8FA;
+}
+
+#tbpylklpsm .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_left {
+  text-align: left;
+}
+
+#tbpylklpsm .gt_center {
+  text-align: center;
+}
+
+#tbpylklpsm .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#tbpylklpsm .gt_font_normal {
+  font-weight: normal;
+}
+
+#tbpylklpsm .gt_font_bold {
+  font-weight: bold;
+}
+
+#tbpylklpsm .gt_font_italic {
+  font-style: italic;
+}
+
+#tbpylklpsm .gt_super {
+  font-size: 65%;
+}
+
+#tbpylklpsm .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#tbpylklpsm .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#tbpylklpsm .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#tbpylklpsm .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#tbpylklpsm .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#tbpylklpsm .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#tbpylklpsm .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#tbpylklpsm .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#tbpylklpsm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="method" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Method</th>
+<th id="runs" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Seeds</th>
+<th id="ale" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Expected annual loss</th>
+<th id="tvar" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">TVaR95</th>
+<th id="excess" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Excess expected loss</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="method">Bayesian optimization (EI)</td>
+<td class="gt_row gt_right" headers="runs">5</td>
+<td class="gt_row gt_right" headers="ale">$0.355M</td>
+<td class="gt_row gt_right" headers="tvar">$6.816M</td>
+<td class="gt_row gt_right" headers="excess">0.0%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="method">Bayesian optimization (CB)</td>
+<td class="gt_row gt_right gt_striped" headers="runs">3</td>
+<td class="gt_row gt_right gt_striped" headers="ale">$0.359M</td>
+<td class="gt_row gt_right gt_striped" headers="tvar">$6.878M</td>
+<td class="gt_row gt_right gt_striped" headers="excess">1.0%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="method">Bayesian optimization (forest surrogate)</td>
+<td class="gt_row gt_right" headers="runs">1</td>
+<td class="gt_row gt_right" headers="ale">$0.359M</td>
+<td class="gt_row gt_right" headers="tvar">$6.879M</td>
+<td class="gt_row gt_right" headers="excess">1.0%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="method">Random search</td>
+<td class="gt_row gt_right gt_striped" headers="runs">5</td>
+<td class="gt_row gt_right gt_striped" headers="ale">$0.363M</td>
+<td class="gt_row gt_right gt_striped" headers="tvar">$6.983M</td>
+<td class="gt_row gt_right gt_striped" headers="excess">2.3%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="method">Space filling</td>
+<td class="gt_row gt_right" headers="runs">5</td>
+<td class="gt_row gt_right" headers="ale">$0.359M</td>
+<td class="gt_row gt_right" headers="tvar">$6.886M</td>
+<td class="gt_row gt_right" headers="excess">1.0%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="method">Equal split</td>
+<td class="gt_row gt_right gt_striped" headers="runs">1</td>
+<td class="gt_row gt_right gt_striped" headers="ale">$0.364M</td>
+<td class="gt_row gt_right gt_striped" headers="tvar">$6.976M</td>
+<td class="gt_row gt_right gt_striped" headers="excess">2.5%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="method">Insurer checklist</td>
+<td class="gt_row gt_right" headers="runs">1</td>
+<td class="gt_row gt_right" headers="ale">$0.378M</td>
+<td class="gt_row gt_right" headers="tvar">$7.227M</td>
+<td class="gt_row gt_right" headers="excess">6.5%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</figure>
+</div>
+<p><strong>How to read the table.</strong> Each row is one way of choosing an allocation of the $3.0M budget. Searches with several random seeds report the median, over seeds, of each seed’s best allocation. All are scored on the same simulated years. <em>Excess expected loss</em> is how much higher the method’s expected annual loss is than the best in the table. A small number here can still be real money once multiplied over several years.</p>
+<p><strong>What the table tells you.</strong> Bayesian optimization with expected improvement found the lowest expected loss of any method. Random search ends 2.3% higher and space filling 1.0% higher, with the same number of runs. The equal split leaves 2.5% excess and the insurer checklist 6.5%. Measured against the whole $3M budget, every gap is small: allocation matters much less than the decision to spend and how much.</p>
+</section>
+<section id="ground-truth-and-search-efficiency" class="level2">
+<h2 class="anchored" data-anchor-id="ground-truth-and-search-efficiency">Ground truth and search efficiency</h2>
+<p>To test whether the optimizer finds the true best allocation, the problem was cut to three levers (configuration hardening, EDR and managed response, resilience: backups and IR). Every allocation on a 1% grid was simulated, 231 points in all. Bayesian optimization, random search and space filling then each ran 10 times with 40 simulator runs.</p>
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(eff)) <span class="fu">missing_result</span>(<span class="st">"efficiency"</span>) <span class="cf">else</span> <span class="fu">plot_convergence</span>(eff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-convergence" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels on a log scale. In the three-lever panel the Bayesian optimization line drops below random search and space filling within a few runs and keeps falling. In the six-lever panel the same ordering holds, with wider bands.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-convergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="optimization_files/figure-html/fig-convergence-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Convergence: excess expected loss of the best allocation found so far, by number of simulator runs (median line, band from best to worst seed)."><img src="optimization_files/figure-html/fig-convergence-1.png" class="img-fluid figure-img" alt="Two panels on a log scale. In the three-lever panel the Bayesian optimization line drops below random search and space filling within a few runs and keeps falling. In the six-lever panel the same ordering holds, with wider bands." width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-convergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Convergence: excess expected loss of the best allocation found so far, by number of simulator runs (median line, band from best to worst seed).
+</figcaption>
+</figure>
+</div>
+<p><strong>How to read the plot.</strong> The horizontal axis counts simulator runs and the vertical axis is the excess expected loss of the best allocation found so far, on a log scale, so each gridline is ten times smaller. Lines are medians across seeds and shaded bands span the best to the worst seed. The top panel measures against the exact grid optimum; the bottom panel uses the best six-lever allocation any method found.</p>
+<p><strong>What the plot tells you.</strong> With three levers, the median Bayesian optimization run ends slightly <em>better</em> than the best grid point (-0.015%), because it searches between grid points. Random search ends 0.049% above it. With six levers the gap is wider: after 120 runs the median random-search run is 2.3% above the best allocation found. Bayesian optimization beats random search, so the plan’s stop point did not trigger.</p>
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(eff) <span class="sc">||</span> <span class="fu">is.null</span>(gtr)) <span class="fu">missing_result</span>(<span class="st">"efficiency"</span>) <span class="cf">else</span> <span class="fu">ground_truth_comparison</span>(eff, gtr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-ground-truth" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ground-truth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Three-lever ground truth: excess expected loss and speed of each method against the exact grid optimum.
+</figcaption>
+<div aria-describedby="tbl-ground-truth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="iswrrorilx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#iswrrorilx table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#iswrrorilx thead, #iswrrorilx tbody, #iswrrorilx tfoot, #iswrrorilx tr, #iswrrorilx td, #iswrrorilx th {
+  border-style: none;
+}
+
+#iswrrorilx p {
+  margin: 0;
+  padding: 0;
+}
+
+#iswrrorilx .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 13px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D5DAE1;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D5DAE1;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#iswrrorilx .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#iswrrorilx .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#iswrrorilx .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#iswrrorilx .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#iswrrorilx .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#iswrrorilx .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#iswrrorilx .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#iswrrorilx .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#iswrrorilx .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#iswrrorilx .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#iswrrorilx .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#iswrrorilx .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#iswrrorilx .gt_row {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#iswrrorilx .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iswrrorilx .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#iswrrorilx .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#iswrrorilx .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#iswrrorilx .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iswrrorilx .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#iswrrorilx .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iswrrorilx .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_striped {
+  background-color: #F7F8FA;
+}
+
+#iswrrorilx .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iswrrorilx .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#iswrrorilx .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#iswrrorilx .gt_left {
+  text-align: left;
+}
+
+#iswrrorilx .gt_center {
+  text-align: center;
+}
+
+#iswrrorilx .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#iswrrorilx .gt_font_normal {
+  font-weight: normal;
+}
+
+#iswrrorilx .gt_font_bold {
+  font-weight: bold;
+}
+
+#iswrrorilx .gt_font_italic {
+  font-style: italic;
+}
+
+#iswrrorilx .gt_super {
+  font-size: 65%;
+}
+
+#iswrrorilx .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#iswrrorilx .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#iswrrorilx .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#iswrrorilx .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#iswrrorilx .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#iswrrorilx .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#iswrrorilx .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#iswrrorilx .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#iswrrorilx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="gt_col_headings gt_spanner_row header">
+<th rowspan="2" id="Method" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Method</th>
+<th colspan="3" id="Median-excess-loss" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+Median excess loss
+</div></th>
+<th colspan="3" id="Speed-(median-over-seeds)" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+Speed (median over seeds)
+</div></th>
+</tr>
+<tr class="gt_col_headings even">
+<th id="r10" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">After 10 runs</th>
+<th id="r20" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">After 20 runs</th>
+<th id="r40" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">After 40 runs</th>
+<th id="e1" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Runs to within 1%</th>
+<th id="e01" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Runs to within 0.1%</th>
+<th id="hit01" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Runs reaching 0.1%</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Method">Bayesian optimization</td>
+<td class="gt_row gt_right" headers="r10">0.100%</td>
+<td class="gt_row gt_right" headers="r20">0.036%</td>
+<td class="gt_row gt_right" headers="r40">−0.015%</td>
+<td class="gt_row gt_right" headers="e1">2</td>
+<td class="gt_row gt_right" headers="e01">10</td>
+<td class="gt_row gt_right" headers="hit01">100%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Method">Random search</td>
+<td class="gt_row gt_right gt_striped" headers="r10">0.490%</td>
+<td class="gt_row gt_right gt_striped" headers="r20">0.066%</td>
+<td class="gt_row gt_right gt_striped" headers="r40">0.049%</td>
+<td class="gt_row gt_right gt_striped" headers="e1">1</td>
+<td class="gt_row gt_right gt_striped" headers="e01">13</td>
+<td class="gt_row gt_right gt_striped" headers="hit01">90%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Method">Space filling</td>
+<td class="gt_row gt_right" headers="r10">0.197%</td>
+<td class="gt_row gt_right" headers="r20">0.101%</td>
+<td class="gt_row gt_right" headers="r40">0.022%</td>
+<td class="gt_row gt_right" headers="e1">2</td>
+<td class="gt_row gt_right" headers="e01">10</td>
+<td class="gt_row gt_right" headers="hit01">80%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</figure>
+</div>
+<p><strong>How to read the table.</strong> Each row is one search method on the three-lever problem. The first three columns give the median excess expected loss of its best allocation after 10, 20 and 40 runs. The speed columns give the median number of runs needed to come within 1% and 0.1% of the exact optimum, and the share of seeds that ever reached 0.1%. The optimum puts $1.20M on configuration hardening, $0.90M on EDR and managed response, $0.90M on resilience: backups and IR.</p>
+<p><strong>What the table tells you.</strong> Every method gets within 1% almost immediately, because the whole three-lever grid spans only 3.0% in expected loss. To reach 0.1%, Bayesian optimization needs a median of 10.5 runs, against 13 for random search and 10.5 for space filling. Its edge on this easy problem is reliability, not speed: every seed reaches 0.1% and keeps improving past it.</p>
+<p><strong>Multi-objective methods.</strong> Hypervolume measures how much of the objective space a front dominates; bigger is better. The reference point is 1.1 times the worst value seen. The median final hypervolume was ParEGO 0.301 against SMS-EGO 0.302 for V2, and ParEGO 30.011 against SMS-EGO 30.424 for V3. With 3 and 2 seeds, small differences between the two methods are within seed-to-seed noise.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
+      <a href="./model.html" class="pagination-link" aria-label="Model">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Model</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./robustness.html" class="pagination-link" aria-label="Robustness">
+        <span class="nav-page-text">Robustness</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Spending to the Frontier: Optimization"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "How Bayesian optimization searched the budget, what it found and how it compares with simpler methods"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/_setup.R"</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_all</span>()</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>app <span class="ot">&lt;-</span> <span class="fu">param</span>(reg, <span class="st">"ORG_APPETITE_TVAR95"</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>budget <span class="ot">&lt;-</span> <span class="fu">param</span>(reg, <span class="st">"BUDGET_TOTAL"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>oc <span class="ot">&lt;-</span> cfg<span class="sc">$</span>optimization</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>fin <span class="ot">&lt;-</span> res<span class="sc">$</span>finalists; v3 <span class="ot">&lt;-</span> res<span class="sc">$</span>v3; v2 <span class="ot">&lt;-</span> res<span class="sc">$</span>v2; eff <span class="ot">&lt;-</span> res<span class="sc">$</span>efficiency; gtr <span class="ot">&lt;-</span> res<span class="sc">$</span>ground_truth</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>fr <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">as.data.frame</span>(v3<span class="sc">$</span>frontier<span class="sc">$</span>front))</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>first_within <span class="ot">&lt;-</span> <span class="fu">safe</span>(fr[fr<span class="sc">$</span>tvar <span class="sc">&lt;=</span> app <span class="sc">/</span> <span class="fl">1e6</span>, ][<span class="dv">1</span>, ])</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>tg <span class="ot">&lt;-</span> <span class="fu">safe</span>(v3<span class="sc">$</span>frontier<span class="sc">$</span>targets)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>kn <span class="ot">&lt;-</span> <span class="fu">safe</span>(v3<span class="sc">$</span>frontier<span class="sc">$</span>knee)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>hv_final <span class="ot">&lt;-</span> <span class="cf">function</span>(h) {</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  last <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">split</span>(h<span class="sc">$</span>curve, h<span class="sc">$</span>curve<span class="sc">$</span>run), <span class="cf">function</span>(d) d[<span class="fu">nrow</span>(d), ]))</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  stats<span class="sc">::</span><span class="fu">aggregate</span>(hv <span class="sc">~</span> method, last, stats<span class="sc">::</span>median)</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## How Bayesian optimization works</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>Each simulator run takes a fraction of a second, but a careful search of six levers would need thousands of them, and every robustness draw repeats the search. Bayesian optimization keeps the number of runs small. It fits a cheap statistical stand-in for the simulator (the *surrogate*, here a Gaussian process) to the runs so far. It then uses an *acquisition* rule, expected improvement, to pick the next allocation where improvement is most likely or the surrogate is most unsure. The example below shows this on a one-lever problem.</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-surrogate-steps</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Teaching example: splitting the budget between resilience and privileged access to minimize TVaR95. The navy line is the surrogate's estimate, the gray band its uncertainty, the dashed line the true curve and the amber area the expected improvement; the amber line marks the next run."</span></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Three panels showing the surrogate after 4, 6 and 9 simulator runs. The uncertainty band narrows around the runs, the estimate converges on the dashed true curve near its minimum, and the expected-improvement area shrinks and concentrates near the best share."</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4.6</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(res<span class="sc">$</span>surrogate_demo)) <span class="fu">missing_result</span>(<span class="st">"surrogate_demo"</span>) <span class="cf">else</span> <span class="fu">plot_surrogate_steps</span>(res<span class="sc">$</span>surrogate_demo)</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>sd <span class="ot">&lt;-</span> res<span class="sc">$</span>surrogate_demo</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>sd_best <span class="ot">&lt;-</span> <span class="fu">safe</span>(sd<span class="sc">$</span>truth[<span class="fu">which.min</span>(sd<span class="sc">$</span>truth<span class="sc">$</span>tvar), ])</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>sd_last <span class="ot">&lt;-</span> <span class="fu">safe</span>(sd<span class="sc">$</span>stages[[<span class="fu">length</span>(sd<span class="sc">$</span>stages)]])</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each panel is one stage of the search. The horizontal axis is the share of the <span class="in">`r fmt_m(budget, 0)`</span> budget given to resilience, with the rest going to privileged access. The circles are simulator runs. The navy line and gray band are the surrogate's best guess and its uncertainty. The amber area at the bottom is expected improvement, and the amber vertical line is the run it picks next.</span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** With four runs the surrogate is unsure between them, so expected improvement is spread out. After <span class="in">`r safe(nrow(sd_last$points))`</span> runs the band is narrow near the bottom of the curve, and the search is closing in on the true best share of about <span class="in">`r safe(fmt_pct(sd_best$share))`</span>. The method spends runs where they can still change the answer, not evenly across the range. The six-lever search applies the same idea in six dimensions.</span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a><span class="fu">## The three study variants</span></span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variant <span class="pp">|</span> Question <span class="pp">|</span> Budget <span class="pp">|</span> Objectives (minimized) <span class="pp">|</span> Method <span class="pp">|</span></span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---|</span></span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> V1 <span class="pp">|</span> How should the fixed budget be split? <span class="pp">|</span> <span class="in">`r fmt_m(budget, 1)`</span> <span class="pp">|</span> Total cost of risk (expected annual loss plus spend) <span class="pp">|</span> Expected improvement (EI); confidence-bound (CB) and random-forest checks <span class="pp">|</span></span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> V2 <span class="pp">|</span> What is the trade-off between average and worst-year loss at that budget? <span class="pp">|</span> <span class="in">`r fmt_m(budget, 1)`</span> <span class="pp">|</span> Expected annual loss, TVaR95 <span class="pp">|</span> ParEGO and SMS-EGO <span class="pp">|</span></span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> V3 <span class="pp">|</span> How much worst-year loss does each extra dollar buy? <span class="pp">|</span> Up to <span class="in">`r fmt_m(cfg$variants$v3_frontier$budget_max, 0)`</span> <span class="pp">|</span> Spend, TVaR95 <span class="pp">|</span> ParEGO and SMS-EGO <span class="pp">|</span></span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>Every run starts from a <span class="in">`r oc$n_init`</span>-point Latin hypercube design and uses <span class="in">`r oc$n_evals`</span> simulator runs in total. The surrogate is a Gaussian process with a Matérn 5/2 kernel and an estimated noise term. Expected improvement is maximized by evaluating 10,000 random candidates. V1 also stops after <span class="in">`r oc$stop_no_improve`</span> runs without improvement. V1 used <span class="in">`r cfg$production$v1$ei_seeds`</span> independent EI seeds, <span class="in">`r cfg$production$v1$cb_seeds`</span> CB seeds and <span class="in">`r cfg$production$v1$rf_seeds`</span> random-forest seed. V2 and V3 used <span class="in">`r cfg$production$multi$parego_seeds`</span> ParEGO and <span class="in">`r cfg$production$multi$smsego_seeds`</span> SMS-EGO seeds each.</span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a><span class="fu">## V1: the recommended allocation</span></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a>V1 asks the board's first question: given <span class="in">`r fmt_m(budget, 1)`</span>, where should it go? The five best allocations across the EI seeds were re-scored on <span class="in">`r oc$finalist_repeats`</span> fresh sets of simulated years. The recommendation has the lowest average total cost of risk; among finalists within one standard error of it, the one with the lower TVaR95 wins.</span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-v1-best</span></span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Recommended allocation of the fixed budget (V1)."</span></span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(fin)) <span class="fu">missing_result</span>(<span class="st">"finalists"</span>) <span class="cf">else</span> <span class="fu">allocation_table</span>(fin<span class="sc">$</span>recommended_alloc, cfg)</span>
+<span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one control lever: the annual amount the recommendation puts on it and that amount's share of the <span class="in">`r fmt_m(budget, 1)`</span> budget. The Total row confirms the allocation spends the whole budget. No lever can take more than <span class="in">`r fmt_pct(param(reg, "BUDGET_MAX_SHARE"))`</span>, the board's concentration cap, so shares near that limit show where the optimizer would have liked to go further.</span>
+<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** The recommendation leans on <span class="in">`r safe(top_levers_text(fin$recommended_alloc, cfg))`</span>. With it, expected annual loss falls from <span class="in">`r safe(fmt_m(res$calibration$ale))`</span> to <span class="in">`r safe(fmt_m(fin$rec_metrics$ale))`</span>, and TVaR95 from <span class="in">`r safe(fmt_m(res$calibration$tvar, 1))`</span> to <span class="in">`r safe(fmt_m(fin$rec_metrics$tvar, 1))`</span>. That is <span class="in">`r safe(if (fin$rec_metrics$tvar &lt;= app) "inside" else "outside")`</span> the <span class="in">`r fmt_m(app, 0)`</span> appetite. The spend buys only <span class="in">`r safe(fmt_m(res$calibration$ale - fin$rec_metrics$ale))`</span> a year of expected loss, so the case for spending rests on the worst years.</span>
+<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-finalists</span></span>
+<span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Finalist confirmation: the five best V1 allocations re-scored on fresh simulated years."</span></span>
+<span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(fin)) <span class="fu">missing_result</span>(<span class="st">"finalists"</span>) <span class="cf">else</span> {</span>
+<span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a>  ft <span class="ot">&lt;-</span> fin<span class="sc">$</span>table</span>
+<span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Finalist =</span> ft<span class="sc">$</span>finalist, <span class="at">search =</span> ft<span class="sc">$</span>search_tcor <span class="sc">/</span> <span class="fl">1e6</span>, <span class="at">mean =</span> ft<span class="sc">$</span>mean_tcor <span class="sc">/</span> <span class="fl">1e6</span>,</span>
+<span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a>                  <span class="at">se =</span> ft<span class="sc">$</span>se_tcor <span class="sc">/</span> <span class="fl">1e6</span>, <span class="at">tvar =</span> ft<span class="sc">$</span>mean_tvar <span class="sc">/</span> <span class="fl">1e6</span>,</span>
+<span id="cb10-89"><a href="#cb10-89" aria-hidden="true" tabindex="-1"></a>                  <span class="at">top =</span> <span class="fu">vapply</span>(fin<span class="sc">$</span>allocations, top_levers_text, <span class="st">""</span>, <span class="at">cfg =</span> cfg, <span class="at">n =</span> <span class="dv">2</span>),</span>
+<span id="cb10-90"><a href="#cb10-90" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Recommended =</span> <span class="fu">ifelse</span>(ft<span class="sc">$</span>recommended, <span class="st">"Yes"</span>, <span class="st">""</span>))</span>
+<span id="cb10-91"><a href="#cb10-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_house</span>(d) <span class="sc">|&gt;</span></span>
+<span id="cb10-92"><a href="#cb10-92" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_currency</span>(<span class="fu">c</span>(search, mean, se, tvar), <span class="at">decimals =</span> <span class="dv">3</span>, <span class="at">pattern =</span> <span class="st">"{x}M"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-93"><a href="#cb10-93" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">cols_label</span>(<span class="at">search =</span> <span class="st">"Cost of risk in search"</span>, <span class="at">mean =</span> <span class="st">"Mean on fresh years"</span>, <span class="at">se =</span> <span class="st">"Standard error"</span>,</span>
+<span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a>                   <span class="at">tvar =</span> <span class="st">"Mean TVaR95"</span>, <span class="at">top =</span> <span class="st">"Largest shares"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">tab_style</span>(gt<span class="sc">::</span><span class="fu">cell_text</span>(<span class="at">weight =</span> <span class="st">"bold"</span>), gt<span class="sc">::</span><span class="fu">cells_body</span>(<span class="at">rows =</span> Recommended <span class="sc">==</span> <span class="st">"Yes"</span>))</span>
+<span id="cb10-96"><a href="#cb10-96" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-97"><a href="#cb10-97" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-98"><a href="#cb10-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-101"><a href="#cb10-101" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-102"><a href="#cb10-102" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-103"><a href="#cb10-103" aria-hidden="true" tabindex="-1"></a>ftab <span class="ot">&lt;-</span> <span class="fu">safe</span>(fin<span class="sc">$</span>table)</span>
+<span id="cb10-104"><a href="#cb10-104" aria-hidden="true" tabindex="-1"></a>spread_tcor <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">diff</span>(<span class="fu">range</span>(ftab<span class="sc">$</span>mean_tcor)))</span>
+<span id="cb10-105"><a href="#cb10-105" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-106"><a href="#cb10-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-107"><a href="#cb10-107" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one of the five best allocations from the search. *Cost of risk in search* is its total cost of risk on the simulated years used during optimization. *Mean on fresh years* and *Standard error* come from re-running it on `r oc$finalist_repeats` new sets of `r format(cfg$simulation$n_years, big.mark = ",")` years. *Mean TVaR95* is its average worst-year loss, and *Largest shares* names its two biggest levers.</span>
+<span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** The five finalists differ by only <span class="in">`r safe(fmt_value(spread_tcor, "USD"))`</span> a year in mean cost of risk, about <span class="in">`r safe(sprintf("%.1f", spread_tcor / mean(ftab$se_tcor)))`</span> standard errors, and by a similar margin in TVaR95. The data cannot separate them on cost alone, which is why the tie-break uses TVaR95. Several different mixes are near-equivalent. The board can treat the recommendation as one member of a family of good allocations, not a precise optimum.</span>
+<span id="cb10-110"><a href="#cb10-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a><span class="fu">## V2: average loss against worst-year loss</span></span>
+<span id="cb10-112"><a href="#cb10-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-115"><a href="#cb10-115" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-116"><a href="#cb10-116" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-117"><a href="#cb10-117" aria-hidden="true" tabindex="-1"></a>pts <span class="ot">&lt;-</span> <span class="fu">safe</span>({</span>
+<span id="cb10-118"><a href="#cb10-118" aria-hidden="true" tabindex="-1"></a>  bl <span class="ot">&lt;-</span> res<span class="sc">$</span>baselines</span>
+<span id="cb10-119"><a href="#cb10-119" aria-hidden="true" tabindex="-1"></a>  bestof <span class="ot">&lt;-</span> <span class="cf">function</span>(runs) runs[[<span class="fu">which.min</span>(<span class="fu">vapply</span>(runs, <span class="cf">function</span>(r) r<span class="sc">$</span>best<span class="sc">$</span>tcor, <span class="dv">0</span>))]]<span class="sc">$</span>best</span>
+<span id="cb10-120"><a href="#cb10-120" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">method =</span> <span class="fu">c</span>(<span class="st">"V1 recommendation"</span>, <span class="st">"Equal split"</span>, <span class="st">"Insurer checklist"</span>, <span class="st">"Random search"</span>, <span class="st">"Space filling"</span>),</span>
+<span id="cb10-121"><a href="#cb10-121" aria-hidden="true" tabindex="-1"></a>             <span class="at">ale =</span> <span class="fu">c</span>(fin<span class="sc">$</span>rec_metrics<span class="sc">$</span>ale <span class="sc">/</span> <span class="fl">1e6</span>, bl<span class="sc">$</span>equal_split<span class="sc">$</span>best<span class="sc">$</span>ale, bl<span class="sc">$</span>insurer_checklist<span class="sc">$</span>best<span class="sc">$</span>ale,</span>
+<span id="cb10-122"><a href="#cb10-122" aria-hidden="true" tabindex="-1"></a>                     <span class="fu">bestof</span>(bl<span class="sc">$</span>random_search)<span class="sc">$</span>ale, <span class="fu">bestof</span>(bl<span class="sc">$</span>space_filling)<span class="sc">$</span>ale),</span>
+<span id="cb10-123"><a href="#cb10-123" aria-hidden="true" tabindex="-1"></a>             <span class="at">tvar =</span> <span class="fu">c</span>(fin<span class="sc">$</span>rec_metrics<span class="sc">$</span>tvar <span class="sc">/</span> <span class="fl">1e6</span>, bl<span class="sc">$</span>equal_split<span class="sc">$</span>best<span class="sc">$</span>tvar, bl<span class="sc">$</span>insurer_checklist<span class="sc">$</span>best<span class="sc">$</span>tvar,</span>
+<span id="cb10-124"><a href="#cb10-124" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">bestof</span>(bl<span class="sc">$</span>random_search)<span class="sc">$</span>tvar, <span class="fu">bestof</span>(bl<span class="sc">$</span>space_filling)<span class="sc">$</span>tvar))</span>
+<span id="cb10-125"><a href="#cb10-125" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb10-126"><a href="#cb10-126" aria-hidden="true" tabindex="-1"></a>v2f <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">as.data.frame</span>(v2<span class="sc">$</span>front))</span>
+<span id="cb10-127"><a href="#cb10-127" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-128"><a href="#cb10-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-131"><a href="#cb10-131" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-132"><a href="#cb10-132" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-v2-pareto</span></span>
+<span id="cb10-133"><a href="#cb10-133" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "V2 trade-off at the fixed budget: every allocation evaluated (gray), the Pareto front (navy) and the comparison methods."</span></span>
+<span id="cb10-134"><a href="#cb10-134" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A scatter of expected annual loss against TVaR95 for allocations of the fixed budget. Gray points form an almost straight line rising to the upper right. The Pareto front is a single point at the lower left, beside the V1 recommendation; the equal split, random search and space filling sit slightly up the line and the insurer checklist further up."</span></span>
+<span id="cb10-135"><a href="#cb10-135" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.4</span></span>
+<span id="cb10-136"><a href="#cb10-136" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb10-137"><a href="#cb10-137" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(v2) <span class="sc">||</span> <span class="fu">is.null</span>(res<span class="sc">$</span>baselines)) <span class="fu">missing_result</span>(<span class="st">"v2"</span>) <span class="cf">else</span> <span class="fu">plot_pareto</span>(v2, pts)</span>
+<span id="cb10-138"><a href="#cb10-138" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-139"><a href="#cb10-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-140"><a href="#cb10-140" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each gray point is one allocation of the <span class="in">`r fmt_m(budget, 1)`</span> budget evaluated during the V2 search. The horizontal axis is expected annual loss and the vertical axis is TVaR95, so lower-left is better on both. The navy step line is the Pareto front: allocations that no other allocation beats on both measures at once. The colored markers are the recommendation and the comparison methods.</span>
+<span id="cb10-141"><a href="#cb10-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-142"><a href="#cb10-142" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** At a fixed budget there is no trade-off. The front collapses to <span class="in">`r safe(if (nrow(v2f) == 1) "a single allocation" else paste(nrow(v2f), "allocations"))`</span>, with expected loss <span class="in">`r safe(fmt_m(min(v2f$ale) * 1e6, 3))`</span> and TVaR95 <span class="in">`r safe(fmt_m(min(v2f$tvar) * 1e6, 2))`</span>, beside the V1 recommendation. The gray cloud is almost a straight rising line: ransomware drives both measures, so cutting average loss also cuts worst-year loss. The real trade-off is between spend and worst-year loss, which V3 maps.</span>
+<span id="cb10-143"><a href="#cb10-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-144"><a href="#cb10-144" aria-hidden="true" tabindex="-1"></a><span class="fu">## V3: the board frontier</span></span>
+<span id="cb10-145"><a href="#cb10-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-146"><a href="#cb10-146" aria-hidden="true" tabindex="-1"></a>V3 lets the budget vary from zero to <span class="in">`r fmt_m(cfg$variants$v3_frontier$budget_max, 0)`</span> and traces the lowest TVaR95 the firm can buy at each spend level.</span>
+<span id="cb10-147"><a href="#cb10-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-150"><a href="#cb10-150" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-151"><a href="#cb10-151" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-v3-frontier</span></span>
+<span id="cb10-152"><a href="#cb10-152" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Board frontier (V3): the lowest TVaR95 found at each level of annual control spend, with the appetite line, the three budget points and the knee."</span></span>
+<span id="cb10-153"><a href="#cb10-153" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A falling step line from the zero-spend TVaR95 at the left down to the lowest worst-year loss at 5 million dollars of spend. A dashed amber appetite line at 10 million crosses the curve at low spend. Open circles mark 1.5, 3 and 5 million dollars and an amber diamond marks the knee."</span></span>
+<span id="cb10-154"><a href="#cb10-154" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.6</span></span>
+<span id="cb10-155"><a href="#cb10-155" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb10-156"><a href="#cb10-156" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(v3)) <span class="fu">missing_result</span>(<span class="st">"v3"</span>) <span class="cf">else</span> <span class="fu">plot_board_frontier</span>(v3<span class="sc">$</span>frontier, app, <span class="at">zero_tvar =</span> res<span class="sc">$</span>calibration<span class="sc">$</span>tvar)</span>
+<span id="cb10-157"><a href="#cb10-157" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-158"><a href="#cb10-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-159"><a href="#cb10-159" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** The horizontal axis is annual spend on new controls and the vertical axis is TVaR95, the average loss in the worst 1-in-20 years. The navy step line is the best result found at each spend level: no allocation in the search did better for the same money. The dashed amber line is the board's <span class="in">`r fmt_m(app, 0)`</span> appetite. Circles mark three budget levels; the diamond is the knee, where returns start to fall off.</span>
+<span id="cb10-160"><a href="#cb10-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-161"><a href="#cb10-161" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** Spending <span class="in">`r safe(fmt_m(tg$spend[1] * 1e6, 1))`</span> brings TVaR95 to <span class="in">`r safe(fmt_m(tg$tvar[1] * 1e6, 1))`</span>; <span class="in">`r safe(fmt_m(tg$spend[2] * 1e6, 1))`</span> brings it to <span class="in">`r safe(fmt_m(tg$tvar[2] * 1e6, 1))`</span>, and <span class="in">`r safe(fmt_m(tg$spend[3] * 1e6, 1))`</span> to <span class="in">`r safe(fmt_m(tg$tvar[3] * 1e6, 1))`</span>. The cheapest point inside the appetite costs <span class="in">`r safe(fmt_m(first_within$spend * 1e6, 2))`</span>, well under the approved budget. The knee sits at <span class="in">`r safe(fmt_m(kn$spend * 1e6, 2))`</span>, with TVaR95 of <span class="in">`r safe(fmt_m(kn$tvar * 1e6, 1))`</span>. Beyond it each extra million buys less protection: the first <span class="in">`r safe(fmt_m(tg$spend[1] * 1e6, 1))`</span> removes <span class="in">`r safe(fmt_m(res$calibration$tvar - tg$tvar[1] * 1e6, 1))`</span> of worst-year loss, while the step from <span class="in">`r safe(fmt_m(tg$spend[2] * 1e6, 0))`</span> to <span class="in">`r safe(fmt_m(tg$spend[3] * 1e6, 0))`</span> removes <span class="in">`r safe(fmt_m((tg$tvar[2] - tg$tvar[3]) * 1e6, 1))`</span>.</span>
+<span id="cb10-162"><a href="#cb10-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-165"><a href="#cb10-165" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-166"><a href="#cb10-166" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-v3-mix</span></span>
+<span id="cb10-167"><a href="#cb10-167" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Allocation mix along the frontier: how the best allocation changes as total spend rises."</span></span>
+<span id="cb10-168"><a href="#cb10-168" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Horizontal stacked bars, one per frontier point from low to high spend. Each bar is split into colored segments for the six levers; the bars lengthen with spend and the mix shifts as more levers are funded."</span></span>
+<span id="cb10-169"><a href="#cb10-169" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.6</span></span>
+<span id="cb10-170"><a href="#cb10-170" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb10-171"><a href="#cb10-171" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(v3)) <span class="fu">missing_result</span>(<span class="st">"v3"</span>) <span class="cf">else</span> <span class="fu">plot_allocation_mix</span>(v3<span class="sc">$</span>frontier, cfg)</span>
+<span id="cb10-172"><a href="#cb10-172" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-173"><a href="#cb10-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-176"><a href="#cb10-176" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-177"><a href="#cb10-177" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-178"><a href="#cb10-178" aria-hidden="true" tabindex="-1"></a>mix_lo <span class="ot">&lt;-</span> <span class="fu">safe</span>({ f <span class="ot">&lt;-</span> fr[fr<span class="sc">$</span>spend <span class="sc">&gt;</span> <span class="fl">0.05</span>, ]; f[<span class="fu">which.min</span>(<span class="fu">abs</span>(f<span class="sc">$</span>spend <span class="sc">-</span> <span class="fu">min</span>(f<span class="sc">$</span>spend))), ] })</span>
+<span id="cb10-179"><a href="#cb10-179" aria-hidden="true" tabindex="-1"></a>mix_shares <span class="ot">&lt;-</span> <span class="cf">function</span>(row) {</span>
+<span id="cb10-180"><a href="#cb10-180" aria-hidden="true" tabindex="-1"></a>  lv <span class="ot">&lt;-</span> <span class="fu">active_levers</span>(cfg); a <span class="ot">&lt;-</span> <span class="fu">unlist</span>(row[<span class="fu">paste0</span>(<span class="st">"alloc_"</span>, lv)]); <span class="fu">names</span>(a) <span class="ot">&lt;-</span> lv</span>
+<span id="cb10-181"><a href="#cb10-181" aria-hidden="true" tabindex="-1"></a>  <span class="fu">top_levers_text</span>(a <span class="sc">*</span> <span class="fl">1e6</span>, cfg, <span class="dv">2</span>)</span>
+<span id="cb10-182"><a href="#cb10-182" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-183"><a href="#cb10-183" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-184"><a href="#cb10-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-185"><a href="#cb10-185" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each bar is one allocation on the frontier, ordered from the lowest spend at the bottom to the highest at the top. The label gives its total spend and the TVaR95 it achieves. Each colored segment is the amount on one lever, so a segment's length is that lever's spend and the bar's length is the total.</span>
+<span id="cb10-186"><a href="#cb10-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-187"><a href="#cb10-187" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** From about $1M upward, privileged access and hardening form the core of every frontier allocation; both cut ransomware and breach frequency. As spend rises, resilience, patching and logging take a growing share. Diminishing returns make the first dollars on each lever the most valuable. The frontier is a sequence of different allocations, not one allocation scaled up, so a board that moves to a larger budget should expect the mix to change.</span>
+<span id="cb10-188"><a href="#cb10-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-189"><a href="#cb10-189" aria-hidden="true" tabindex="-1"></a><span class="fu">## Comparison with simpler methods</span></span>
+<span id="cb10-190"><a href="#cb10-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-193"><a href="#cb10-193" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-194"><a href="#cb10-194" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-methods</span></span>
+<span id="cb10-195"><a href="#cb10-195" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Fixed-budget comparison: the best allocation each method found, scored on the same simulated years."</span></span>
+<span id="cb10-196"><a href="#cb10-196" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb10-197"><a href="#cb10-197" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(res<span class="sc">$</span>baselines) <span class="sc">||</span> <span class="fu">is.null</span>(res<span class="sc">$</span>v1)) <span class="fu">missing_result</span>(<span class="st">"baselines"</span>) <span class="cf">else</span> {</span>
+<span id="cb10-198"><a href="#cb10-198" aria-hidden="true" tabindex="-1"></a>  mt <span class="ot">&lt;-</span> <span class="fu">methods_table_data</span>(res)</span>
+<span id="cb10-199"><a href="#cb10-199" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_house</span>(mt) <span class="sc">|&gt;</span></span>
+<span id="cb10-200"><a href="#cb10-200" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_currency</span>(<span class="fu">c</span>(ale, tvar), <span class="at">decimals =</span> <span class="dv">3</span>, <span class="at">pattern =</span> <span class="st">"{x}M"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-201"><a href="#cb10-201" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_percent</span>(excess, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-202"><a href="#cb10-202" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">cols_label</span>(<span class="at">method =</span> <span class="st">"Method"</span>, <span class="at">runs =</span> <span class="st">"Seeds"</span>, <span class="at">ale =</span> <span class="st">"Expected annual loss"</span>, <span class="at">tvar =</span> <span class="st">"TVaR95"</span>,</span>
+<span id="cb10-203"><a href="#cb10-203" aria-hidden="true" tabindex="-1"></a>                   <span class="at">excess =</span> <span class="st">"Excess expected loss"</span>)</span>
+<span id="cb10-204"><a href="#cb10-204" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-205"><a href="#cb10-205" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-206"><a href="#cb10-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-209"><a href="#cb10-209" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-210"><a href="#cb10-210" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-211"><a href="#cb10-211" aria-hidden="true" tabindex="-1"></a>mt <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">methods_table_data</span>(res))</span>
+<span id="cb10-212"><a href="#cb10-212" aria-hidden="true" tabindex="-1"></a>ex <span class="ot">&lt;-</span> <span class="cf">function</span>(m) <span class="fu">safe</span>(mt<span class="sc">$</span>excess[mt<span class="sc">$</span>method <span class="sc">==</span> m])</span>
+<span id="cb10-213"><a href="#cb10-213" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-214"><a href="#cb10-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-215"><a href="#cb10-215" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one way of choosing an allocation of the <span class="in">`r fmt_m(budget, 1)`</span> budget. Searches with several random seeds report the median, over seeds, of each seed's best allocation. All are scored on the same simulated years. *Excess expected loss* is how much higher the method's expected annual loss is than the best in the table. A small number here can still be real money once multiplied over several years.</span>
+<span id="cb10-216"><a href="#cb10-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-217"><a href="#cb10-217" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Bayesian optimization with expected improvement found the lowest expected loss of any method. Random search ends <span class="in">`r safe(fmt_pct(ex("Random search"), 1))`</span> higher and space filling <span class="in">`r safe(fmt_pct(ex("Space filling"), 1))`</span> higher, with the same number of runs. The equal split leaves <span class="in">`r safe(fmt_pct(ex("Equal split"), 1))`</span> excess and the insurer checklist <span class="in">`r safe(fmt_pct(ex("Insurer checklist"), 1))`</span>. Measured against the whole <span class="in">`r fmt_m(budget, 0)`</span> budget, every gap is small: allocation matters much less than the decision to spend and how much.</span>
+<span id="cb10-218"><a href="#cb10-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-219"><a href="#cb10-219" aria-hidden="true" tabindex="-1"></a><span class="fu">## Ground truth and search efficiency</span></span>
+<span id="cb10-220"><a href="#cb10-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-221"><a href="#cb10-221" aria-hidden="true" tabindex="-1"></a>To test whether the optimizer finds the true best allocation, the problem was cut to three levers (<span class="in">`r paste(lab_lower(lever_labels(cfg, unlist(cfg$ground_truth$levers))), collapse = ", ")`</span>). Every allocation on a <span class="in">`r fmt_pct(cfg$ground_truth$grid_step_share)`</span> grid was simulated, <span class="in">`r safe(gtr$grid$n_points)`</span> points in all. Bayesian optimization, random search and space filling then each ran <span class="in">`r cfg$ground_truth$n_seeds`</span> times with <span class="in">`r cfg$ground_truth$n_evals`</span> simulator runs.</span>
+<span id="cb10-222"><a href="#cb10-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-225"><a href="#cb10-225" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-226"><a href="#cb10-226" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-convergence</span></span>
+<span id="cb10-227"><a href="#cb10-227" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Convergence: excess expected loss of the best allocation found so far, by number of simulator runs (median line, band from best to worst seed)."</span></span>
+<span id="cb10-228"><a href="#cb10-228" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Two panels on a log scale. In the three-lever panel the Bayesian optimization line drops below random search and space filling within a few runs and keeps falling. In the six-lever panel the same ordering holds, with wider bands."</span></span>
+<span id="cb10-229"><a href="#cb10-229" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 7</span></span>
+<span id="cb10-230"><a href="#cb10-230" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb10-231"><a href="#cb10-231" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(eff)) <span class="fu">missing_result</span>(<span class="st">"efficiency"</span>) <span class="cf">else</span> <span class="fu">plot_convergence</span>(eff)</span>
+<span id="cb10-232"><a href="#cb10-232" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-233"><a href="#cb10-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-236"><a href="#cb10-236" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-237"><a href="#cb10-237" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-238"><a href="#cb10-238" aria-hidden="true" tabindex="-1"></a>rc <span class="ot">&lt;-</span> <span class="fu">safe</span>(eff<span class="sc">$</span>reduced)</span>
+<span id="cb10-239"><a href="#cb10-239" aria-hidden="true" tabindex="-1"></a>med_at <span class="ot">&lt;-</span> <span class="cf">function</span>(m, e) <span class="fu">safe</span>(stats<span class="sc">::</span><span class="fu">median</span>(rc<span class="sc">$</span>regret_ale[rc<span class="sc">$</span>method <span class="sc">==</span> m <span class="sc">&amp;</span> rc<span class="sc">$</span>eval <span class="sc">==</span> e]))</span>
+<span id="cb10-240"><a href="#cb10-240" aria-hidden="true" tabindex="-1"></a>emax <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">max</span>(rc<span class="sc">$</span>eval))</span>
+<span id="cb10-241"><a href="#cb10-241" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-242"><a href="#cb10-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-243"><a href="#cb10-243" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** The horizontal axis counts simulator runs and the vertical axis is the excess expected loss of the best allocation found so far, on a log scale, so each gridline is ten times smaller. Lines are medians across seeds and shaded bands span the best to the worst seed. The top panel measures against the exact grid optimum; the bottom panel uses the best six-lever allocation any method found.</span>
+<span id="cb10-244"><a href="#cb10-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-245"><a href="#cb10-245" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** With three levers, the median Bayesian optimization run ends slightly *better* than the best grid point (<span class="in">`r safe(fmt_pct(med_at("bo_ei", emax), 3))`</span>), because it searches between grid points. Random search ends <span class="in">`r safe(fmt_pct(med_at("random_search", emax), 3))`</span> above it. With six levers the gap is wider: after 120 runs the median random-search run is <span class="in">`r safe(fmt_pct(stats::median(eff$full$regret_ale[eff$full$method == "random_search" &amp; eff$full$eval == 120]), 1))`</span> above the best allocation found. Bayesian optimization beats random search, so the plan's stop point did not trigger.</span>
+<span id="cb10-246"><a href="#cb10-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-249"><a href="#cb10-249" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-250"><a href="#cb10-250" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-ground-truth</span></span>
+<span id="cb10-251"><a href="#cb10-251" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Three-lever ground truth: excess expected loss and speed of each method against the exact grid optimum."</span></span>
+<span id="cb10-252"><a href="#cb10-252" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb10-253"><a href="#cb10-253" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(eff) <span class="sc">||</span> <span class="fu">is.null</span>(gtr)) <span class="fu">missing_result</span>(<span class="st">"efficiency"</span>) <span class="cf">else</span> <span class="fu">ground_truth_comparison</span>(eff, gtr)</span>
+<span id="cb10-254"><a href="#cb10-254" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-255"><a href="#cb10-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-258"><a href="#cb10-258" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-259"><a href="#cb10-259" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-260"><a href="#cb10-260" aria-hidden="true" tabindex="-1"></a>w01 <span class="ot">&lt;-</span> <span class="fu">safe</span>(eff<span class="sc">$</span>within_01)</span>
+<span id="cb10-261"><a href="#cb10-261" aria-hidden="true" tabindex="-1"></a>w01_med <span class="ot">&lt;-</span> <span class="cf">function</span>(m) <span class="fu">safe</span>(stats<span class="sc">::</span><span class="fu">median</span>(w01<span class="sc">$</span>evals[w01<span class="sc">$</span>method <span class="sc">==</span> m], <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb10-262"><a href="#cb10-262" aria-hidden="true" tabindex="-1"></a>gt_opt <span class="ot">&lt;-</span> <span class="fu">safe</span>(gtr<span class="sc">$</span>grid<span class="sc">$</span>optimum_alloc)</span>
+<span id="cb10-263"><a href="#cb10-263" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-264"><a href="#cb10-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-265"><a href="#cb10-265" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one search method on the three-lever problem. The first three columns give the median excess expected loss of its best allocation after 10, 20 and <span class="in">`r emax`</span> runs. The speed columns give the median number of runs needed to come within 1% and 0.1% of the exact optimum, and the share of seeds that ever reached 0.1%. The optimum puts <span class="in">`r safe(paste(sprintf("%s on %s", fmt_m(gt_opt, 2), lab_lower(lever_labels(cfg, names(gt_opt)))), collapse = ", "))`</span>.</span>
+<span id="cb10-266"><a href="#cb10-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-267"><a href="#cb10-267" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Every method gets within 1% almost immediately, because the whole three-lever grid spans only <span class="in">`r safe(fmt_pct(diff(range(gtr$grid$grid$ale)) / min(gtr$grid$grid$ale), 1))`</span> in expected loss. To reach 0.1%, Bayesian optimization needs a median of <span class="in">`r safe(w01_med("bo_ei"))`</span> runs, against <span class="in">`r safe(w01_med("random_search"))`</span> for random search and <span class="in">`r safe(w01_med("space_filling"))`</span> for space filling. Its edge on this easy problem is reliability, not speed: every seed reaches 0.1% and keeps improving past it.</span>
+<span id="cb10-268"><a href="#cb10-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-271"><a href="#cb10-271" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-272"><a href="#cb10-272" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-273"><a href="#cb10-273" aria-hidden="true" tabindex="-1"></a>hv2 <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">hv_final</span>(eff<span class="sc">$</span>v2_hv)); hv3 <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">hv_final</span>(eff<span class="sc">$</span>v3_hv))</span>
+<span id="cb10-274"><a href="#cb10-274" aria-hidden="true" tabindex="-1"></a>hv_txt <span class="ot">&lt;-</span> <span class="cf">function</span>(h) <span class="fu">safe</span>(<span class="fu">sprintf</span>(<span class="st">"ParEGO %.3f against SMS-EGO %.3f"</span>, h<span class="sc">$</span>hv[h<span class="sc">$</span>method <span class="sc">==</span> <span class="st">"parego"</span>], h<span class="sc">$</span>hv[h<span class="sc">$</span>method <span class="sc">==</span> <span class="st">"smsego"</span>]))</span>
+<span id="cb10-275"><a href="#cb10-275" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-276"><a href="#cb10-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-277"><a href="#cb10-277" aria-hidden="true" tabindex="-1"></a>**Multi-objective methods.** Hypervolume measures how much of the objective space a front dominates; bigger is better. The reference point is 1.1 times the worst value seen. The median final hypervolume was <span class="in">`r hv_txt(hv2)`</span> for V2, and <span class="in">`r hv_txt(hv3)`</span> for V3. With <span class="in">`r cfg$production$multi$parego_seeds`</span> and <span class="in">`r cfg$production$multi$smsego_seeds`</span> seeds, small differences between the two methods are within seed-to-seed noise.</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Patrick Lefler ⦁ <a href="./license.html">MIT License</a> ⦁ Built with R &amp; Quarto</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
