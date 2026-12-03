@@ -20,17 +20,22 @@ levers:
   LOG:   { label: "Logging, monitoring and SOC",      status: active }
   PATCH: { label: "Patch velocity",                   status: active }
   RES:   { label: "Resilience: backups and IR",       status: active }
-  ID:    { label: "Identity and MFA",                 status: candidate }  # sensitivity case only
+  ID:    { label: "Identity and MFA",                 status: active }     # promoted 2 Dec 2026 under the review's rule (F23)
   TRAIN: { label: "Phishing training",                status: excluded }   # teaching point only
 
 simulation:
-  n_years: 400000           # raised from 20,000: se(TVaR) was 6.6% (zero spend) and 3.7% (equal split) of TVaR at lower counts; limit 3%
+  n_years: 1000000          # raised from 20,000 to 400,000, then to 1,000,000 after recalibration lowered event counts (se(TVaR) 4.5% at 400,000); limit 3%
   common_random_numbers: true
   tail_measure: tvar        # board tail measure: mean loss in the worst 5% of years
   tail_quantile: 0.95
   n_batches: 20             # batch means for Monte Carlo standard errors
   max_tail_se_share: 0.03   # raise n_years if se(TVaR) exceeds 3% of TVaR
   sev_pool_buffer: 0.10     # extra severity uniforms beyond zero-spend counts
+  tail_xi_rule: max         # GPD shape: max(TAIL_XI, local mean-excess slope), capped at 0.95; or register / local
+
+appetite:
+  rule: fixed               # fixed: ORG_APPETITE_TVAR95; ratio: ratio x zero-spend TVaR95
+  ratio: 0.65
 
 optimization:
   n_init: 24                # Latin hypercube initial design (about 4 per lever)
@@ -42,6 +47,15 @@ optimization:
   acq_batch_size: 1000
   acq_n_evals: 10000
   stop_no_improve: 20       # V1 only
+  v1_objective: tvar        # tvar (board measure), tcor, or ale_st_tvar (ALE with a penalty above the appetite)
+  gp_nugget: fixed          # fixed: 1e-8 x variance (CRN objective is deterministic); or estimate
+  cap_penalty: 50           # $M added per unit of budget share above the cap (simplex search space)
+  epsilon: 0.01             # near-optimal region: within 1% of the best primary objective
+  greedy_step: 100000       # greedy allocation step on simulated TVaR (USD)
+  greedy_step_analytic: 10000  # greedy step on analytic ALE (USD)
+  polish_evals: 30          # warm-started BO runs after greedy
+  knee_rate: 2.0            # knee: first budget where TVaR95 falls by less than this per extra dollar
+  knee_rates: [1.0, 2.0, 4.0]
   finalist_top: 5
   finalist_repeats: 10
 
@@ -50,22 +64,39 @@ variants:
   v2_two_obj:  { objectives: [ale, tvar],  budget: fixed }
   v3_frontier: { objectives: [spend, tvar], budget: variable, budget_max: 5000000 }
   frontier_targets: [1500000, 3000000, 5000000]
+  v3_budgets: [0, 250000, 500000, 750000, 1000000, 1250000, 1500000, 1750000, 2000000, 2250000, 2500000, 2750000, 3000000, 3250000, 3500000, 3750000, 4000000, 4250000, 4500000, 4750000, 5000000]
 
 # Production seeds (reduced from the plan to keep the total near 8,500 runs)
 production:
   v1: { ei_seeds: 5, cb_seeds: 3, rf_seeds: 1 }
-  multi: { parego_seeds: 3, smsego_seeds: 2 }
+  multi: { parego_seeds: 5, smsego_seeds: 5 }
 
-baselines: [equal_split, insurer_checklist, random_search, space_filling]
+baselines: [equal_split, random_search, space_filling, greedy, exact_ale]   # insurer checklist dropped (undocumented weights)
 baselines_spec:
   n_seeds: 5
-  insurer_checklist: { EDR: 0.25, PAM: 0.20, RES: 0.20, PATCH: 0.15, HARD: 0.10, LOG: 0.10 }
+  exact_starts: 20
 
 ground_truth: { levers: [HARD, EDR, RES], grid_step_share: 0.01, n_evals: 40, n_init: 8, n_seeds: 10 }
+ground_truth6: { grid_step_share: 0.0666666667 }   # $200K steps at $3M; a 5% grid has 144,186 points with seven levers
+
+hypervolume:               # fixed normalization shared by all methods ($M)
+  v2: { ideal: { ale: 0.10, tvar: 2.0 }, nadir: { ale: 0.40, tvar: 9.0 } }
+  v3: { ideal: { spend: 0.0, tvar: 2.0 }, nadir: { spend: 5.0, tvar: 9.0 } }
+
+identity: { seeds: 5, promote_share: 0.05, promote_tvar: 0.02 }
+identity_whatif:           # what-if cases for the MFA question; hypothetical values, not register inputs
+  shares: [0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30]
+  baseline_none: 0          # no MFA in place today (register base 0.5)
+  db_effect: 0.30           # hypothetical: MFA cuts data-breach frequency by up to 30% (credential-based breaches)
+
+transfer: { premiums: [0, 500000, 1000000, 1500000] }
 
 robustness:
-  n_effect_draws: 25
-  n_widen_draws: 15
+  n_effect_draws: 200
+  n_widen_draws: 100
+  stable_lower: 0.70        # stable also needs the Wilson lower bound at or above this
+  dep_stress: 0.3           # common-shock stress case for DEP_RAN_DB
+  decision_top: 15          # inputs re-optimized in the decision-sensitivity table
   n_evals_per_draw: 60
   shrink_associational: 0.5
   widen_factor: 1.5
@@ -76,4 +107,4 @@ robustness:
   conditional_share: 0.50
   tornado_top: 15
 
-quick: { n_years: 2000, n_init: 8, n_evals: 20, n_effect_draws: 3, n_widen_draws: 2, n_seeds: 2, gt_n_evals: 12 }
+quick: { n_years: 5000, n_init: 8, n_evals: 20, n_effect_draws: 4, n_widen_draws: 3, n_seeds: 2, gt_n_evals: 12, grid6_step: 0.2, decision_top: 3 }

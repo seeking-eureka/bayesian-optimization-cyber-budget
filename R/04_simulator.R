@@ -1,11 +1,28 @@
 # Simulator: one evaluation of a candidate allocation.
 
+#' Type-7 quantiles of a non-negative vector, computed from its non-zero values only.
+#' Identical to stats::quantile(x, probs) but fast when most values are zero.
+#' @param x non-negative numeric vector
+#' @param probs probabilities
+#' @return numeric vector
+fast_quantile <- function(x, probs) {
+  n <- length(x)
+  nz <- sort(x[x > 0])
+  n0 <- n - length(nz)
+  at <- function(i) ifelse(i <= n0, 0, nz[pmax(i - n0, 1)])
+  vapply(probs, function(q) {
+    h <- (n - 1) * q + 1
+    lo <- floor(h); hi <- min(lo + 1, n)
+    at(lo) + (h - lo) * (at(hi) - at(lo))
+  }, numeric(1))
+}
+
 #' Tail value at risk: mean of the years at or above the q quantile.
-#' @param x annual losses
+#' @param x annual losses (non-negative)
 #' @param q tail quantile
 #' @return numeric scalar
 tvar_of <- function(x, q = 0.95) {
-  thr <- stats::quantile(x, q, names = FALSE)
+  thr <- fast_quantile(x, q)
   mean(x[x >= thr])
 }
 
@@ -38,10 +55,13 @@ simulate_allocation <- function(alloc, reg, cfg, crn, tail_model = "lognormal_gp
   sc <- scenario_codes(cfg)
   L <- vapply(sc, function(s) simulate_scenario(s, m$freq_mult[[s]], m$sev_mult[[s]], reg, cfg,
                                                 crn, tail_model), numeric(crn$n_years))
+  p_dep <- if ("DEP_RAN_DB" %in% reg$param_id) param(reg, "DEP_RAN_DB") else 0
+  if (p_dep > 0)
+    L[, "DB"] <- L[, "DB"] + simulate_common_shock(m$freq_mult[["RAN"]], m$sev_mult[["DB"]], p_dep, reg, cfg, crn, tail_model)
   total <- rowSums(L)
   q <- cfg$simulation$tail_quantile
   nb <- cfg$simulation$n_batches
-  qs <- stats::quantile(total, c(q, 0.99), names = FALSE)
+  qs <- fast_quantile(total, c(q, 0.99))
   spend <- sum(alloc[intersect(names(alloc), levers)])
   ale <- mean(total)
   out <- list(
@@ -69,7 +89,7 @@ zero_allocation <- function(cfg, levers = active_levers(cfg)) stats::setNames(nu
 #' @param reg assumptions register
 #' @param cfg study configuration
 #' @param crn object from make_crn()
-#' @return data frame with check, detail and status ("Pass", "Fail" or "Finding")
+#' @return data frame with check, detail and status ("Pass" or "Fail")
 verify_simulator <- function(reg, cfg, crn) {
   levers <- active_levers(cfg)
   sc <- scenario_codes(cfg)
@@ -117,11 +137,54 @@ verify_simulator <- function(reg, cfg, crn) {
               100 * se_share[1], 100 * se_share[2], 100 * lim))
 
   ln <- simulate_allocation(zero_allocation(cfg), reg, cfg, crn, tail_model = "lognormal")
-  add("Lognormal-only 99th percentile below the spliced one", ln$p99 < z$p99,
-      sprintf("99th percentile: lognormal-only %s, spliced %s. TVaR95: %s and %s",
-              fmt_value(ln$p99, "USD"), fmt_value(z$p99, "USD"), fmt_value(ln$tvar, "USD"),
-              fmt_value(z$tvar, "USD")),
-      finding = ln$p99 >= z$p99)
+  add("Spliced tail at least as heavy as the lognormal", z$p99 >= ln$p99 && z$tvar >= ln$tvar,
+      sprintf("99th percentile: spliced %s, lognormal-only %s. TVaR95: spliced %s, lognormal-only %s",
+              fmt_value(z$p99, "USD"), fmt_value(ln$p99, "USD"), fmt_value(z$tvar, "USD"),
+              fmt_value(ln$tvar, "USD")))
 
   do.call(rbind, rows)
+}
+
+#' Expected severity capped at c, E[min(X, c)], for the spliced or plain lognormal (closed form).
+#' @param median,sigma,splice_q,xi severity parameters
+#' @param c cap (USD)
+#' @param tail_model "lognormal_gpd" or "lognormal"
+#' @param xi_rule tail shape rule, see tail_params()
+#' @return numeric scalar
+expected_capped_severity <- function(median, sigma, splice_q, xi, c, tail_model = "lognormal_gpd", xi_rule = "max") {
+  mu <- log(median)
+  m1 <- exp(mu + sigma^2 / 2)
+  pe <- function(x) m1 * stats::pnorm((log(x) - mu - sigma^2) / sigma)   # E[X; X <= x]
+  Fx <- function(x) stats::plnorm(x, mu, sigma)
+  if (tail_model == "lognormal") return(pe(c) + c * (1 - Fx(c)))
+  tp <- tail_params(median, sigma, splice_q, xi, xi_rule)
+  u <- tp$u
+  if (c <= u) return(pe(c) + c * (splice_q - Fx(c)) + c * (1 - splice_q))
+  d <- c - u
+  lev_gpd <- tp$beta / (1 - tp$xi) * (1 - (1 + tp$xi * d / tp$beta)^(1 - 1 / tp$xi))
+  pe(u) + (1 - splice_q) * (u + lev_gpd)
+}
+
+#' Expected annual loss without simulation:
+#' sum over scenarios of frequency x frequency multiplier x E[min(severity multiplier x X, cap)],
+#' plus breach losses triggered by ransomware under DEP_RAN_DB.
+#' @param alloc named USD allocation
+#' @param reg assumptions register
+#' @param cfg study configuration
+#' @param levers modeled levers
+#' @param tail_model "lognormal_gpd" or "lognormal"
+#' @return ALE (USD)
+ale_analytic <- function(alloc, reg, cfg, levers = active_levers(cfg), tail_model = "lognormal_gpd",
+                         emap = effect_map(reg, cfg, levers)) {
+  m <- allocation_to_multipliers(alloc, reg, cfg, levers, emap)
+  sp <- severity_params(reg, cfg)
+  f <- base_frequencies(reg, cfg)
+  cap <- param(reg, "EVENT_CAP"); q <- param(reg, "TAIL_SPLICE_Q"); xi <- param(reg, "TAIL_XI")
+  rule <- cfg$simulation$tail_xi_rule %||% "max"
+  es <- vapply(names(f), function(s) {
+    sm <- m$sev_mult[[s]]
+    sm * expected_capped_severity(sp[s, "median"], sp[s, "sigma"], q, xi, cap / sm, tail_model, rule)
+  }, numeric(1))
+  p_dep <- if ("DEP_RAN_DB" %in% reg$param_id) param(reg, "DEP_RAN_DB") else 0
+  sum(f * m$freq_mult * es) + f[["RAN"]] * m$freq_mult[["RAN"]] * p_dep * es[["DB"]]
 }

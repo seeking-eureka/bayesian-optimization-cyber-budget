@@ -6,7 +6,7 @@ core_packages <- c("yaml", "knitr", "digest", "ggplot2", "gt", "data.table")
 # Needed to run the optimization pipeline.
 full_packages <- c(
   "mlr3", "mlr3mbo", "bbotk", "paradox", "mlr3learners",
-  "DiceKriging", "ranger", "lhs", "emoa",
+  "DiceKriging", "ranger", "lhs", "emoa", "nloptr",
   "data.table", "ggplot2", "gt", "digest"
 )
 

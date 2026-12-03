@@ -7,95 +7,102 @@ subtitle: "Does the recommendation survive what we do not know?"
 #| include: false
 source("R/_setup.R")
 res <- load_all()
-app <- param(reg, "ORG_APPETITE_TVAR95")
+cal <- res$calibration
+app <- appetite_value(reg, cfg, cal$tvar)
 budget <- param(reg, "BUDGET_TOTAL")
-rob <- res$robustness; fin <- res$finalists; v3 <- res$v3; idc <- res$identity
+rob <- res$robustness; fin <- res$finalists; idc <- res$identity
 rb <- cfg$robustness
-rs <- safe(regret_summary(rob$regret, rb$regret_tolerance))
-rs_w <- safe(regret_summary(rob$regret_widen, rb$regret_tolerance))
-band <- safe(robustness_band_data(rob, app))
+rs <- safe(regret_summary(rob$regret, rb$regret_tolerance, "regret_tvar"))
+rs_a <- safe(regret_summary(rob$regret, rb$regret_tolerance, "regret_ale"))
+rf <- safe(robust_frontier_data(rob, app))
+rr <- function(c, col, d = rs) safe(d[[col]][d$candidate == c])
 ```
 
 Every input in the register is uncertain, and most control effects rest on weak evidence or expert judgment. This page asks whether the recommended allocation and the board frontier still hold when those inputs change.
 
 ## Random parameter draws
 
-All `r safe(ncol(rob$main$draws))` uncertain active inputs were drawn together from their register ranges `r rb$n_effect_draws` times. For each draw the simulated years were rebuilt and V1 was re-optimized with `r rb$n_evals_per_draw` runs. The recommendation, the three frontier allocations and the comparison methods were then scored in that draw.
+All `r safe(ncol(rob$main$draws))` uncertain active inputs were drawn together from their register ranges `r rb$n_effect_draws` times. For each draw the simulated years were rebuilt and the draw's own best allocation was found twice. The best for expected loss came from the exact optimizer. The best for TVaR95 came from greedy allocation followed by a `r cfg$optimization$polish_evals`-run search warm-started from the greedy and exact solutions. The recommendation, the comparison methods and every frontier allocation were then scored in that draw.
 
-**Regret** is how much worse a candidate does than the best allocation found in the same draw. It is measured on the avoidable loss: (candidate's expected annual loss − best expected annual loss) ÷ best. The plan measured regret on total cost of risk, which includes the `r fmt_m(budget, 0)` of spend and so makes every fixed-budget allocation look within a few percent of the best. Both are reported; the verdict uses the stricter one.
-
-```{r}
-#| label: fig-robust-band
-#| fig-cap: "TVaR95 of the frontier allocations across parameter draws: dots are draws, the bar spans the 10th to 90th percentile, the large dot is the median and the gray line is the base-case frontier."
-#| fig-alt: "Four columns of dots at zero, about 1.5, 3 and 5 million dollars of spend, each with a vertical bar and median point. The bars fall with spend but remain wide; the amber appetite line at 10 million crosses the zero-spend and lowest-spend bars."
-#| fig-height: 5.4
-#| results: asis
-if (is.null(rob) || is.null(v3)) missing_result("robustness") else plot_robustness_band(rob, app, v3$frontier)
-```
-
-**How to read the plot.** Each column is one allocation from the board frontier, placed at its spend; the leftmost is no new spending. Each small dot is that allocation's TVaR95 in one parameter draw. The bar covers the middle 80% of draws, and the large dot is the median. The gray line is the frontier at base values, and the dashed amber line is the `r fmt_m(app, 0)` appetite. Labels give the share of draws inside appetite.
-
-**What the plot tells you.** Uncertainty in the inputs moves worst-year loss far more than the choice of allocation does. With no new spending, TVaR95 ranges from `r safe(fmt_m(band$lo[1] * 1e6, 1))` to `r safe(fmt_m(band$hi[1] * 1e6, 1))` across the middle 80% of draws. At about `r safe(fmt_m(band$spend[3] * 1e6, 0))` of spend it stays inside appetite in `r safe(fmt_pct(band$within[3]))` of draws. More spending raises the chance of staying inside appetite, but no budget makes it certain.
+**Regret** is how much worse a candidate does than the best allocation found in the same draw: (candidate − best) ÷ best, measured on TVaR95, the board measure, with expected loss as a secondary measure. The best in each draw is the lower of the draw's own optimum and every fixed-budget candidate, so regret is never negative. **Normalized regret** divides instead by the reduction the best allocation achieves over no spending, giving the share of the achievable reduction a candidate forgoes.
 
 ```{r}
-#| label: tbl-regret
-#| tbl-cap: "Regret of the fixed-budget candidates across parameter draws, measured on avoidable loss and on total cost of risk."
+#| label: fig-robust-frontier
+#| fig-cap: "Robust frontier: share of parameter draws in which the frontier allocation at each budget keeps TVaR95 inside the appetite, with a Wilson 95% interval."
+#| fig-alt: "A rising line from zero spend to 5 million dollars showing the share of parameter draws inside the appetite, with a gray interval band and a dashed amber line at the 80% target."
+#| fig-height: 5
 #| results: asis
-if (is.null(rob)) missing_result("robustness") else {
-  d <- rs[match(rob$fixed, rs$candidate), ]
-  gt_house(d) |>
-    gt::fmt_percent(c(median_ale, p90_ale, within_ale, median_tcor, within_tcor), decimals = 1) |>
-    gt::cols_label(candidate = "Candidate", median_ale = "Median", p90_ale = "90th percentile",
-                   within_ale = sprintf("Draws within %s", fmt_pct(rb$regret_tolerance)),
-                   median_tcor = "Median", within_tcor = sprintf("Draws within %s", fmt_pct(rb$regret_tolerance))) |>
-    gt::tab_spanner("Regret on avoidable loss", c(median_ale, p90_ale, within_ale)) |>
-    gt::tab_spanner("Regret on total cost of risk (plan)", c(median_tcor, within_tcor))
-}
+if (is.null(rob)) missing_result("robustness") else plot_robust_frontier(rf, 0.8)
 ```
 
 ```{r}
 #| include: false
-rr <- function(c, col) safe(rs[[col]][rs$candidate == c])
+reach80 <- safe(rf$budget[which(rf$share >= 0.8)[1]])
 ```
 
-**How to read the table.** Each row is an allocation of the `r fmt_m(budget, 1)` budget, scored in each of the `r rb$n_effect_draws` draws. The first block measures regret on the avoidable loss: the median, the 90th percentile, and the share of draws within the `r fmt_pct(rb$regret_tolerance)` tolerance. The second block uses the plan's original measure, regret on total cost of risk. *Random search best* and *Space filling best* are those methods' best base-case allocations.
+**How to read the plot.** Each point is the frontier's best allocation at one budget, from no spending at the left to $5M at the right. The vertical axis is the share of the `r rb$n_effect_draws` parameter draws in which that allocation's TVaR95 stays at or below the `r fmt_m(app, 0)` appetite. The gray band is a 95% interval for that share. The dashed line marks an 80% target, a confidence level a board might want.
 
-**What the table tells you.** On total cost of risk every candidate is within `r fmt_pct(rb$regret_tolerance)` in `r safe(if (min(rs$within_tcor) == 1) "every draw" else paste("at least", fmt_pct(min(rs$within_tcor)), "of draws"))`, even the insurer checklist. The fixed spend swamps the differences, so that measure cannot discriminate. On avoidable loss the recommendation's median regret is `r safe(fmt_pct(rr("V1 recommendation", "median_ale"), 1))`, against `r safe(fmt_pct(rr("Equal split", "median_ale"), 1))` for the equal split. It is within tolerance in `r safe(fmt_pct(rr("V1 recommendation", "within_ale")))` of draws, tied with the best space-filling allocation; the insurer checklist manages `r safe(fmt_pct(rr("Insurer checklist", "within_ale")))`.
+**What the plot tells you.** With no spending, TVaR95 is inside the appetite in only `r safe(fmt_pct(rf$share[1]))` of draws, even though the base case is inside it. At `r fmt_m(budget, 0)` of frontier spend the share is `r safe(fmt_pct(rf$share[which.min(abs(rf$budget - budget / 1e6))]))`, and at $5M it is `r safe(fmt_pct(rf$share[nrow(rf)]))`. `r safe(if (is.na(reach80)) "No budget up to $5M reaches 80%." else sprintf("The share first reaches 80%% at %s.", fmt_m(reach80 * 1e6, 2)))` Meeting the appetite on base-case values says little about meeting it once the inputs are uncertain.
+
+```{r}
+#| label: tbl-regret
+#| tbl-cap: "Regret of the fixed-budget candidates across parameter draws: share of draws within tolerance on TVaR95 (with a Wilson 95% interval), median regret, and the share within tolerance on expected loss."
+#| results: asis
+if (is.null(rob)) missing_result("robustness") else {
+  nm <- rob$fixed
+  nt <- vapply(nm, function(c) stats::median(rob$regret$norm_tvar[rob$regret$candidate == c]), 0)
+  d <- data.frame(candidate = nm, share = rs$share[match(nm, rs$candidate)],
+                  ci = sprintf("%s to %s", fmt_pct(rs$lower[match(nm, rs$candidate)]), fmt_pct(rs$upper[match(nm, rs$candidate)])),
+                  median = rs$median[match(nm, rs$candidate)], p90 = rs$p90[match(nm, rs$candidate)], norm = nt,
+                  share_ale = rs_a$share[match(nm, rs_a$candidate)])
+  gt_house(d) |>
+    gt::fmt_percent(c(share, median, p90, norm, share_ale), decimals = 1) |>
+    gt::cols_label(candidate = "Candidate", share = sprintf("Within %s", fmt_pct(rb$regret_tolerance)), ci = "95% interval",
+                   median = "Median", p90 = "90th percentile", norm = "Median share of reduction forgone",
+                   share_ale = sprintf("Within %s on expected loss", fmt_pct(rb$regret_tolerance))) |>
+    gt::tab_spanner("Regret on TVaR95", c(share, ci, median, p90, norm))
+}
+```
+
+**How to read the table.** Each row is an allocation of the `r fmt_m(budget, 1)` budget, scored in each of the `r rb$n_effect_draws` draws. The first block measures regret on TVaR95: the share of draws within the `r fmt_pct(rb$regret_tolerance)` tolerance with its 95% interval, the median and 90th percentile, and the median share of the achievable reduction forgone. The last column repeats the share for expected loss. Random search best and Space filling best are those methods' best base-case allocations.
+
+**What the table tells you.** The recommendation is within tolerance on TVaR95 in `r safe(fmt_pct(rr("V1 recommendation", "share")))` of draws, against `r safe(fmt_pct(rr("Equal split", "share")))` for the equal split and `r safe(fmt_pct(rr("Greedy", "share")))` for greedy allocation. Its median regret is `r safe(fmt_pct(rr("V1 recommendation", "median"), 1))`, and it gives up a median `r safe(fmt_pct(stats::median(rob$regret$norm_tvar[rob$regret$candidate == "V1 recommendation"]), 1))` of the achievable reduction. The candidates' intervals `r safe(if (rob$verdict$separated) "do not overlap the equal split's" else "overlap")`, so with `r rb$n_effect_draws` draws the data `r safe(if (rob$verdict$separated) "do" else "do not")` separate the recommendation from a simple split.
 
 ::: {.headline}
-`r safe(verdict_sentence(rob, cfg))` On the plan's total-cost-of-risk measure the verdict would be **`r safe(rob$verdict_tcor$verdict)`**, but that measure cannot tell good allocations from poor ones. With the weakly evidenced ranges widened by `r rb$widen_factor`×, the recommendation was within tolerance in `r safe(fmt_pct(rob$verdict_widen$share))` of `r safe(rob$verdict_widen$n)` draws (**`r safe(rob$verdict_widen$verdict)`**). With `r rb$n_effect_draws` draws, a share near a threshold carries a standard error of about `r safe(fmt_pct(sqrt(rob$verdict$share * (1 - rob$verdict$share) / rob$verdict$n)))`, so the verdict could move by one category.
+`r safe(verdict_sentence(rob$verdict))` On expected loss the verdict is **`r safe(rob$verdict_ale$verdict)`**. With the weakly evidenced ranges widened by `r rb$widen_factor`×, the share is `r safe(fmt_pct(rob$verdict_widen$share))` of `r safe(rob$verdict_widen$n)` draws (**`r safe(rob$verdict_widen$verdict)`**). Halving the weak and gap control effects changes the top two levers from `r safe(paste(lab_lower(lever_labels(cfg, rob$top2_base)), collapse = " and "))` to `r safe(paste(lab_lower(lever_labels(cfg, rob$top2_shrink)), collapse = " and "))`. `r safe(if (setequal(rob$top2_base, rob$top2_shrink)) "The ranking holds under that stress." else "The ranking is evidence-sensitive.")`
 :::
 
 ## Stress tests
 
 ```{r}
 #| label: tbl-stress
-#| tbl-cap: "Stress tests: what V1 recommends when the evidence is weakened, the budget changes or the tail model changes."
+#| tbl-cap: "Stress tests: the TVaR95 optimum when the evidence is weakened, scenarios are linked, the tail model changes or the budget changes, and the recommendation's TVaR95 in each case."
 #| results: asis
 if (is.null(rob) || is.null(fin)) missing_result("robustness") else {
   st <- stress_table_data(res, cfg)
   gt_house(st) |>
     gt::fmt_currency(budget, decimals = 1, pattern = "{x}M") |>
-    gt::fmt_currency(c(ale, tvar), decimals = 2, pattern = "{x}M") |>
-    gt::cols_label(case = "Case", budget = "Budget", ale = "Expected annual loss", tvar = "TVaR95",
-                   top = "Two largest shares")
+    gt::fmt_currency(c(ale, tvar, rec_tvar), decimals = 2, pattern = "{x}M") |>
+    gt::sub_missing(missing_text = "") |>
+    gt::cols_label(case = "Case", budget = "Budget", ale = "Expected annual loss", tvar = "Best TVaR95",
+                   rec_tvar = "Recommendation's TVaR95", top = "Two largest shares of the best split")
 }
 ```
 
 ```{r}
 #| include: false
 st <- safe(stress_table_data(res, cfg))
-sv <- function(case, col) safe(st[[col]][st$case == case])
+sv <- function(case, col) safe(st[[col]][startsWith(st$case, case)][1])
 ```
 
-**How to read the table.** Each row re-runs the V1 search under one changed assumption and reports the best allocation found. *Weak and missing evidence halved* cuts every control effect graded weak or gap by `r fmt_pct(1 - rb$shrink_associational)`. The budget rows use `r fmt_m(rb$budgets[[1]], 1)` and `r fmt_m(rb$budgets[[3]], 1)`. The lognormal row removes the Pareto tail. The last column names the two levers with the largest shares.
+**How to read the table.** Each row re-optimizes the split under one changed assumption and reports the best TVaR95 found, and the recommendation's TVaR95 under the same assumption where the budget is unchanged. The evidence row halves every control effect graded weak or gap. The common-shock row lets `r fmt_pct(rb$dep_stress)` of ransomware events also cause a breach. The lognormal row removes the Pareto tail, and the budget rows use the frontier at `r fmt_m(rb$budgets[[1]], 1)` and `r fmt_m(rb$budgets[[3]], 1)`.
 
-**What the table tells you.** Halving the weakly evidenced effects raises TVaR95 at the best allocation to `r safe(fmt_m(sv("Weak and missing evidence halved", "tvar") * 1e6, 1))`, against `r safe(fmt_m(sv("Base case (recommendation)", "tvar") * 1e6, 1))` in the base case. A budget of `r fmt_m(rb$budgets[[1]], 1)` gives `r safe(fmt_m(sv("Lower budget", "tvar") * 1e6, 1))`. Halving also moves the best mix from privileged access, whose effect is graded gap, to `r safe(sv("Weak and missing evidence halved", "top"))`. The lean on privileged access rests on unmeasured evidence. Without the Pareto tail, worst-year loss is `r safe(if (sv("Lognormal tail (no GPD splice)", "tvar") > sv("Base case (recommendation)", "tvar")) "higher" else "lower")`; see the [Model](model.qmd#simulator-checks) page.
+**What the table tells you.** Halving the weak evidence raises the best TVaR95 to `r safe(fmt_m(sv("Weak", "tvar") * 1e6, 2))`, and the recommendation reaches `r safe(fmt_m(sv("Weak", "rec_tvar") * 1e6, 2))` there. Linking ransomware and breaches raises it to `r safe(fmt_m(sv("Ransomware also", "tvar") * 1e6, 2))`. The plain lognormal tail gives `r safe(fmt_m(sv("Lognormal", "tvar") * 1e6, 2))`, `r safe(if (sv("Lognormal", "tvar") <= sv("Base", "tvar")) "no higher than" else "above")` the base case, as it should now that the spliced tail is never lighter. In every case the recommendation stays close to the case's own best.
 
 ```{r}
 #| label: fig-tornado
-#| fig-cap: "Tornado chart: change in the recommendation's TVaR95 when each uncertain input is moved to its low and high value, one at a time (top 15 inputs)."
-#| fig-alt: "Horizontal bars for 15 inputs, sorted by the length of their swing. Ransomware severity inputs and ransomware frequency have the widest bars, extending well above and below the base-case line."
+#| fig-cap: "Level sensitivity with the allocation held fixed: change in the recommendation's TVaR95 when each uncertain input is moved to its low and high value, one at a time (top 15 inputs)."
+#| fig-alt: "Horizontal bars for 15 inputs, sorted by the length of their swing. Severity and frequency inputs for the largest scenarios have the widest bars, extending above and below the base-case line."
 #| fig-height: 6.4
 #| results: asis
 if (is.null(rob)) missing_result("robustness") else plot_tornado(rob$tornado)
@@ -107,22 +114,68 @@ tn <- safe(rob$tornado)
 n_ctrl_top <- safe(sum(reg$block[match(tn$param_id, reg$param_id)] %in% c("control_effect", "control_cost", "control_baseline", "interaction")))
 ```
 
-**How to read the plot.** Each row is one uncertain input. The bars show how the recommended allocation's TVaR95 changes when that input alone moves to its low (blue) or high (amber) value, with everything else at base. The vertical line is the base case. Rows are sorted by the total swing, so the inputs at the top matter most for the worst-year loss.
+**How to read the plot.** Each row is one uncertain input. The bars show how the recommended allocation's TVaR95 changes when that input alone moves to its low (blue) or high (amber) value, with everything else at base and the allocation held fixed. The vertical line is the base case. Rows are sorted by the total swing. This shows how much the risk level depends on each input, not whether the decision would change.
 
-**What the plot tells you.** The top input is `r safe(sprintf("%s (%s)", lab_lower(sub("Lognormal ", "", tn$parameter[1])), tn$param_id[1]))`: moving it across its range shifts TVaR95 from `r safe(fmt_m(tn$tvar_low[1], 1))` to `r safe(fmt_m(tn$tvar_high[1], 1))`. Loss-size and frequency inputs dominate; only `r n_ctrl_top` of the top `r safe(nrow(tn))` inputs describe controls. Better evidence on how large and how frequent ransomware losses are would tighten the board's numbers more than better evidence on any single control.
+**What the plot tells you.** The top input is `r safe(sprintf("%s (%s)", lab_lower(tn$parameter[1]), tn$param_id[1]))`: moving it across its range shifts TVaR95 from `r safe(fmt_m(tn$tvar_low[1], 2))` to `r safe(fmt_m(tn$tvar_high[1], 2))`. Only `r n_ctrl_top` of the top `r safe(nrow(tn))` inputs describe controls; loss sizes and frequencies set the level of risk. Whether those inputs also change the best split is a separate question, answered in the next table.
+
+```{r}
+#| label: tbl-decision
+#| tbl-cap: "Decision sensitivity: re-optimizing with each of the top inputs at its low and high value, the recommendation's regret and whether the largest lever changes."
+#| results: asis
+if (is.null(res$sensitivity)) missing_result("sensitivity") else {
+  ds <- res$sensitivity
+  d <- data.frame(input = sprintf("%s (%s)", ds$parameter, ds$param_id), end = ds$end, regret = ds$regret,
+                  top_new = lever_labels(cfg, ds$top_new), changed = ifelse(ds$top_changed, "Yes", "No"))
+  gt_house(d) |> gt::fmt_percent(regret, decimals = 1) |>
+    gt::cols_label(input = "Input", end = "Value", regret = "Recommendation's regret", top_new = "Largest lever after re-optimizing",
+                   changed = "Largest lever changes")
+}
+```
+
+```{r}
+#| include: false
+ds <- safe(res$sensitivity)
+worst <- safe(ds[which.max(ds$regret), ])
+```
+
+**How to read the table.** Each row sets one of the top inputs from the tornado chart to its low or high value and re-optimizes the split with greedy allocation on TVaR95. The recommendation's regret is how much worse its TVaR95 is than the re-optimized split under that value. The last two columns show the largest lever after re-optimizing and whether it differs from the recommendation's largest lever, `r safe(lab_lower(lever_labels(cfg, ds$top_base[1])))`.
+
+**What the table tells you.** The largest lever changes in `r safe(sum(ds$top_changed))` of `r safe(nrow(ds))` cases, yet the recommendation's regret never exceeds `r safe(fmt_pct(worst$regret, 1))`, reached when `r safe(sprintf("%s is at its %s value", lab_lower(worst$parameter), worst$end))`. The top lever flips between near-equivalent options. Which lever leads is evidence-sensitive, but the value of the recommended split is not, so better evidence would sharpen the board's risk numbers more than its allocation.
+
+```{r}
+#| label: tbl-evppi
+#| tbl-cap: "Expected value of partial perfect information on TVaR95: how much worst-year loss the fixed-budget choice could save, on average, if each group of inputs were known exactly."
+#| results: asis
+if (is.null(rob)) missing_result("robustness") else {
+  ev <- rob$evppi
+  gt_house(data.frame(group = ev$group, n = ev$n_inputs, evppi = ev$evppi * 1e6)) |>
+    gt::fmt_currency(evppi, decimals = 0) |> gt::sub_missing(missing_text = "too many inputs to estimate") |>
+    gt::cols_label(group = "Input group", n = "Uncertain inputs", evppi = "Value of knowing them (TVaR95 saved)")
+}
+```
+
+```{r}
+#| include: false
+ev <- safe(rob$evppi)
+ev_top <- safe(ev[which.max(ev$evppi), ])
+```
+
+**How to read the table.** Each row is a group of uncertain inputs. The value of knowing them is the average reduction in TVaR95 the board could achieve by choosing among the fixed-budget candidates after learning those inputs exactly, rather than choosing now. It is estimated by regressing each candidate's TVaR95 on the group's inputs across the `r rb$n_effect_draws` draws. It measures the value of better evidence for the allocation decision.
+
+**What the table tells you.** `r safe(if (all(is.na(ev$evppi))) "There are too few draws to estimate these values." else sprintf("The largest value is for %s inputs, about %s of TVaR95.", tolower(ev_top$group), fmt_value(ev_top$evppi * 1e6, "USD")))` That is small against a worst-year loss of `r safe(fmt_m(fin$rec_metrics$tvar, 2))`, because the candidates perform so similarly. `r safe({ o <- ev[order(-ev$evppi), ]; sprintf("%s inputs follow at %s and %s inputs at %s; all three matter far more for the level of risk than for this choice.", o$group[2], fmt_value(o$evppi[2] * 1e6, "USD"), tolower(o$group[3]), fmt_value(o$evppi[3] * 1e6, "USD")) })` Better evidence would mainly change how much the board thinks it should spend, not how it should split the money.
 
 ## Identity and MFA
 
-Identity and MFA (phishing-resistant authentication) is a candidate lever. It is the one control with strong evidence on business email compromise, and it also cuts ransomware entry. The main search leaves it out because the firm already has MFA on remote access and email. As a sensitivity case it was added to the search, and V1 and V3 were re-run with three seeds each. A single seed found a worse allocation than the base recommendation, so the seven-lever search needs more runs.
+Identity and MFA (phishing-resistant authentication) has the register's strongest effect evidence on business email compromise, and it also cuts ransomware frequency. It began as a candidate lever outside the main search. After the review, a sensitivity case added it with a rule set in advance: identity joins the main search if adding it moves any lever's share by at least `r fmt_pct(cfg$identity$promote_share)` points, or changes TVaR95 by at least `r fmt_pct(cfg$identity$promote_tvar)`. The share rule triggered, so identity is now one of the `r length(active_levers(cfg))` levers in every search on this site. The table compares the recommendation with the best split found without identity.
 
 ```{r}
 #| label: tbl-identity
-#| tbl-cap: "Identity case: share of the fixed budget on each lever without and with identity and MFA in the search."
+#| tbl-cap: "Identity and MFA in the main search: share of the fixed budget on each lever in the best split without identity and in the recommendation."
 #| results: asis
 if (is.null(idc)) missing_result("identity") else {
-  gt_house(idc$table[, c("label", "share_base", "share_id", "change")]) |>
-    gt::fmt_percent(c(share_base, share_id, change), decimals = 1) |>
-    gt::cols_label(label = "Lever", share_base = "Without identity", share_id = "With identity", change = "Change")
+  gt_house(idc$table[, c("label", "share_without", "share_with", "change")]) |>
+    gt::fmt_percent(c(share_without, share_with, change), decimals = 1) |>
+    gt::cols_label(label = "Lever", share_without = "Best split without identity", share_with = "Recommendation", change = "Change")
 }
 ```
 
@@ -133,10 +186,41 @@ loser <- safe(it[which.min(it$change), ])
 idm <- safe(idc$metrics)
 ```
 
-**How to read the table.** Each row is a lever, and the columns give its share of the `r fmt_m(budget, 1)` budget in the recommendation without identity and MFA, in the best allocation with it, and the difference. A negative change means the lever gave up budget to make room. The identity row starts at zero because it is not part of the main search.
+**How to read the table.** Each row is a lever. The first column is its share of the `r fmt_m(budget, 1)` budget in the best split found without identity, from greedy allocation and a short search; the second is its share in the recommendation, which includes identity. Change is the difference in percentage points. A negative change means the lever gave up budget to identity.
 
-**What the table tells you.** Identity takes `r safe(fmt_pct(it$share_id[it$lever == "ID"], 1))` of the budget, mostly from `r safe(lab_lower(loser$label))` (down `r safe(sprintf("%.1f", -100 * loser$change))` percentage points). TVaR95 moves from `r safe(fmt_m(idm$tvar[1] * 1e6, 2))` to `r safe(fmt_m(idm$tvar[2] * 1e6, 2))`. A direct check agrees: moving 5% of the budget to identity helps slightly, but moving `r safe(fmt_pct(max(idc$scan$share_id)))` raises TVaR95 to `r safe(fmt_m(idc$scan$tvar[nrow(idc$scan)] * 1e6, 2))`. Business email compromise is a small share of loss, so leaving identity out does not distort the main result.
+**What the table tells you.** The recommendation puts `r safe(fmt_pct(it$share_with[it$lever == "ID"], 1))` of the budget on identity, mostly at the expense of `r safe(lab_lower(loser$label))` (down `r safe(sprintf("%.1f", -100 * loser$change))` points). TVaR95 is `r safe(fmt_m(idm$tvar[2] * 1e6, 3))` with identity against `r safe(fmt_m(idm$tvar[1] * 1e6, 3))` without it (`r safe(fmt_pct(idc$tvar_change, 1))`). Promotion changes the split more than it changes the protection: the levers trade small amounts of budget among near-equivalent options, and the next table explains why identity's gain is modest.
+
+### Is MFA undervalued?
+
+The small gain is surprising for a control with strong evidence, so the study tested whether it comes from the model's MFA assumptions or from where the firm's risk sits. Each case below changes one assumption, gives identity 0% to `r fmt_pct(max(unlist(cfg$identity_whatif$shares)))` of the budget (the rest split like the recommendation's other levers) and keeps the best share. Two cases use hypothetical values that are not in the register: no MFA in place today, and an MFA effect on data breaches.
+
+```{r}
+#| label: tbl-identity-whatif
+#| tbl-cap: "Is MFA undervalued? The best identity share and the TVaR95 it buys under alternative MFA assumptions."
+#| results: asis
+iw <- res$identity_whatif
+if (is.null(iw)) missing_result("identity_whatif") else {
+  gt_house(data.frame(case = iw$cases$case, share = iw$cases$best_share, none = iw$cases$tvar_none / 1e6,
+                      best = iw$cases$tvar_best / 1e6, change = iw$cases$change)) |>
+    gt::fmt_percent(c(share, change), decimals = 1) |>
+    gt::fmt_currency(c(none, best), decimals = 3, pattern = "{x}M") |>
+    gt::cols_label(case = "Assumption", share = "Best identity share", none = "TVaR95 without identity",
+                   best = "TVaR95 at the best share", change = "Change")
+}
+```
+
+```{r}
+#| include: false
+iwc <- safe(iw$cases); ts <- safe(iw$tail_shares)
+ch <- function(k) safe(fmt_pct(-iwc$change[k], 1))
+```
+
+**How to read the table.** Each row is one set of MFA assumptions. As modeled uses the register: half of MFA's possible effect is already in place, and it cuts business email compromise by up to `r fmt_pct(param(reg, "ID_FREQ_MAX_BEC"))` and ransomware by up to `r fmt_pct(param(reg, "ID_FREQ_MAX_RAN"))`. The next rows assume no MFA today, the register's high ransomware effect (`r fmt_pct(param(reg, "ID_FREQ_MAX_RAN", "high"))`), and a hypothetical `r fmt_pct(cfg$identity_whatif$db_effect)` cut in breaches. Change compares the best share with no identity spending.
+
+**What the table tells you.** As modeled, the best identity share cuts TVaR95 by `r ch(1)` against no identity spending. The biggest single factor is the assumption that MFA is half in place: with none today, identity cuts `r ch(2)`. A breach effect adds `r ch(4)` and the higher ransomware effect `r ch(3)`. Together they reach `r ch(5)`, larger than the gap between most allocation methods.
+
+The answer is both. **Part of it is the model:** it assumes MFA is already half in place, and it credits MFA with no effect on data breaches, although stolen credentials are a common breach route. Under the combined alternatives the gain is `r safe(sprintf("%.0f", iwc$change[5] / iwc$change[1]))` times larger. **Part of it is strategic:** in the worst 1-in-20 years, losses are spread across all four scenarios (data breach `r safe(fmt_pct(ts[["DB"]]))`, third-party `r safe(fmt_pct(ts[["TP"]]))`, ransomware `r safe(fmt_pct(ts[["RAN"]]))`, business email compromise `r safe(fmt_pct(ts[["BEC"]]))`). MFA only lowers how often incidents happen, never their size, and the firm's own MFA does little against a supplier compromise. A control that is already largely bought, and that touches part of the tail, has a small marginal value even when its evidence is strong.
 
 ## Why phishing training is excluded
 
-Phishing training is listed in the register but excluded from every search. The register's evidence note reads: "`r reg$rationale[reg$param_id == "TRAIN_FREQ_MAX"]`" [@ho2025; @rozema2026; @lain2022]. Its assumed maximum effect, `r fmt_pct(param(reg, "TRAIN_FREQ_MAX"))` of business email compromise frequency, is too small to change any allocation. Including it would only signal precision the evidence does not support. It stays as a teaching point: popular controls are not always effective ones.
+Phishing training is listed in the register but excluded from every search. The register's note on how its effect was derived reads: "`r reg$rationale[reg$param_id == "TRAIN_FREQ_MAX"]`" [@ho2025; @rozema2026; @lain2022]. An assumed maximum effect of `r fmt_pct(param(reg, "TRAIN_FREQ_MAX"))` of business email compromise frequency is too small to change any allocation, and including it would signal precision the evidence does not support. It stays as a teaching point: popular controls are not always effective ones.
