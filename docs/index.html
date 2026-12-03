@@ -167,6 +167,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#what-did-not-go-as-expected" id="toc-what-did-not-go-as-expected" class="nav-link" data-scroll-target="#what-did-not-go-as-expected">What did not go as expected</a></li>
   <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link" data-scroll-target="#executive-summary">Executive summary</a>
   <ul class="collapse">
   <li><a href="#where-the-evidence-is-weakest" id="toc-where-the-evidence-is-weakest" class="nav-link" data-scroll-target="#where-the-evidence-is-weakest">Where the evidence is weakest</a></li>
@@ -180,7 +181,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Spending to the Frontier</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
-<p class="subtitle lead">Bayesian Optimization of a Cyber Control Budget: Overview</p>
+<p class="subtitle lead">Testing Bayesian Optimization on a Cyber Control Budget: Overview</p>
 </div>
 
 
@@ -209,19 +210,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><em>All money is in US dollars and all values are illustrative. The firm is synthetic.</em></p>
+<p>All money is in US dollars and all values are illustrative. The firm is synthetic.</p>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <div class="headline">
 <p>“We have $3M a year for new cyber controls. Where should it go, and how much protection does each extra dollar buy?”</p>
 </div>
-<p>Boards are asked to approve cyber budgets with little sense of what the money buys. This site works through the question for a synthetic financial services firm with $2.00B of revenue. It faces four loss scenarios: ransomware, business email compromise, data breach and third-party compromise. Six control levers compete for the budget, each with diminishing returns and an evidence grade.</p>
-<p><strong>Approach.</strong> A Monte Carlo simulator turns any allocation into a distribution of annual losses, with every input drawn from a graded assumptions register (<a href="./model.html">Model</a>). Bayesian optimization searches the allocations with a few hundred simulator runs instead of thousands (<a href="./optimization.html">Optimization</a>). Random parameter draws and stress tests then check whether the answer survives what we do not know (<a href="./robustness.html">Robustness</a>). The board’s tail measure is <strong>TVaR95</strong>, the average loss in the worst 1-in-20 years.</p>
+<p>Boards are asked to approve cyber budgets with little sense of what the money buys. This site works through the question for a synthetic financial services firm with $2.00B of revenue. The firm faces four loss scenarios: ransomware, business email compromise, data breach and third-party compromise. 7 control levers compete for the budget, each with diminishing returns and an evidence grade. The analysis was revised after an external review, which corrected the ransomware frequency and the tail model, moved the optimizer onto the board’s tail measure and brought identity and MFA into the main search.</p>
+<p><strong>Approach.</strong> A Monte Carlo simulator turns any allocation into a distribution of annual losses, with every input drawn from a graded assumptions register (<a href="./model.html">Model</a>). Bayesian optimization, greedy allocation, an exact optimizer and a full grid search the splits (<a href="./optimization.html">Optimization</a>). 200 random parameter draws and stress tests then check whether the answer survives what we do not know (<a href="./robustness.html">Robustness</a>). The board’s tail measure is <strong>TVaR95</strong>, the average loss in the worst 1-in-20 years.</p>
 <p><strong>Headline results.</strong></p>
 <ol type="1">
-<li>With no new spending the firm expects to lose $0.81M a year, but its worst 1-in-20 years average $14.5M, above the $10M appetite.</li>
-<li>The recommended split of $3.0M leans on privileged access management (27%), configuration hardening (20%), resilience: backups and IR (17%). It brings TVaR95 to $6.8M. The cheapest allocation inside appetite costs $1.10M, and the frontier’s knee sits at $1.64M.</li>
-<li>Expected loss falls by only $0.45M a year, far less than the spend. <strong>The case for spending rests on the worst years, not on the average.</strong> How much to spend matters more than how to split it: the best split beats an equal split by only 2.5% of expected loss.</li>
+<li><strong>The appetite is a premise, not a finding.</strong> The board’s $10M appetite on TVaR95 is a design choice, first set against an earlier calibration. Under the corrected calibration, zero-spend TVaR95 is $7.51M, already inside the appetite on base-case values. But it is inside the appetite in only 52% of parameter draws.</li>
+<li><strong>Recommended split.</strong> The recommended $3.0M split leans on configuration hardening (23%), logging, monitoring and SOC (21%) and privileged access management (21%) and brings TVaR95 to $3.76M. Many nearby splits do almost as well, so it is shown as a range below.</li>
+<li><strong>What spend buys in confidence.</strong> Keeping TVaR95 inside the appetite in 80% of parameter draws first needs $1.75M of spend. At $3M the share is 91%.</li>
+<li><strong>The money case rests on how the board prices tail risk.</strong> At a 10% cost of capital on unexpected loss, the recommendation breaks even against no spending only if that charge is 79% or more.</li>
+<li><strong>How much matters more than how.</strong> The best split beats an equal split by only 3.5% of TVaR95.</li>
 </ol>
 <div class="callout callout-style-default callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -233,38 +236,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The firm, its losses and its control effects are synthetic. Most control-effect inputs are graded weak, expert judgment or gap. The numbers show how the method works and what it would say given these inputs. They are not estimates for any real firm.</p>
+<p>The firm, its losses and its control effects are synthetic. Every frequency input and most control-effect inputs are graded weak, expert judgment or gap. The numbers show how the method works and what it would say given these inputs. They are not estimates for any real firm.</p>
 </div>
 </div>
+</section>
+<section id="what-did-not-go-as-expected" class="level2">
+<h2 class="anchored" data-anchor-id="what-did-not-go-as-expected">What did not go as expected</h2>
+<p>The study set out to show that Bayesian optimization can find the best split of a cyber budget. Several of the original expectations did not hold, and the results are more useful read with that in mind.</p>
+<ul>
+<li><strong>Bayesian optimization was not needed.</strong> One simulation takes about 0.16 seconds, so the full grid of 33,390 splits was affordable, and expected loss can be optimized exactly. Greedy allocation and the exact optimizer both came within 0.05% of the best split known, while Bayesian optimization ended 3.24% above it. The study is best read as a test of the method, which it does not pass on a problem this cheap.</li>
+<li><strong>The baseline is already inside the appetite.</strong> After the review corrected the ransomware frequency, zero-spend TVaR95 is $7.51M against a $10M appetite, so the expected story of spending to reach the appetite did not materialize on base-case values.</li>
+<li><strong>There was no trade-off to map at the fixed budget.</strong> The average-against-worst-year front has 1 point: the same split minimizes both.</li>
+<li><strong>The split barely matters.</strong> The best split beats an equal split by 3.5% of TVaR95, and many splits are near-equivalent.</li>
+<li><strong>The financial case for the spend is weak.</strong> The recommendation breaks even against no spending only if the cost of capital on bad years is 79% or more, and insurance cuts worst-year loss far more cheaply in this model.</li>
+<li><strong>The analysis is slow to rebuild.</strong> The single end-to-end run behind these results took about 11.5 hours of wall-clock time, so any change to the inputs means an overnight rebuild (<a href="./reproducibility.html#repro-limits">Reproducibility</a>).</li>
+</ul>
+<p>What did hold up is the method around the optimizer: a graded register, common random numbers, verification checks, a full grid, exact and greedy benchmarks, and robustness tests strong enough to expose these limits.</p>
 </section>
 <section id="executive-summary" class="level2">
 <h2 class="anchored" data-anchor-id="executive-summary">Executive summary</h2>
 <details class="code-fold">
 <summary>Display code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(v3)) <span class="fu">missing_result</span>(<span class="st">"v3"</span>) <span class="cf">else</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_board_frontier</span>(v3<span class="sc">$</span>frontier, app, <span class="at">band =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(rob)) <span class="cn">NULL</span> <span class="cf">else</span> band[, <span class="fu">c</span>(<span class="st">"spend"</span>, <span class="st">"lo"</span>, <span class="st">"mid"</span>, <span class="st">"hi"</span>)],</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(fr)) <span class="fu">missing_result</span>(<span class="st">"frontier"</span>) <span class="cf">else</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_board_frontier</span>(fr, app, <span class="at">band =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(rob)) <span class="cn">NULL</span> <span class="cf">else</span> <span class="fu">data.frame</span>(<span class="at">spend =</span> rf<span class="sc">$</span>budget, <span class="at">lo =</span> rf<span class="sc">$</span>p10, <span class="at">hi =</span> rf<span class="sc">$</span>p90),</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">zero_tvar =</span> cal<span class="sc">$</span>tvar)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="fig-exec-frontier" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A falling step line from the zero-spend TVaR95 at the left to the lowest worst-year loss at 5 million dollars. A gray band around the line is wide at low spend. A dashed amber appetite line at 10 million crosses the curve at low spend. Open circles mark 1.5, 3 and 5 million and an amber diamond marks the knee.">
+<div id="fig-exec-frontier" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A falling step line from the zero-spend TVaR95 at the left to the lowest worst-year loss at 5 million dollars, inside a wide gray band that narrows with spend. A dashed amber appetite line, three marked budget points and an amber diamond at the knee.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-exec-frontier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-exec-frontier-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Board frontier: the lowest worst-year loss (TVaR95) the firm can buy at each level of annual control spend. The gray band shows the 10th to 90th percentile across parameter draws at four spend levels."><img src="index_files/figure-html/fig-exec-frontier-1.png" class="img-fluid figure-img" alt="A falling step line from the zero-spend TVaR95 at the left to the lowest worst-year loss at 5 million dollars. A gray band around the line is wide at low spend. A dashed amber appetite line at 10 million crosses the curve at low spend. Open circles mark 1.5, 3 and 5 million and an amber diamond marks the knee." width="960"></a>
+<a href="index_files/figure-html/fig-exec-frontier-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Board frontier: the lowest worst-year loss (TVaR95) the firm can buy at each level of annual control spend. The gray band shows the 10th to 90th percentile of the frontier allocation’s TVaR95 across parameter draws."><img src="index_files/figure-html/fig-exec-frontier-1.png" class="img-fluid figure-img" alt="A falling step line from the zero-spend TVaR95 at the left to the lowest worst-year loss at 5 million dollars, inside a wide gray band that narrows with spend. A dashed amber appetite line, three marked budget points and an amber diamond at the knee." width="960"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-exec-frontier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Board frontier: the lowest worst-year loss (TVaR95) the firm can buy at each level of annual control spend. The gray band shows the 10th to 90th percentile across parameter draws at four spend levels.
+Figure&nbsp;1: Board frontier: the lowest worst-year loss (TVaR95) the firm can buy at each level of annual control spend. The gray band shows the 10th to 90th percentile of the frontier allocation’s TVaR95 across parameter draws.
 </figcaption>
 </figure>
 </div>
-<p><strong>How to read the plot.</strong> The horizontal axis is annual spend on new controls and the vertical axis is the average loss in the worst 1-in-20 years. The navy line is the best result found at each spend level. The gray band shows how far that result moves when the uncertain inputs are drawn at random. The dashed amber line is the board’s $10M appetite; the circles mark three budgets and the diamond marks the knee.</p>
-<p><strong>What the plot tells you.</strong> The first dollars buy the most. Spending $1.5M takes worst-year loss from $14.5M to $9.0M. Going from $3.0M to $5.0M saves only $1.4M more. The cheapest point inside the appetite costs $1.10M. The band is wide: at about $3M of spend, worst-year loss is inside the appetite in only 64% of draws, so meeting the appetite on base values is not a guarantee.</p>
+<p><strong>How to read the plot.</strong> The horizontal axis is annual spend on new controls and the vertical axis is the average loss in the worst 1-in-20 years. The navy line is the best result found at each spend level on base-case inputs. The gray band shows how far the frontier allocation’s result moves when the uncertain inputs are drawn at random. The dashed amber line is the board’s $10M appetite; circles mark three budgets and the diamond marks the knee.</p>
+<p><strong>What the plot tells you.</strong> The first dollars buy the most. Spending $1.5M takes worst-year loss from $7.51M to $4.71M, while going from $3.0M to $5.0M saves only $0.56M more. The band is wide and sits mostly above the line, because large losses dominate the draws. On base values the line starts below the appetite, but the band’s upper edge stays above it up to $2.75M of spend.</p>
 <details class="code-fold">
 <summary>Display code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(fin)) <span class="fu">missing_result</span>(<span class="st">"finalists"</span>) <span class="cf">else</span> <span class="fu">allocation_table</span>(fin<span class="sc">$</span>recommended_alloc, cfg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(rg) <span class="sc">||</span> <span class="fu">is.null</span>(fin)) <span class="fu">missing_result</span>(<span class="st">"region"</span>) <span class="cf">else</span> <span class="fu">range_table</span>(rg, fin<span class="sc">$</span>recommended_alloc, cfg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-exec-alloc" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-exec-alloc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Recommended allocation of the fixed annual budget.
+Table&nbsp;1: Recommended allocation of the fixed annual budget and the range across near-optimal allocations, rounded to $0.05M.
 </figcaption>
 <div aria-describedby="tbl-exec-alloc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div id="ddmpacqehq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -718,48 +734,76 @@ Table&nbsp;1: Recommended allocation of the fixed annual budget.
 </style>
 
 <table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
 <thead>
-<tr class="gt_col_headings header">
-<th id="Lever" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Lever</th>
-<th id="Spend" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Annual spend</th>
-<th id="Share" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Share of budget</th>
+<tr class="gt_col_headings gt_spanner_row header">
+<th rowspan="2" id="Lever" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Lever</th>
+<th rowspan="2" id="rec" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Recommended</th>
+<th colspan="3" id="Near-optimal-allocations" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+Near-optimal allocations
+</div></th>
+</tr>
+<tr class="gt_col_headings even">
+<th id="lo" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Lowest</th>
+<th id="med" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Median</th>
+<th id="hi" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Highest</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
 <td class="gt_row gt_left" headers="Lever">Configuration hardening</td>
-<td class="gt_row gt_right" headers="Spend">$0.60M</td>
-<td class="gt_row gt_right" headers="Share">20%</td>
+<td class="gt_row gt_right" headers="rec">$0.70M</td>
+<td class="gt_row gt_right" headers="lo">$0.50M</td>
+<td class="gt_row gt_right" headers="med">$0.60M</td>
+<td class="gt_row gt_right" headers="hi">$0.80M</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="Lever">Privileged access management</td>
-<td class="gt_row gt_right gt_striped" headers="Spend">$0.81M</td>
-<td class="gt_row gt_right gt_striped" headers="Share">27%</td>
+<td class="gt_row gt_right gt_striped" headers="rec">$0.65M</td>
+<td class="gt_row gt_right gt_striped" headers="lo">$0.40M</td>
+<td class="gt_row gt_right gt_striped" headers="med">$0.60M</td>
+<td class="gt_row gt_right gt_striped" headers="hi">$0.80M</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Lever">EDR and managed response</td>
-<td class="gt_row gt_right" headers="Spend">$0.31M</td>
-<td class="gt_row gt_right" headers="Share">10%</td>
+<td class="gt_row gt_right" headers="rec">$0.15M</td>
+<td class="gt_row gt_right" headers="lo">$0.00M</td>
+<td class="gt_row gt_right" headers="med">$0.20M</td>
+<td class="gt_row gt_right" headers="hi">$0.40M</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="Lever">Logging, monitoring and SOC</td>
-<td class="gt_row gt_right gt_striped" headers="Spend">$0.38M</td>
-<td class="gt_row gt_right gt_striped" headers="Share">13%</td>
+<td class="gt_row gt_right gt_striped" headers="rec">$0.65M</td>
+<td class="gt_row gt_right gt_striped" headers="lo">$0.40M</td>
+<td class="gt_row gt_right gt_striped" headers="med">$0.60M</td>
+<td class="gt_row gt_right gt_striped" headers="hi">$0.80M</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Lever">Patch velocity</td>
-<td class="gt_row gt_right" headers="Spend">$0.42M</td>
-<td class="gt_row gt_right" headers="Share">14%</td>
+<td class="gt_row gt_right" headers="rec">$0.45M</td>
+<td class="gt_row gt_right" headers="lo">$0.25M</td>
+<td class="gt_row gt_right" headers="med">$0.40M</td>
+<td class="gt_row gt_right" headers="hi">$0.60M</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="Lever">Resilience: backups and IR</td>
-<td class="gt_row gt_right gt_striped" headers="Spend">$0.50M</td>
-<td class="gt_row gt_right gt_striped" headers="Share">17%</td>
+<td class="gt_row gt_right gt_striped" headers="rec">$0.30M</td>
+<td class="gt_row gt_right gt_striped" headers="lo">$0.15M</td>
+<td class="gt_row gt_right gt_striped" headers="med">$0.30M</td>
+<td class="gt_row gt_right gt_striped" headers="hi">$0.50M</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Lever" style="font-weight: bold">Total</td>
-<td class="gt_row gt_right" headers="Spend" style="font-weight: bold">$3.00M</td>
-<td class="gt_row gt_right" headers="Share" style="font-weight: bold">100%</td>
+<td class="gt_row gt_left" headers="Lever">Identity and MFA</td>
+<td class="gt_row gt_right" headers="rec">$0.15M</td>
+<td class="gt_row gt_right" headers="lo">$0.10M</td>
+<td class="gt_row gt_right" headers="med">$0.20M</td>
+<td class="gt_row gt_right" headers="hi">$0.40M</td>
 </tr>
 </tbody>
 </table>
@@ -768,33 +812,27 @@ Table&nbsp;1: Recommended allocation of the fixed annual budget.
 </div>
 </figure>
 </div>
-<p><strong>How to read the table.</strong> Each row is one control lever, with the annual amount the recommendation assigns to it and that amount’s share of the $3.0M budget. The bottom row is the total. No lever may exceed 40% of the budget, a cap the board set to limit dependence on any one vendor or team. The allocation was confirmed on 10 fresh sets of simulated years before being recommended.</p>
-<p><strong>What the table tells you.</strong> The recommendation funds every lever but weights the ones that act on ransomware, which drives most of the loss. Its largest shares go to privileged access management (27%), configuration hardening (20%). Privileged access’s large share rests on an effect graded gap; halving weak evidence shifts money to resilience and patching. Many nearby allocations perform almost as well, so the board can adjust the split at little cost.</p>
-<p>The recommendation is <strong>stable</strong>: its avoidable loss was within 5% of the best allocation in 92% of 25 parameter draws (stable needs at least 80%). Details, the plan’s original measure and the stress tests are on the <a href="./robustness.html">Robustness</a> page.</p>
-<p><strong>Decisions for the board.</strong></p>
-<ol type="1">
-<li><strong>How much to spend.</strong> The frontier shows what each budget buys in worst-year loss. The knee at $1.64M is where returns start to fall off.</li>
-<li><strong>Whether $10M is the right appetite.</strong> It is a design choice, not a finding. The frontier shows the cost of tightening or loosening it.</li>
-<li><strong>Whether to fund better evidence.</strong> The inputs that move the answer most are ransomware loss size and frequency (see the tornado chart on the <a href="./robustness.html#stress-tests">Robustness</a> page). Several control effects are graded gap.</li>
-</ol>
-<section id="where-the-evidence-is-weakest" class="level3">
-<h3 class="anchored" data-anchor-id="where-the-evidence-is-weakest">Where the evidence is weakest</h3>
-<div class="cell">
+<p><strong>How to read the table.</strong> Each row is one control lever. Recommended is the confirmed recommendation’s annual amount, rounded to the nearest $0.05M. The three range columns cover every evaluated allocation whose TVaR95 is within 1% of the best: the lowest, median and highest amount on that lever. A wide range means the exact amount barely matters. No lever may take more than 40% of the budget.</p>
+<p><strong>What the table tells you.</strong> The recommendation funds every lever, with the most on configuration hardening (23%) and logging, monitoring and SOC (21%). The near-optimal ranges are wide, so the board can adjust amounts for practical reasons, such as vendor contracts or hiring, at little cost. The ranking is evidence-sensitive: halving weakly evidenced effects moves the top two levers to configuration hardening and patch velocity. Total spend matters more than the exact split.</p>
+<p>The recommendation is <strong>stable</strong>: its TVaR95 was within 5% of the best allocation in 87% of 200 parameter draws (95% interval 82% to 91%), against 47% for an equal split (40% to 54%). Details and stress tests are on the <a href="./robustness.html">Robustness</a> page.</p>
 <details class="code-fold">
 <summary>Display code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>gr <span class="ot">&lt;-</span> <span class="fu">gap_rows</span>(reg)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">gt_house</span>(<span class="fu">data.frame</span>(<span class="at">ID =</span> gr<span class="sc">$</span>param_id, <span class="at">Input =</span> gr<span class="sc">$</span>parameter, <span class="at">Grade =</span> gr<span class="sc">$</span>evidence_grade,</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">Base =</span> <span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>base, gr<span class="sc">$</span>unit),</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">Range =</span> <span class="fu">paste</span>(<span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>low, gr<span class="sc">$</span>unit), <span class="st">"to"</span>, <span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>high, gr<span class="sc">$</span>unit)))) <span class="sc">|&gt;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_width</span>(ID <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">18</span>), Input <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">42</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(rt) <span class="sc">||</span> <span class="sc">!</span><span class="fu">is.data.frame</span>(rt)) <span class="fu">missing_result</span>(<span class="st">"frontier"</span>) <span class="cf">else</span> {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_house</span>(rt) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_currency</span>(<span class="fu">c</span>(spend, tvar, ratcor), <span class="at">decimals =</span> <span class="dv">2</span>, <span class="at">pattern =</span> <span class="st">"{x}M"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_currency</span>(ale, <span class="at">decimals =</span> <span class="dv">3</span>, <span class="at">pattern =</span> <span class="st">"{x}M"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_percent</span>(breakeven, <span class="at">decimals =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">sub_missing</span>(<span class="at">missing_text =</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">cols_label</span>(<span class="at">option =</span> <span class="st">"Option"</span>, <span class="at">spend =</span> <span class="st">"Annual spend"</span>, <span class="at">ale =</span> <span class="st">"Expected loss"</span>, <span class="at">tvar =</span> <span class="st">"TVaR95"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                   <span class="at">ratcor =</span> <span class="fu">sprintf</span>(<span class="st">"Risk-adjusted cost at %s"</span>, <span class="fu">fmt_pct</span>(k)), <span class="at">breakeven =</span> <span class="st">"Break-even charge"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-gaps" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div id="tbl-ratcor" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gaps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Active model inputs with no direct evidence (gap) or resting on expert judgment.
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ratcor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Risk-adjusted total cost of risk: expected loss plus spend plus a cost-of-capital charge on unexpected loss, with the charge at which each option breaks even against no spending.
 </figcaption>
-<div aria-describedby="tbl-gaps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output-display">
+<div aria-describedby="tbl-ratcor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div id="lzkfeyskds" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
 <style>#lzkfeyskds table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
@@ -1245,6 +1283,551 @@ Table&nbsp;2: Active model inputs with no direct evidence (gap) or resting on ex
 }
 </style>
 
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="gt_col_headings header">
+<th id="option" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Option</th>
+<th id="spend" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Annual spend</th>
+<th id="ale" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Expected loss</th>
+<th id="tvar" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">TVaR95</th>
+<th id="ratcor" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Risk-adjusted cost at 10%</th>
+<th id="breakeven" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Break-even charge</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="option">No added spend</td>
+<td class="gt_row gt_right" headers="spend">$0.00M</td>
+<td class="gt_row gt_right" headers="ale">$0.380M</td>
+<td class="gt_row gt_right" headers="tvar">$7.51M</td>
+<td class="gt_row gt_right" headers="ratcor">$1.09M</td>
+<td class="gt_row gt_right" headers="breakeven"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="option">Recommendation</td>
+<td class="gt_row gt_right gt_striped" headers="spend">$3.00M</td>
+<td class="gt_row gt_right gt_striped" headers="ale">$0.188M</td>
+<td class="gt_row gt_right gt_striped" headers="tvar">$3.76M</td>
+<td class="gt_row gt_right gt_striped" headers="ratcor">$3.55M</td>
+<td class="gt_row gt_right gt_striped" headers="breakeven">79%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="option">Frontier at $1.5M</td>
+<td class="gt_row gt_right" headers="spend">$1.50M</td>
+<td class="gt_row gt_right" headers="ale">$0.237M</td>
+<td class="gt_row gt_right" headers="tvar">$4.71M</td>
+<td class="gt_row gt_right" headers="ratcor">$2.18M</td>
+<td class="gt_row gt_right" headers="breakeven">51%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="option">Frontier at $3.0M</td>
+<td class="gt_row gt_right gt_striped" headers="spend">$3.00M</td>
+<td class="gt_row gt_right gt_striped" headers="ale">$0.188M</td>
+<td class="gt_row gt_right gt_striped" headers="tvar">$3.76M</td>
+<td class="gt_row gt_right gt_striped" headers="ratcor">$3.54M</td>
+<td class="gt_row gt_right gt_striped" headers="breakeven">79%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="option">Frontier at $5.0M</td>
+<td class="gt_row gt_right" headers="spend">$5.00M</td>
+<td class="gt_row gt_right" headers="ale">$0.160M</td>
+<td class="gt_row gt_right" headers="tvar">$3.19M</td>
+<td class="gt_row gt_right" headers="ratcor">$5.46M</td>
+<td class="gt_row gt_right" headers="breakeven">117%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</figure>
+</div>
+<p><strong>How to read the table.</strong> Each row is one option. Risk-adjusted cost adds expected annual loss, the spend, and a 10% annual charge on unexpected loss (TVaR95 minus expected loss), a standard way to price capital held against bad years. The break-even charge is the rate at which the option’s risk-adjusted cost equals that of spending nothing; above it, spending pays. The 10% rate is a design assumption.</p>
+<p><strong>What the table tells you.</strong> At a 10% charge the cheapest option is no added spend. The recommendation needs a charge of 79% to break even, well above typical costs of capital, so on these inputs the spend is hard to justify on expected cost alone. The case for it rests on the board’s aversion to bad years, on uncertainty, or on insurance being unavailable (see <a href="./optimization.html#controls-or-insurance">Optimization</a>).</p>
+<p><strong>Decisions for the board.</strong></p>
+<ol type="1">
+<li><strong>How much to spend, and with what confidence.</strong> The frontier and the probability of meeting the appetite show what each budget buys. The knee sits at $0.50M.</li>
+<li><strong>Whether $10M is the right appetite, and how tail risk should be priced.</strong> Both are design choices that drive the answer.</li>
+<li><strong>Controls, insurance or both.</strong> In this model, risk transfer cuts worst-year loss far more cheaply than controls; real quotes would decide it.</li>
+<li><strong>Whether to fund better evidence.</strong> Loss sizes and frequencies drive the risk level; several control effects are graded gap.</li>
+</ol>
+<section id="where-the-evidence-is-weakest" class="level3">
+<h3 class="anchored" data-anchor-id="where-the-evidence-is-weakest">Where the evidence is weakest</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>gr <span class="ot">&lt;-</span> <span class="fu">gap_rows</span>(reg)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">gt_house</span>(<span class="fu">data.frame</span>(<span class="at">ID =</span> gr<span class="sc">$</span>param_id, <span class="at">Input =</span> gr<span class="sc">$</span>parameter, <span class="at">Grade =</span> gr<span class="sc">$</span>evidence_grade,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">Base =</span> <span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>base, gr<span class="sc">$</span>unit),</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">Range =</span> <span class="fu">paste</span>(<span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>low, gr<span class="sc">$</span>unit), <span class="st">"to"</span>, <span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>high, gr<span class="sc">$</span>unit)))) <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_width</span>(ID <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">18</span>), Input <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">42</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-gaps" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gaps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Active model inputs with no direct evidence (gap) or resting on expert judgment.
+</figcaption>
+<div aria-describedby="tbl-gaps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="tbpylklpsm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tbpylklpsm table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#tbpylklpsm thead, #tbpylklpsm tbody, #tbpylklpsm tfoot, #tbpylklpsm tr, #tbpylklpsm td, #tbpylklpsm th {
+  border-style: none;
+}
+
+#tbpylklpsm p {
+  margin: 0;
+  padding: 0;
+}
+
+#tbpylklpsm .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 13px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D5DAE1;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D5DAE1;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#tbpylklpsm .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#tbpylklpsm .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#tbpylklpsm .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#tbpylklpsm .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: bold;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#tbpylklpsm .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#tbpylklpsm .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#tbpylklpsm .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #B8C0CC;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#tbpylklpsm .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#tbpylklpsm .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#tbpylklpsm .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#tbpylklpsm .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#tbpylklpsm .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#tbpylklpsm .gt_row {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#tbpylklpsm .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#tbpylklpsm .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#tbpylklpsm .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#tbpylklpsm .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#tbpylklpsm .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_striped {
+  background-color: #F7F8FA;
+}
+
+#tbpylklpsm .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tbpylklpsm .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbpylklpsm .gt_left {
+  text-align: left;
+}
+
+#tbpylklpsm .gt_center {
+  text-align: center;
+}
+
+#tbpylklpsm .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#tbpylklpsm .gt_font_normal {
+  font-weight: normal;
+}
+
+#tbpylklpsm .gt_font_bold {
+  font-weight: bold;
+}
+
+#tbpylklpsm .gt_font_italic {
+  font-style: italic;
+}
+
+#tbpylklpsm .gt_super {
+  font-size: 65%;
+}
+
+#tbpylklpsm .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#tbpylklpsm .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#tbpylklpsm .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#tbpylklpsm .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#tbpylklpsm .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#tbpylklpsm .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#tbpylklpsm .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#tbpylklpsm .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#tbpylklpsm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
 <table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <colgroup>
 <col style="width: 18%">
@@ -1313,15 +1896,15 @@ Table&nbsp;2: Active model inputs with no direct evidence (gap) or resting on ex
 <td class="gt_row gt_left" headers="Range">0% to 20%</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left gt_striped" headers="ID">INT_EDR_LOG</td>
-<td class="gt_row gt_left gt_striped" headers="Input">Overlap of EDR and logging severity effects</td>
+<td class="gt_row gt_left gt_striped" headers="ID">OVERLAP_EDR_LOG</td>
+<td class="gt_row gt_left gt_striped" headers="Input">Overlap weight of EDR and logging severity effects</td>
 <td class="gt_row gt_left gt_striped" headers="Grade">expert</td>
 <td class="gt_row gt_left gt_striped" headers="Base">30%</td>
 <td class="gt_row gt_left gt_striped" headers="Range">10% to 50%</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="ID">INT_HARD_PATCH</td>
-<td class="gt_row gt_left" headers="Input">Overlap of hardening and patching frequency effects</td>
+<td class="gt_row gt_left" headers="ID">OVERLAP_HARD_PATCH</td>
+<td class="gt_row gt_left" headers="Input">Overlap weight of hardening and patching frequency effects</td>
 <td class="gt_row gt_left" headers="Grade">expert</td>
 <td class="gt_row gt_left" headers="Base">20%</td>
 <td class="gt_row gt_left" headers="Range">5% to 40%</td>
@@ -1335,8 +1918,8 @@ Table&nbsp;2: Active model inputs with no direct evidence (gap) or resting on ex
 </figure>
 </div>
 </div>
-<p><strong>How to read the table.</strong> Each row is an input that enters the main model but has no direct evidence (<em>gap</em>) or rests on expert judgment (<em>expert</em>). <em>Base</em> is the value used and <em>Range</em> is the span tested in the robustness draws. Inputs graded <em>gap</em> are placeholders that should be replaced by structured expert elicitation or the firm’s own data before any real budget decision.</p>
-<p><strong>What the table tells you.</strong> 9 inputs fall in these two grades, 4 of them gaps. They include the effects of privileged access management and logging, and the median ransomware loss. Several levers therefore compete for budget on effect sizes nobody has measured. The robustness tests carry this uncertainty through, but they cannot remove it. Replacing these rows with measured values is the most useful next step.</p>
+<p><strong>How to read the table.</strong> Each row is an input that enters the main model but has no direct evidence (gap) or rests on expert judgment (expert). Base is the value used and Range is the span tested in the robustness draws. Inputs graded gap are placeholders that should be replaced by structured expert elicitation or the firm’s own data before any real budget decision.</p>
+<p><strong>What the table tells you.</strong> 9 inputs fall in these two grades, 4 of them gaps. They include the effects of privileged access management and logging, the median ransomware loss and the common-shock probability. Several levers therefore compete for budget on effect sizes nobody has measured. The robustness tests carry this uncertainty through, but they cannot remove it. Replacing these rows with measured values is the most useful next step.</p>
 
 
 <!-- -->
@@ -1805,102 +2388,152 @@ Table&nbsp;2: Active model inputs with no direct evidence (gap) or resting on ex
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Spending to the Frontier"</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Bayesian Optimization of a Cyber Control Budget: Overview"</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> Patrick Lefler</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> December 3, 2026</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/_setup.R"</span>)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_all</span>()</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>app <span class="ot">&lt;-</span> <span class="fu">param</span>(reg, <span class="st">"ORG_APPETITE_TVAR95"</span>)</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>budget <span class="ot">&lt;-</span> <span class="fu">param</span>(reg, <span class="st">"BUDGET_TOTAL"</span>)</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>cal <span class="ot">&lt;-</span> res<span class="sc">$</span>calibration; fin <span class="ot">&lt;-</span> res<span class="sc">$</span>finalists; v3 <span class="ot">&lt;-</span> res<span class="sc">$</span>v3; rob <span class="ot">&lt;-</span> res<span class="sc">$</span>robustness</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>tg <span class="ot">&lt;-</span> <span class="fu">safe</span>(v3<span class="sc">$</span>frontier<span class="sc">$</span>targets); kn <span class="ot">&lt;-</span> <span class="fu">safe</span>(v3<span class="sc">$</span>frontier<span class="sc">$</span>knee)</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>fr <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">as.data.frame</span>(v3<span class="sc">$</span>frontier<span class="sc">$</span>front))</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>first_within <span class="ot">&lt;-</span> <span class="fu">safe</span>(fr[fr<span class="sc">$</span>tvar <span class="sc">&lt;=</span> app <span class="sc">/</span> <span class="fl">1e6</span>, ][<span class="dv">1</span>, ])</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>mt <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">methods_table_data</span>(res))</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>band <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">robustness_band_data</span>(rob, app))</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>*All money is in US dollars and all values are illustrative. The firm is synthetic.*</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>::: {.headline}</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>"We have <span class="in">`r fmt_m(budget, 0)`</span> a year for new cyber controls. Where should it go, and how much protection does each extra dollar buy?"</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>Boards are asked to approve cyber budgets with little sense of what the money buys. This site works through the question for a synthetic financial services firm with <span class="in">`r fmt_value(param(reg, "ORG_REVENUE"), "USD")`</span> of revenue. It faces four loss scenarios: ransomware, business email compromise, data breach and third-party compromise. Six control levers compete for the budget, each with diminishing returns and an evidence grade.</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>**Approach.** A Monte Carlo simulator turns any allocation into a distribution of annual losses, with every input drawn from a graded assumptions register ([Model](model.qmd)). Bayesian optimization searches the allocations with a few hundred simulator runs instead of thousands ([Optimization](optimization.qmd)). Random parameter draws and stress tests then check whether the answer survives what we do not know ([Robustness](robustness.qmd)). The board's tail measure is **TVaR95**, the average loss in the worst 1-in-20 years.</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>**Headline results.**</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>With no new spending the firm expects to lose <span class="in">`r safe(fmt_m(cal$ale))`</span> a year, but its worst 1-in-20 years average <span class="in">`r safe(fmt_m(cal$tvar, 1))`</span>, above the <span class="in">`r fmt_m(app, 0)`</span> appetite.</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>The recommended split of <span class="in">`r fmt_m(budget, 1)`</span> leans on <span class="in">`r safe(top_levers_text(fin$recommended_alloc, cfg))`</span>. It brings TVaR95 to <span class="in">`r safe(fmt_m(fin$rec_metrics$tvar, 1))`</span>. The cheapest allocation inside appetite costs <span class="in">`r safe(fmt_m(first_within$spend * 1e6, 2))`</span>, and the frontier's knee sits at <span class="in">`r safe(fmt_m(kn$spend * 1e6, 2))`</span>.</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Expected loss falls by only <span class="in">`r safe(fmt_m(cal$ale - fin$rec_metrics$ale))`</span> a year, far less than the spend. **The case for spending rests on the worst years, not on the average.** How much to spend matters more than how to split it: the best split beats an equal split by only <span class="in">`r safe(fmt_pct(mt$excess[mt$method == "Equal split"], 1))`</span> of expected loss.</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon="false"}</span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## Read the results as a method, not a forecast</span></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>The firm, its losses and its control effects are synthetic. Most control-effect inputs are graded weak, expert judgment or gap. The numbers show how the method works and what it would say given these inputs. They are not estimates for any real firm.</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="fu">## Executive summary</span></span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-exec-frontier</span></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Board frontier: the lowest worst-year loss (TVaR95) the firm can buy at each level of annual control spend. The gray band shows the 10th to 90th percentile across parameter draws at four spend levels."</span></span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A falling step line from the zero-spend TVaR95 at the left to the lowest worst-year loss at 5 million dollars. A gray band around the line is wide at low spend. A dashed amber appetite line at 10 million crosses the curve at low spend. Open circles mark 1.5, 3 and 5 million and an amber diamond marks the knee."</span></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.6</span></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(v3)) <span class="fu">missing_result</span>(<span class="st">"v3"</span>) <span class="cf">else</span></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_board_frontier</span>(v3<span class="sc">$</span>frontier, app, <span class="at">band =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(rob)) <span class="cn">NULL</span> <span class="cf">else</span> band[, <span class="fu">c</span>(<span class="st">"spend"</span>, <span class="st">"lo"</span>, <span class="st">"mid"</span>, <span class="st">"hi"</span>)],</span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>                      <span class="at">zero_tvar =</span> cal<span class="sc">$</span>tvar)</span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** The horizontal axis is annual spend on new controls and the vertical axis is the average loss in the worst 1-in-20 years. The navy line is the best result found at each spend level. The gray band shows how far that result moves when the uncertain inputs are drawn at random. The dashed amber line is the board's <span class="in">`r fmt_m(app, 0)`</span> appetite; the circles mark three budgets and the diamond marks the knee.</span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** The first dollars buy the most. Spending <span class="in">`r safe(fmt_m(tg$spend[1] * 1e6, 1))`</span> takes worst-year loss from <span class="in">`r safe(fmt_m(cal$tvar, 1))`</span> to <span class="in">`r safe(fmt_m(tg$tvar[1] * 1e6, 1))`</span>. Going from <span class="in">`r safe(fmt_m(tg$spend[2] * 1e6, 1))`</span> to <span class="in">`r safe(fmt_m(tg$spend[3] * 1e6, 1))`</span> saves only <span class="in">`r safe(fmt_m((tg$tvar[2] - tg$tvar[3]) * 1e6, 1))`</span> more. The cheapest point inside the appetite costs <span class="in">`r safe(fmt_m(first_within$spend * 1e6, 2))`</span>. The band is wide: at about <span class="in">`r safe(fmt_m(band$spend[3] * 1e6, 0))`</span> of spend, worst-year loss is inside the appetite in only <span class="in">`r safe(fmt_pct(band$within[3]))`</span> of draws, so meeting the appetite on base values is not a guarantee.</span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-exec-alloc</span></span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Recommended allocation of the fixed annual budget."</span></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(fin)) <span class="fu">missing_result</span>(<span class="st">"finalists"</span>) <span class="cf">else</span> <span class="fu">allocation_table</span>(fin<span class="sc">$</span>recommended_alloc, cfg)</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one control lever, with the annual amount the recommendation assigns to it and that amount's share of the <span class="in">`r fmt_m(budget, 1)`</span> budget. The bottom row is the total. No lever may exceed <span class="in">`r fmt_pct(param(reg, "BUDGET_MAX_SHARE"))`</span> of the budget, a cap the board set to limit dependence on any one vendor or team. The allocation was confirmed on <span class="in">`r cfg$optimization$finalist_repeats`</span> fresh sets of simulated years before being recommended.</span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** The recommendation funds every lever but weights the ones that act on ransomware, which drives most of the loss. Its largest shares go to <span class="in">`r safe(top_levers_text(fin$recommended_alloc, cfg, 2))`</span>. Privileged access's large share rests on an effect graded gap; halving weak evidence shifts money to resilience and patching. Many nearby allocations perform almost as well, so the board can adjust the split at little cost.</span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="in">`r safe(verdict_sentence(rob, cfg))`</span> Details, the plan's original measure and the stress tests are on the <span class="co">[</span><span class="ot">Robustness</span><span class="co">](robustness.qmd)</span> page.</span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>**Decisions for the board.**</span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**How much to spend.** The frontier shows what each budget buys in worst-year loss. The knee at <span class="in">`r safe(fmt_m(kn$spend * 1e6, 2))`</span> is where returns start to fall off.</span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Whether `r fmt_m(app, 0)` is the right appetite.** It is a design choice, not a finding. The frontier shows the cost of tightening or loosening it.</span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Whether to fund better evidence.** The inputs that move the answer most are ransomware loss size and frequency (see the tornado chart on the <span class="co">[</span><span class="ot">Robustness</span><span class="co">](robustness.qmd#stress-tests)</span> page). Several control effects are graded gap.</span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="fu">### Where the evidence is weakest</span></span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-gaps</span></span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Active model inputs with no direct evidence (gap) or resting on expert judgment."</span></span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>gr <span class="ot">&lt;-</span> <span class="fu">gap_rows</span>(reg)</span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="fu">gt_house</span>(<span class="fu">data.frame</span>(<span class="at">ID =</span> gr<span class="sc">$</span>param_id, <span class="at">Input =</span> gr<span class="sc">$</span>parameter, <span class="at">Grade =</span> gr<span class="sc">$</span>evidence_grade,</span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>                    <span class="at">Base =</span> <span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>base, gr<span class="sc">$</span>unit),</span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>                    <span class="at">Range =</span> <span class="fu">paste</span>(<span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>low, gr<span class="sc">$</span>unit), <span class="st">"to"</span>, <span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>high, gr<span class="sc">$</span>unit)))) <span class="sc">|&gt;</span></span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_width</span>(ID <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">18</span>), Input <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">42</span>))</span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is an input that enters the main model but has no direct evidence (*gap*) or rests on expert judgment (*expert*). *Base* is the value used and *Range* is the span tested in the robustness draws. Inputs graded *gap* are placeholders that should be replaced by structured expert elicitation or the firm's own data before any real budget decision.</span>
-<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** <span class="in">`r nrow(gr)`</span> inputs fall in these two grades, <span class="in">`r sum(gr$evidence_grade == "gap")`</span> of them gaps. They include the effects of privileged access management and logging, and the median ransomware loss. Several levers therefore compete for budget on effect sizes nobody has measured. The robustness tests carry this uncertainty through, but they cannot remove it. Replacing these rows with measured values is the most useful next step.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Spending to the Frontier"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Testing Bayesian Optimization on a Cyber Control Budget: Overview"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> Patrick Lefler</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> today</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/_setup.R"</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_all</span>()</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>cal <span class="ot">&lt;-</span> res<span class="sc">$</span>calibration; fin <span class="ot">&lt;-</span> res<span class="sc">$</span>finalists; fr <span class="ot">&lt;-</span> res<span class="sc">$</span>frontier; rob <span class="ot">&lt;-</span> res<span class="sc">$</span>robustness; rg <span class="ot">&lt;-</span> res<span class="sc">$</span>region</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>app <span class="ot">&lt;-</span> <span class="fu">appetite_value</span>(reg, cfg, cal<span class="sc">$</span>tvar)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>budget <span class="ot">&lt;-</span> <span class="fu">param</span>(reg, <span class="st">"BUDGET_TOTAL"</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>tg <span class="ot">&lt;-</span> <span class="fu">safe</span>(fr<span class="sc">$</span>targets); kn <span class="ot">&lt;-</span> <span class="fu">safe</span>(fr<span class="sc">$</span>knee)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>rf <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">robust_frontier_data</span>(rob, app))</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>fixed <span class="ot">&lt;-</span> <span class="fu">safe</span>(fr<span class="sc">$</span>fixed[<span class="fu">order</span>(fr<span class="sc">$</span>fixed<span class="sc">$</span>budget), ])</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>first_within <span class="ot">&lt;-</span> <span class="fu">safe</span>(fixed<span class="sc">$</span>budget[<span class="fu">which</span>(fixed<span class="sc">$</span>tvar <span class="sc">&lt;=</span> app <span class="sc">/</span> <span class="fl">1e6</span>)[<span class="dv">1</span>]])</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>p_at <span class="ot">&lt;-</span> <span class="cf">function</span>(b) <span class="fu">safe</span>(rf<span class="sc">$</span>share[<span class="fu">which.min</span>(<span class="fu">abs</span>(rf<span class="sc">$</span>budget <span class="sc">-</span> b))])</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>reach80 <span class="ot">&lt;-</span> <span class="fu">safe</span>(rf<span class="sc">$</span>budget[<span class="fu">which</span>(rf<span class="sc">$</span>share <span class="sc">&gt;=</span> <span class="fl">0.8</span>)[<span class="dv">1</span>]])</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>mt <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">methods_table_data</span>(res))</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>rt <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">ratcor_table</span>(res, reg, cfg))</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">param</span>(reg, <span class="st">"COST_OF_CAPITAL"</span>)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>All money is in US dollars and all values are illustrative. The firm is synthetic.</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>::: {.headline}</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>"We have <span class="in">`r fmt_m(budget, 0)`</span> a year for new cyber controls. Where should it go, and how much protection does each extra dollar buy?"</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>Boards are asked to approve cyber budgets with little sense of what the money buys. This site works through the question for a synthetic financial services firm with <span class="in">`r fmt_value(param(reg, "ORG_REVENUE"), "USD")`</span> of revenue. The firm faces four loss scenarios: ransomware, business email compromise, data breach and third-party compromise. <span class="in">`r length(active_levers(cfg))`</span> control levers compete for the budget, each with diminishing returns and an evidence grade. The analysis was revised after an external review, which corrected the ransomware frequency and the tail model, moved the optimizer onto the board's tail measure and brought identity and MFA into the main search.</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>**Approach.** A Monte Carlo simulator turns any allocation into a distribution of annual losses, with every input drawn from a graded assumptions register ([Model](model.qmd)). Bayesian optimization, greedy allocation, an exact optimizer and a full grid search the splits ([Optimization](optimization.qmd)). `r cfg$robustness$n_effect_draws` random parameter draws and stress tests then check whether the answer survives what we do not know ([Robustness](robustness.qmd)). The board's tail measure is **TVaR95**, the average loss in the worst 1-in-20 years.</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>**Headline results.**</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**The appetite is a premise, not a finding.** The board's <span class="in">`r fmt_m(app, 0)`</span> appetite on TVaR95 is a design choice, first set against an earlier calibration. Under the corrected calibration, zero-spend TVaR95 is <span class="in">`r safe(fmt_m(cal$tvar, 2))`</span>, <span class="in">`r safe(if (cal$gate) "outside the appetite" else "already inside the appetite")`</span> on base-case values. But it is inside the appetite in only <span class="in">`r safe(fmt_pct(p_at(0)))`</span> of parameter draws.</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Recommended split.** The recommended <span class="in">`r fmt_m(budget, 1)`</span> split leans on <span class="in">`r safe(top_levers_text(fin$recommended_alloc, cfg))`</span> and brings TVaR95 to <span class="in">`r safe(fmt_m(fin$rec_metrics$tvar, 2))`</span>. Many nearby splits do almost as well, so it is shown as a range below.</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**What spend buys in confidence.** <span class="in">`r safe(if (is.na(reach80)) "No budget up to $5M keeps TVaR95 inside the appetite in 80% of parameter draws." else sprintf("Keeping TVaR95 inside the appetite in 80%% of parameter draws first needs %s of spend.", fmt_m(reach80 * 1e6, 2)))`</span> At <span class="in">`r fmt_m(budget, 0)`</span> the share is <span class="in">`r safe(fmt_pct(p_at(budget / 1e6)))`</span>.</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**The money case rests on how the board prices tail risk.** At a <span class="in">`r fmt_pct(k)`</span> cost of capital on unexpected loss, the recommendation breaks even against no spending only if that charge is <span class="in">`r safe(fmt_pct(rt$breakeven[rt$option == "Recommendation"]))`</span> or more.</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**How much matters more than how.** The best split beats an equal split by only <span class="in">`r safe(fmt_pct(mt$excess_tvar[mt$method == "Equal split"], 1))`</span> of TVaR95.</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon="false"}</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a><span class="fu">## Read the results as a method, not a forecast</span></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>The firm, its losses and its control effects are synthetic. Every frequency input and most control-effect inputs are graded weak, expert judgment or gap. The numbers show how the method works and what it would say given these inputs. They are not estimates for any real firm.</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="fu">## What did not go as expected</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>g6 <span class="ot">&lt;-</span> res<span class="sc">$</span>ground_truth6</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>t_eval <span class="ot">&lt;-</span> <span class="fu">safe</span>(stats<span class="sc">::</span><span class="fu">median</span>(res<span class="sc">$</span>verification<span class="sc">$</span>timing))</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>ex <span class="ot">&lt;-</span> <span class="cf">function</span>(m) <span class="fu">safe</span>(<span class="fu">fmt_pct</span>(mt<span class="sc">$</span>excess_tvar[<span class="fu">startsWith</span>(mt<span class="sc">$</span>method, m)][<span class="dv">1</span>], <span class="dv">2</span>))</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>v2n <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">nrow</span>(<span class="fu">pareto_front</span>(data.table<span class="sc">::</span><span class="fu">rbindlist</span>(<span class="fu">lapply</span>(res<span class="sc">$</span>v2<span class="sc">$</span>runs, <span class="st">`</span><span class="at">[[</span><span class="st">`</span>, <span class="st">"archive"</span>), <span class="at">fill =</span> <span class="cn">TRUE</span>), <span class="fu">c</span>(<span class="st">"ale"</span>, <span class="st">"tvar"</span>))))</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>steps_min <span class="ot">&lt;-</span> <span class="fu">safe</span>(<span class="fu">sum</span>(<span class="fu">vapply</span>(<span class="fu">c</span>(<span class="st">"calibration"</span>, <span class="st">"verification"</span>, <span class="st">"surrogate_demo"</span>, <span class="st">"v1"</span>, <span class="st">"v2"</span>, <span class="st">"v3"</span>, <span class="st">"baselines"</span>, <span class="st">"ground_truth"</span>,</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>                                  <span class="st">"ground_truth6"</span>, <span class="st">"frontier"</span>, <span class="st">"finalists"</span>, <span class="st">"robustness"</span>, <span class="st">"sensitivity"</span>, <span class="st">"identity"</span>, <span class="st">"transfer"</span>),</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>                                <span class="cf">function</span>(s) <span class="fu">load_result</span>(s, <span class="at">meta =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>meta<span class="sc">$</span>runtime_sec, <span class="dv">0</span>)) <span class="sc">/</span> <span class="dv">3600</span>)</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>The study set out to show that Bayesian optimization can find the best split of a cyber budget. Several of the original expectations did not hold, and the results are more useful read with that in mind.</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Bayesian optimization was not needed.** One simulation takes about <span class="in">`r safe(sprintf("%.2f", t_eval))`</span> seconds, so the full grid of <span class="in">`r safe(format(g6$n_points, big.mark = ","))`</span> splits was affordable, and expected loss can be optimized exactly. Greedy allocation and the exact optimizer both came within <span class="in">`r safe(fmt_pct(max(mt$excess_tvar[startsWith(mt$method, "Greedy")], mt$excess_tvar[startsWith(mt$method, "Exact")]), 2))`</span> of the best split known, while Bayesian optimization ended <span class="in">`r ex("Bayesian optimization (EI)")`</span> above it. The study is best read as a test of the method, which it does not pass on a problem this cheap.</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The baseline is already inside the appetite.** After the review corrected the ransomware frequency, zero-spend TVaR95 is <span class="in">`r safe(fmt_m(cal$tvar, 2))`</span> against a <span class="in">`r fmt_m(app, 0)`</span> appetite, so the expected story of spending to reach the appetite did not materialize on base-case values.</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**There was no trade-off to map at the fixed budget.** The average-against-worst-year front has <span class="in">`r safe(v2n)`</span> point<span class="in">`r safe(if (v2n == 1) "" else "s")`</span>: the same split minimizes both.</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The split barely matters.** The best split beats an equal split by <span class="in">`r safe(fmt_pct(mt$excess_tvar[mt$method == "Equal split"], 1))`</span> of TVaR95, and many splits are near-equivalent.</span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The financial case for the spend is weak.** The recommendation breaks even against no spending only if the cost of capital on bad years is <span class="in">`r safe(fmt_pct(rt$breakeven[rt$option == "Recommendation"]))`</span> or more, and insurance cuts worst-year loss far more cheaply in this model.</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The analysis is slow to rebuild.** The single end-to-end run behind these results took about <span class="in">`r safe(sprintf("%.1f", steps_min))`</span> hours of wall-clock time, so any change to the inputs means an overnight rebuild (<span class="co">[</span><span class="ot">Reproducibility</span><span class="co">](reproducibility.qmd#repro-limits)</span>).</span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>What did hold up is the method around the optimizer: a graded register, common random numbers, verification checks, a full grid, exact and greedy benchmarks, and robustness tests strong enough to expose these limits.</span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Executive summary</span></span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-exec-frontier</span></span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Board frontier: the lowest worst-year loss (TVaR95) the firm can buy at each level of annual control spend. The gray band shows the 10th to 90th percentile of the frontier allocation's TVaR95 across parameter draws."</span></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A falling step line from the zero-spend TVaR95 at the left to the lowest worst-year loss at 5 million dollars, inside a wide gray band that narrows with spend. A dashed amber appetite line, three marked budget points and an amber diamond at the knee."</span></span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.6</span></span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(fr)) <span class="fu">missing_result</span>(<span class="st">"frontier"</span>) <span class="cf">else</span></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_board_frontier</span>(fr, app, <span class="at">band =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(rob)) <span class="cn">NULL</span> <span class="cf">else</span> <span class="fu">data.frame</span>(<span class="at">spend =</span> rf<span class="sc">$</span>budget, <span class="at">lo =</span> rf<span class="sc">$</span>p10, <span class="at">hi =</span> rf<span class="sc">$</span>p90),</span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>                      <span class="at">zero_tvar =</span> cal<span class="sc">$</span>tvar)</span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** The horizontal axis is annual spend on new controls and the vertical axis is the average loss in the worst 1-in-20 years. The navy line is the best result found at each spend level on base-case inputs. The gray band shows how far the frontier allocation's result moves when the uncertain inputs are drawn at random. The dashed amber line is the board's <span class="in">`r fmt_m(app, 0)`</span> appetite; circles mark three budgets and the diamond marks the knee.</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** The first dollars buy the most. Spending <span class="in">`r safe(fmt_m(tg$spend[1] * 1e6, 1))`</span> takes worst-year loss from <span class="in">`r safe(fmt_m(cal$tvar, 2))`</span> to <span class="in">`r safe(fmt_m(tg$tvar[1] * 1e6, 2))`</span>, while going from <span class="in">`r safe(fmt_m(tg$spend[2] * 1e6, 1))`</span> to <span class="in">`r safe(fmt_m(tg$spend[3] * 1e6, 1))`</span> saves only <span class="in">`r safe(fmt_m((tg$tvar[2] - tg$tvar[3]) * 1e6, 2))`</span> more. The band is wide and sits mostly above the line, because large losses dominate the draws. On base values the line <span class="in">`r safe(if (cal$gate) "crosses" else "starts below")`</span> the appetite, but the band's upper edge <span class="in">`r safe({ b &lt;- rf$budget[rf$p90 &gt; app / 1e6]; if (!length(b)) "never reaches it" else if (max(b) &gt;= max(rf$budget)) "stays above it at every budget shown" else sprintf("stays above it up to %s of spend", fmt_m(max(b) * 1e6, 2)) })`</span>.</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-exec-alloc</span></span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Recommended allocation of the fixed annual budget and the range across near-optimal allocations, rounded to $0.05M."</span></span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(rg) <span class="sc">||</span> <span class="fu">is.null</span>(fin)) <span class="fu">missing_result</span>(<span class="st">"region"</span>) <span class="cf">else</span> <span class="fu">range_table</span>(rg, fin<span class="sc">$</span>recommended_alloc, cfg)</span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one control lever. Recommended is the confirmed recommendation's annual amount, rounded to the nearest $0.05M. The three range columns cover every evaluated allocation whose TVaR95 is within <span class="in">`r fmt_pct(cfg$optimization$epsilon)`</span> of the best: the lowest, median and highest amount on that lever. A wide range means the exact amount barely matters. No lever may take more than <span class="in">`r fmt_pct(param(reg, "BUDGET_MAX_SHARE"))`</span> of the budget.</span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** The recommendation funds every lever, with the most on <span class="in">`r safe(top_levers_text(fin$recommended_alloc, cfg, 2))`</span>. The near-optimal ranges are wide, so the board can adjust amounts for practical reasons, such as vendor contracts or hiring, at little cost. The ranking is evidence-sensitive: halving weakly evidenced effects moves the top two levers to <span class="in">`r safe(paste(lab_lower(lever_labels(cfg, rob$top2_shrink)), collapse = " and "))`</span>. Total spend matters more than the exact split.</span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a><span class="in">`r safe(verdict_sentence(rob$verdict))`</span> Details and stress tests are on the <span class="co">[</span><span class="ot">Robustness</span><span class="co">](robustness.qmd)</span> page.</span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-ratcor</span></span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Risk-adjusted total cost of risk: expected loss plus spend plus a cost-of-capital charge on unexpected loss, with the charge at which each option breaks even against no spending."</span></span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(rt) <span class="sc">||</span> <span class="sc">!</span><span class="fu">is.data.frame</span>(rt)) <span class="fu">missing_result</span>(<span class="st">"frontier"</span>) <span class="cf">else</span> {</span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_house</span>(rt) <span class="sc">|&gt;</span></span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_currency</span>(<span class="fu">c</span>(spend, tvar, ratcor), <span class="at">decimals =</span> <span class="dv">2</span>, <span class="at">pattern =</span> <span class="st">"{x}M"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_currency</span>(ale, <span class="at">decimals =</span> <span class="dv">3</span>, <span class="at">pattern =</span> <span class="st">"{x}M"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">fmt_percent</span>(breakeven, <span class="at">decimals =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">sub_missing</span>(<span class="at">missing_text =</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>    gt<span class="sc">::</span><span class="fu">cols_label</span>(<span class="at">option =</span> <span class="st">"Option"</span>, <span class="at">spend =</span> <span class="st">"Annual spend"</span>, <span class="at">ale =</span> <span class="st">"Expected loss"</span>, <span class="at">tvar =</span> <span class="st">"TVaR95"</span>,</span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>                   <span class="at">ratcor =</span> <span class="fu">sprintf</span>(<span class="st">"Risk-adjusted cost at %s"</span>, <span class="fu">fmt_pct</span>(k)), <span class="at">breakeven =</span> <span class="st">"Break-even charge"</span>)</span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one option. Risk-adjusted cost adds expected annual loss, the spend, and a <span class="in">`r fmt_pct(k)`</span> annual charge on unexpected loss (TVaR95 minus expected loss), a standard way to price capital held against bad years. The break-even charge is the rate at which the option's risk-adjusted cost equals that of spending nothing; above it, spending pays. The <span class="in">`r fmt_pct(k)`</span> rate is a design assumption.</span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** At a <span class="in">`r fmt_pct(k)`</span> charge the cheapest option is <span class="in">`r safe(lab_lower(rt$option[which.min(rt$ratcor)]))`</span>. The recommendation needs a charge of <span class="in">`r safe(fmt_pct(rt$breakeven[rt$option == "Recommendation"]))`</span> to break even, well above typical costs of capital, so on these inputs the spend is hard to justify on expected cost alone. The case for it rests on the board's aversion to bad years, on uncertainty, or on insurance being unavailable (see <span class="co">[</span><span class="ot">Optimization</span><span class="co">](optimization.qmd#controls-or-insurance)</span>).</span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a>**Decisions for the board.**</span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**How much to spend, and with what confidence.** The frontier and the probability of meeting the appetite show what each budget buys. The knee sits at <span class="in">`r safe(if (is.na(kn$budget)) "no budget in range" else fmt_m(kn$budget * 1e6, 2))`</span>.</span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Whether `r fmt_m(app, 0)` is the right appetite, and how tail risk should be priced.** Both are design choices that drive the answer.</span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Controls, insurance or both.** In this model, risk transfer cuts worst-year loss far more cheaply than controls; real quotes would decide it.</span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Whether to fund better evidence.** Loss sizes and frequencies drive the risk level; several control effects are graded gap.</span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a><span class="fu">### Where the evidence is weakest</span></span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-gaps</span></span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Active model inputs with no direct evidence (gap) or resting on expert judgment."</span></span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>gr <span class="ot">&lt;-</span> <span class="fu">gap_rows</span>(reg)</span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a><span class="fu">gt_house</span>(<span class="fu">data.frame</span>(<span class="at">ID =</span> gr<span class="sc">$</span>param_id, <span class="at">Input =</span> gr<span class="sc">$</span>parameter, <span class="at">Grade =</span> gr<span class="sc">$</span>evidence_grade,</span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a>                    <span class="at">Base =</span> <span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>base, gr<span class="sc">$</span>unit),</span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a>                    <span class="at">Range =</span> <span class="fu">paste</span>(<span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>low, gr<span class="sc">$</span>unit), <span class="st">"to"</span>, <span class="fu">mapply</span>(fmt_value, gr<span class="sc">$</span>high, gr<span class="sc">$</span>unit)))) <span class="sc">|&gt;</span></span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_width</span>(ID <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">18</span>), Input <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">42</span>))</span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is an input that enters the main model but has no direct evidence (gap) or rests on expert judgment (expert). Base is the value used and Range is the span tested in the robustness draws. Inputs graded gap are placeholders that should be replaced by structured expert elicitation or the firm's own data before any real budget decision.</span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** <span class="in">`r nrow(gr)`</span> inputs fall in these two grades, <span class="in">`r sum(gr$evidence_grade == "gap")`</span> of them gaps. They include the effects of privileged access management and logging, the median ransomware loss and the common-shock probability. Several levers therefore compete for budget on effect sizes nobody has measured. The robustness tests carry this uncertainty through, but they cannot remove it. Replacing these rows with measured values is the most useful next step.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

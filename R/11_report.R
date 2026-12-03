@@ -3,8 +3,9 @@
 #' Load every cached result (NULL where missing).
 #' @return named list
 load_all <- function() {
-  nm <- c("calibration", "verification", "surrogate_demo", "v1", "v2", "v3", "finalists",
-          "baselines", "ground_truth", "efficiency", "robustness", "identity")
+  nm <- c("calibration", "verification", "surrogate_demo", "v1", "finalists", "v2", "v3", "baselines",
+          "ground_truth", "ground_truth6", "frontier", "region", "efficiency", "robustness", "sensitivity",
+          "identity", "identity_whatif", "transfer")
   stats::setNames(lapply(nm, load_result), nm)
 }
 
@@ -25,77 +26,112 @@ lab_lower <- function(x) ifelse(grepl("^[A-Z]{2,}", x), x, paste0(tolower(substr
 #' @return character
 top_levers_text <- function(alloc, cfg, n = 3) {
   s <- sort(alloc / sum(alloc), decreasing = TRUE)[seq_len(n)]
-  paste(sprintf("%s (%s)", lab_lower(lever_labels(cfg, names(s))), fmt_pct(s)), collapse = ", ")
+  items <- sprintf("%s (%s)", lab_lower(lever_labels(cfg, names(s))), fmt_pct(s))
+  if (n == 1) items else paste(paste(items[-n], collapse = ", "), "and", items[n])
 }
 
-#' Best run (lowest TCOR) among several runs.
-#' @param runs list of run results
-#' @return one run result
-best_run <- function(runs) runs[[which.min(vapply(runs, function(r) r$best$tcor, 0))]]
-
 #' Fixed-budget comparison of methods on the base-case common random numbers ($M).
-#' Seeded methods report the median over seeds of each seed's best allocation.
+#' Seeded methods report the median over seeds of each seed's best allocation; excess
+#' is measured against the best allocation known (grid, exact, greedy or any search).
 #' @param res load_all() output
 #' @return data frame
 methods_table_data <- function(res) {
-  bl <- res$baselines; v1 <- res$v1; fin <- res$finalists
-  med_best <- function(runs, col) stats::median(vapply(runs, function(r) r$best[[col]], 0))
-  rows <- list(
-    data.frame(method = "Bayesian optimization (EI)", runs = length(v1$ei), ale = med_best(v1$ei, "ale"), tvar = med_best(v1$ei, "tvar")),
-    data.frame(method = "Bayesian optimization (CB)", runs = length(v1$cb), ale = med_best(v1$cb, "ale"), tvar = med_best(v1$cb, "tvar")),
-    data.frame(method = "Bayesian optimization (forest surrogate)", runs = length(v1$rf), ale = med_best(v1$rf, "ale"), tvar = med_best(v1$rf, "tvar")),
-    data.frame(method = "Random search", runs = length(bl$random_search), ale = med_best(bl$random_search, "ale"), tvar = med_best(bl$random_search, "tvar")),
-    data.frame(method = "Space filling", runs = length(bl$space_filling), ale = med_best(bl$space_filling, "ale"), tvar = med_best(bl$space_filling, "tvar")),
-    data.frame(method = "Equal split", runs = 1, ale = bl$equal_split$best$ale, tvar = bl$equal_split$best$tvar),
-    data.frame(method = "Insurer checklist", runs = 1, ale = bl$insurer_checklist$best$ale, tvar = bl$insurer_checklist$best$tvar))
-  d <- do.call(rbind, rows)
-  best <- min(d$ale)
-  d$excess <- (d$ale - best) / best
+  bl <- res$baselines; v1 <- res$v1; g6 <- res$ground_truth6
+  med <- function(runs, col) stats::median(vapply(runs, function(r) r$best[[col]], 0))
+  ev <- function(runs) stats::median(vapply(runs, function(r) nrow(r$archive), 0))
+  row <- function(method, runs, evals, tvar, ale) data.frame(method = method, runs = runs, evals = evals, tvar = tvar, ale = ale)
+  d <- rbind(
+    row("Bayesian optimization (EI)", length(v1$ei), ev(v1$ei), med(v1$ei, "tvar"), med(v1$ei, "ale")),
+    row("Bayesian optimization (CB)", length(v1$cb), ev(v1$cb), med(v1$cb, "tvar"), med(v1$cb, "ale")),
+    row("Bayesian optimization (forest surrogate)", length(v1$rf), ev(v1$rf), med(v1$rf, "tvar"), med(v1$rf, "ale")),
+    row("Bayesian optimization on total cost of risk", length(v1$tcor), ev(v1$tcor), med(v1$tcor, "tvar"), med(v1$tcor, "ale")),
+    row("Random search", length(bl$random_search), ev(bl$random_search), med(bl$random_search, "tvar"), med(bl$random_search, "ale")),
+    row("Space filling", length(bl$space_filling), ev(bl$space_filling), med(bl$space_filling, "tvar"), med(bl$space_filling, "ale")),
+    row("Greedy (steps on simulated TVaR95)", 1, bl$greedy$settings$n_evals, bl$greedy$best$tvar, bl$greedy$best$ale),
+    row("Exact ALE optimum (analytic)", 1, NA, bl$exact_ale$best$tvar, bl$exact_ale$best$ale),
+    row("Equal split", 1, 1, bl$equal_split$best$tvar, bl$equal_split$best$ale),
+    row(sprintf("Full grid (%s points)", format(g6$n_points, big.mark = ",")), 1, g6$n_points, g6$optimum$tvar, g6$optimum$ale))
+  d$excess_tvar <- (d$tvar - min(d$tvar)) / min(d$tvar)
+  d$excess_ale <- (d$ale - min(d$ale)) / min(d$ale)
   d
 }
 
-#' Regret summary by candidate across parameter draws.
-#' @param regrets regret_table() output
-#' @param tol tolerance
-#' @return data frame
-regret_summary <- function(regrets, tol = 0.05) {
-  do.call(rbind, lapply(split(regrets, regrets$candidate), function(d)
-    data.frame(candidate = d$candidate[1], median_ale = stats::median(d$regret_ale), p90_ale = stats::quantile(d$regret_ale, 0.9, names = FALSE),
-               within_ale = mean(d$regret_ale <= tol), median_tcor = stats::median(d$regret_tcor),
-               within_tcor = mean(d$regret_tcor <= tol))))
-}
-
-#' Stress-test summary: what V1 recommends under each case ($M).
+#' Stress-test summary: the TVaR95 optimum under each case and the recommendation's TVaR95 there ($M).
 #' @param res load_all() output
 #' @param cfg study configuration
 #' @return data frame
 stress_table_data <- function(res, cfg) {
-  sc <- res$robustness$scenarios; fin <- res$finalists
-  lv <- active_levers(cfg)
-  row <- function(case, r, budget) {
-    a <- r$best_alloc
-    data.frame(case = case, budget = budget, ale = r$best$ale, tvar = r$best$tvar,
-               top = top_levers_text(a, cfg, 2))
+  sc <- res$robustness$scenarios; ru <- res$robustness$rec_under; fin <- res$finalists
+  row <- function(case, p, rec_tvar) {
+    b <- data.table::as.data.table(p$best)
+    data.frame(case = case, budget = b$spend, ale = b$ale, tvar = b$tvar, rec_tvar = rec_tvar,
+               top = top_levers_text(p$best_alloc, cfg, 2))
   }
-  base <- data.frame(case = "Base case (recommendation)", budget = fin$rec_metrics$spend / 1e6,
-                     ale = fin$rec_metrics$ale / 1e6, tvar = fin$rec_metrics$tvar / 1e6,
-                     top = top_levers_text(fin$recommended_alloc, cfg, 2))
-  rbind(base,
-        row("Weak and missing evidence halved", sc$shrink, sc$shrink$settings$budget / 1e6),
-        row("Lower budget", sc$budget_low, sc$budget_low$settings$budget / 1e6),
-        row("Higher budget", sc$budget_high, sc$budget_high$settings$budget / 1e6),
-        row("Lognormal tail (no GPD splice)", sc$lognormal, sc$lognormal$settings$budget / 1e6))
+  rbind(
+    data.frame(case = "Base case", budget = fin$rec_metrics$spend / 1e6, ale = fin$rec_metrics$ale / 1e6,
+               tvar = fin$rec_metrics$tvar / 1e6, rec_tvar = fin$rec_metrics$tvar / 1e6,
+               top = top_levers_text(fin$recommended_alloc, cfg, 2)),
+    row("Weak and missing evidence halved", sc$shrink, ru$shrink$tvar / 1e6),
+    row(sprintf("Ransomware also triggers a breach (p = %s)", cfg$robustness$dep_stress), sc$dependence, ru$dependence$tvar / 1e6),
+    row("Lognormal tail (no GPD splice)", sc$lognormal, ru$lognormal$tvar / 1e6),
+    row("Lower budget", sc$budget_low, NA),
+    row("Higher budget", sc$budget_high, NA))
 }
 
-#' Verdict sentence for the summary.
-#' @param rob cached robustness result
-#' @param cfg study configuration
+#' Verdict sentence, generated from the verdict rule.
+#' @param v robustness_verdict() result
 #' @return character
-verdict_sentence <- function(rob, cfg) {
-  v <- rob$verdict
-  sprintf("The recommendation is **%s**: its avoidable loss was within %s of the best allocation in %s of %d parameter draws (%s).",
-          v$verdict, fmt_pct(v$tol), fmt_pct(v$share), v$n,
-          switch(v$verdict, stable = sprintf("stable needs at least %s", fmt_pct(cfg$robustness$stable_share)),
-                 conditional = sprintf("stable needs %s; conditional needs %s", fmt_pct(cfg$robustness$stable_share), fmt_pct(cfg$robustness$conditional_share)),
-                 fragile = sprintf("conditional needs at least %s", fmt_pct(cfg$robustness$conditional_share))))
+verdict_sentence <- function(v) {
+  base <- sprintf("its TVaR95 was within %s of the best allocation in %s of %d parameter draws (95%% interval %s to %s), against %s for an equal split (%s to %s)",
+                  fmt_pct(v$tol), fmt_pct(v$share), v$n, fmt_pct(v$lower), fmt_pct(v$upper),
+                  fmt_pct(v$baseline_share), fmt_pct(v$baseline_lower), fmt_pct(v$baseline_upper))
+  switch(v$verdict,
+         stable = sprintf("The recommendation is **stable**: %s.", base),
+         `flat objective: the split matters little` = sprintf("Verdict: **flat objective, the split matters little**. The recommendation does well (%s), but the intervals overlap, so the analysis does not show that this particular split is better than a simple one.", base),
+         conditional = sprintf("The recommendation is **conditional**: %s.", base),
+         fragile = sprintf("The recommendation is **fragile**: %s.", base))
+}
+
+#' Risk-adjusted total cost of risk for zero spend, the recommendation and the frontier
+#' budget points, with the break-even cost of capital against zero spend.
+#' @param res load_all() output
+#' @param reg assumptions register
+#' @param cfg study configuration
+#' @return data frame ($M except breakeven)
+ratcor_table <- function(res, reg, cfg) {
+  k <- param(reg, "COST_OF_CAPITAL")
+  cal <- res$calibration; fr <- res$frontier; fin <- res$finalists
+  zero <- list(ale = cal$ale / 1e6, tvar = cal$tvar / 1e6)
+  pts <- lapply(unlist(cfg$variants$frontier_targets), function(t) {
+    i <- which.min(abs(fr$budgets - t)); b <- fr$points[[i]]$best
+    list(label = sprintf("Frontier at %s", lab_m(t / 1e6, 1)), ale = b$ale, spend = b$spend, tvar = b$tvar)
+  })
+  rows <- c(list(list(label = "No added spend", ale = zero$ale, spend = 0, tvar = zero$tvar),
+                 list(label = "Recommendation", ale = fin$rec_metrics$ale / 1e6, spend = fin$rec_metrics$spend / 1e6,
+                      tvar = fin$rec_metrics$tvar / 1e6)), pts)
+  do.call(rbind, lapply(rows, function(r) data.frame(
+    option = r$label, spend = r$spend, ale = r$ale, tvar = r$tvar, ratcor = ratcor(r$ale, r$spend, r$tvar, k),
+    breakeven = if (r$spend > 0) breakeven_k(zero, r) else NA_real_)))
+}
+
+#' Approximate number of simulator runs used by the production pipeline. Runs inside
+#' greedy searches and robustness draws are estimated from the configuration.
+#' @param res load_all() output
+#' @param reg assumptions register
+#' @param cfg study configuration
+#' @return numeric
+count_evaluations <- function(res, reg, cfg) {
+  n_arch <- function(runs) sum(vapply(runs, function(r) nrow(r$archive), 0))
+  v1 <- res$v1; bl <- res$baselines; rob <- res$robustness; fr <- res$frontier
+  B <- param(reg, "BUDGET_TOTAL")
+  greedy_evals <- function(budget) 6 * ceiling(budget / cfg$optimization$greedy_step)
+  per_draw <- length(rob$candidates) + 1 + greedy_evals(B) + cfg$optimization$polish_evals + 6
+  n_draws <- nrow(rob$main$draws) + nrow(rob$widen$draws)
+  n_unc <- sum(reg$status == "active" & reg$uncertainty_dist != "fixed")
+  sum(n_arch(c(v1$ei, v1$cb, v1$rf, v1$tcor)), n_arch(res$v2$runs), n_arch(res$v3$runs),
+      n_arch(c(bl$random_search, bl$space_filling)), bl$greedy$settings$n_evals,
+      res$ground_truth$grid$n_points, n_arch(res$ground_truth$runs), res$ground_truth6$n_points,
+      sum(vapply(fr$budgets, greedy_evals, 0)),
+      sum(vapply(fr$points, function(p) if (is.null(p$polish)) 0 else nrow(p$polish$archive), 0)),
+      n_draws * per_draw, nrow(res$sensitivity) * greedy_evals(B), n_arch(res$identity$runs), 2 * n_unc)
 }

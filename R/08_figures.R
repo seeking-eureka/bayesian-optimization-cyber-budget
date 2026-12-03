@@ -6,10 +6,10 @@ se_grey  <- "#9AA3AE"
 se_light <- "#D5DAE1"
 # Lever palette, validated for color-vision deficiency (dataviz validator, light mode).
 lever_colors <- c(HARD = "#3A6FB0", PAM = "#E09F1F", EDR = "#2E9E83", LOG = "#C4513F",
-                  PATCH = "#8A63B8", RES = "#2A9FD6", ID = "#6B7280")
+                  PATCH = "#8A63B8", RES = "#2A9FD6", ID = "#D16BA5")
 method_colors <- c(`Bayesian optimization` = "#3A6FB0", `Random search` = "#E09F1F",
                    `Space filling` = "#2E9E83", `Equal split` = "#C4513F",
-                   `Insurer checklist` = "#8A63B8", `V1 recommendation` = se_navy)
+                   `Greedy` = "#8A63B8", `Exact ALE optimum` = "#2A9FD6", `V1 recommendation` = se_navy)
 se_palette <- unname(lever_colors)
 
 #' House ggplot2 theme: white background, navy text, recessive grid, 11-point base.
@@ -140,54 +140,54 @@ plot_response_curves_base <- function(reg, cfg, spend_max = 2e6) {
 
 #' Board frontier: lowest TVaR95 found at each spend level, with the appetite line,
 #' the knee, the budget points and (optionally) the band across parameter draws.
-#' @param frontier frontier_points() result
+#' @param fr frontier result (build_frontier())
 #' @param appetite appetite (USD)
-#' @param band optional data frame: spend, lo, mid, hi ($M)
-#' @param zero_tvar zero-spend TVaR95 (USD), drawn as the starting point
+#' @param band optional data frame: spend, lo, hi ($M)
+#' @param zero_tvar zero-spend TVaR95 (USD)
 #' @return ggplot
-plot_board_frontier <- function(frontier, appetite, band = NULL, zero_tvar = NULL) {
-  fr <- as.data.frame(frontier$front)
-  if (!is.null(zero_tvar)) fr <- rbind(fr[0, c("spend", "tvar")], data.frame(spend = 0, tvar = zero_tvar / 1e6), fr[, c("spend", "tvar")])
-  tg <- frontier$targets; kn <- frontier$knee
-  p <- ggplot2::ggplot(fr, ggplot2::aes(spend, tvar))
+plot_board_frontier <- function(fr, appetite, band = NULL, zero_tvar = NULL) {
+  f <- as.data.frame(fr$front)[, c("spend", "tvar")]
+  if (!is.null(zero_tvar) && min(f$spend) > 1e-9) f <- rbind(data.frame(spend = 0, tvar = zero_tvar / 1e6), f)
+  tg <- fr$targets
+  kn <- data.frame(spend = fr$knee$budget, tvar = fr$knee$tvar)
+  p <- ggplot2::ggplot(f, ggplot2::aes(spend, tvar))
   if (!is.null(band))
     p <- p + ggplot2::geom_ribbon(data = band, ggplot2::aes(x = spend, ymin = lo, ymax = hi), inherit.aes = FALSE,
                                   fill = se_light, alpha = 0.7)
-  p + ggplot2::geom_hline(yintercept = appetite / 1e6, colour = se_amber, linewidth = 0.9, linetype = "22") +
-    ggplot2::annotate("text", x = max(fr$spend), y = appetite / 1e6, label = paste("Board appetite", lab_m(appetite / 1e6, 0)),
+  p <- p + ggplot2::geom_hline(yintercept = appetite / 1e6, colour = se_amber, linewidth = 0.9, linetype = "22") +
+    ggplot2::annotate("text", x = max(f$spend), y = appetite / 1e6, label = paste("Board appetite", lab_m(appetite / 1e6, 0)),
                       vjust = -0.6, hjust = 1, colour = "#8A5A00", size = 3.6) +
     ggplot2::geom_step(direction = "hv", colour = se_navy, linewidth = 0.8) +
-    ggplot2::geom_point(colour = se_navy, size = 1.6) +
+    ggplot2::geom_point(colour = se_navy, size = 1.3) +
     ggplot2::geom_point(data = tg, ggplot2::aes(spend, tvar), shape = 21, size = 3.4, stroke = 1.1,
                         colour = se_navy, fill = "white") +
     ggplot2::geom_label(data = tg, ggplot2::aes(spend, tvar, label = paste0(lab_m(spend, 1), " buys ", lab_m(tvar, 1)),
-                                                hjust = ifelse(spend > 0.85 * max(fr$spend), 1, 0.5)),
+                                                hjust = ifelse(spend > 0.85 * max(f$spend), 1, 0.5)),
                         vjust = 1.6, size = 3.3, colour = "#1F2933", fill = "white", linewidth = 0,
-                        label.padding = ggplot2::unit(0.12, "lines")) +
-    ggplot2::geom_point(data = kn, ggplot2::aes(spend, tvar), shape = 23, size = 4, fill = se_amber, colour = se_navy) +
-    ggplot2::annotate("text", x = kn$spend, y = kn$tvar, label = "Knee", hjust = -0.4, vjust = 1.6, size = 3.5,
-                      fontface = "bold", colour = se_navy) +
-    ggplot2::scale_x_continuous(labels = function(v) lab_m(v, 1), expand = ggplot2::expansion(c(0.01, 0.03))) +
+                        label.padding = ggplot2::unit(0.12, "lines"))
+  if (!is.na(kn$spend))
+    p <- p + ggplot2::geom_point(data = kn, ggplot2::aes(spend, tvar), shape = 23, size = 4, fill = se_amber, colour = se_navy) +
+      ggplot2::annotate("text", x = kn$spend, y = kn$tvar, label = "Knee", hjust = -0.4, vjust = -0.8, size = 3.5,
+                        fontface = "bold", colour = se_navy)
+  p + ggplot2::scale_x_continuous(labels = function(v) lab_m(v, 1), expand = ggplot2::expansion(c(0.01, 0.03))) +
     ggplot2::scale_y_continuous(labels = function(v) lab_m(v, 0), limits = c(0, NA), expand = ggplot2::expansion(c(0, 0.06))) +
     ggplot2::labs(x = "Incremental annual control spend",
                   y = "Average loss in the worst 1-in-20 years (TVaR95)") +
     theme_seeking_eureka()
 }
 
-#' Allocation mix along the V3 frontier: one stacked bar per selected front point.
-#' @param frontier frontier_points() result
+#' Allocation mix along the frontier: one stacked bar per fixed budget.
+#' @param fr frontier result
 #' @param cfg study configuration
-#' @param n number of front points to show
+#' @param every show every n-th budget
 #' @return ggplot
-plot_allocation_mix <- function(frontier, cfg, n = 10) {
-  fr <- as.data.frame(frontier$front)
-  fr <- fr[fr$spend > 0.05, ]
-  pick <- unique(vapply(seq(min(fr$spend), max(fr$spend), length.out = n), function(t) which.min(abs(fr$spend - t)), 1L))
-  fr <- fr[pick, ]
-  lv <- sub("alloc_", "", grep("^alloc_", names(fr), value = TRUE))
-  d <- do.call(rbind, lapply(seq_len(nrow(fr)), function(i)
-    data.frame(row = sprintf("%s spend, TVaR95 %s", lab_m(fr$spend[i], 2), lab_m(fr$tvar[i], 1)),
-               spend_total = fr$spend[i], lever = lv, amount = unlist(fr[i, paste0("alloc_", lv)]))))
+plot_allocation_mix <- function(fr, cfg, every = 2) {
+  fx <- fr$fixed[fr$fixed$budget > 0, ]
+  fx <- fx[seq(1, nrow(fx), by = every), ]
+  lv <- sub("alloc_", "", grep("^alloc_", names(fx), value = TRUE))
+  d <- do.call(rbind, lapply(seq_len(nrow(fx)), function(i)
+    data.frame(row = sprintf("%s spend, TVaR95 %s", lab_m(fx$budget[i], 2), lab_m(fx$tvar[i], 1)),
+               spend_total = fx$budget[i], lever = lv, amount = unlist(fx[i, paste0("alloc_", lv)]))))
   d$row <- stats::reorder(d$row, d$spend_total)
   d$label <- factor(lever_labels(cfg)[d$lever], levels = lever_labels(cfg, lv))
   ggplot2::ggplot(d, ggplot2::aes(amount, row, fill = label)) +
@@ -199,13 +199,13 @@ plot_allocation_mix <- function(frontier, cfg, n = 10) {
     theme_seeking_eureka() + ggplot2::theme(panel.grid.major.y = ggplot2::element_blank())
 }
 
-#' V2 trade-off at the fixed budget: every evaluation, the Pareto front and the
-#' comparison methods.
+#' V2 trade-off at the fixed budget: every evaluation, the Pareto front and the comparison methods.
 #' @param v2 cached V2 result
 #' @param points data frame of comparison points: method, ale, tvar ($M)
 #' @return ggplot
 plot_pareto <- function(v2, points) {
   pool <- data.table::rbindlist(lapply(v2$runs, `[[`, "archive"), fill = TRUE)
+  pool <- pool[feasible == TRUE]
   fr <- as.data.frame(v2$front)
   points$method <- factor(points$method, levels = intersect(names(method_colors), points$method))
   ggplot2::ggplot(pool, ggplot2::aes(ale, tvar)) +
@@ -214,25 +214,43 @@ plot_pareto <- function(v2, points) {
     ggplot2::geom_point(data = fr, colour = se_navy, size = 2) +
     ggplot2::geom_point(data = points, ggplot2::aes(colour = method, shape = method), size = 3.6, stroke = 1.2) +
     ggplot2::scale_colour_manual(values = method_colors, name = NULL) +
-    ggplot2::scale_shape_manual(values = c(`Equal split` = 15, `Insurer checklist` = 17, `Random search` = 16,
-                                           `Space filling` = 18, `V1 recommendation` = 8), name = NULL) +
+    ggplot2::scale_shape_manual(values = c(`Equal split` = 15, `Greedy` = 17, `Random search` = 16,
+                                           `Space filling` = 18, `Exact ALE optimum` = 4, `V1 recommendation` = 8), name = NULL) +
     ggplot2::scale_x_continuous(labels = function(v) lab_m(v, 3)) +
-    ggplot2::scale_y_continuous(labels = function(v) lab_m(v, 1)) +
+    ggplot2::scale_y_continuous(labels = function(v) lab_m(v, 2)) +
     ggplot2::labs(x = "Expected annual loss (ALE)", y = "Average loss in the worst 1-in-20 years (TVaR95)") +
     theme_seeking_eureka()
 }
 
-#' Recommended allocation as a table.
+#' Round USD to the nearest $0.05M.
+#' @param x USD
+#' @return USD
+round_05m <- function(x) round(x / 5e4) * 5e4
+
+#' Recommended allocation with its near-optimal range, rounded to $0.05M.
+#' @param region near_optimal_region() result
+#' @param rec_alloc recommended allocation (USD)
+#' @param cfg study configuration
+#' @return gt table
+range_table <- function(region, rec_alloc, cfg) {
+  s <- region$summary
+  d <- data.frame(Lever = lever_labels(cfg, s$lever), rec = round_05m(rec_alloc[s$lever]) / 1e6,
+                  lo = round_05m(s$min) / 1e6, med = round_05m(s$median) / 1e6, hi = round_05m(s$max) / 1e6)
+  gt_house(d) |>
+    gt::fmt_currency(c(rec, lo, med, hi), decimals = 2, pattern = "{x}M") |>
+    gt::cols_label(rec = "Recommended", lo = "Lowest", med = "Median", hi = "Highest") |>
+    gt::tab_spanner("Near-optimal allocations", c(lo, med, hi))
+}
+
+#' Recommended allocation as a simple table (kept for the identity and stress sections).
 #' @param alloc USD allocation by lever
 #' @param cfg study configuration
 #' @return gt table
 allocation_table <- function(alloc, cfg) {
-  d <- data.frame(Lever = lever_labels(cfg, names(alloc)), Spend = alloc / 1e6, Share = alloc / sum(alloc))
-  d <- rbind(d, data.frame(Lever = "Total", Spend = sum(alloc) / 1e6, Share = 1))
+  d <- data.frame(Lever = lever_labels(cfg, names(alloc)), Spend = round_05m(alloc) / 1e6, Share = alloc / sum(alloc))
   gt_house(d) |>
     gt::fmt_currency(Spend, decimals = 2, pattern = "{x}M") |>
     gt::fmt_percent(Share, decimals = 0) |>
-    gt::tab_style(gt::cell_text(weight = "bold"), gt::cells_body(rows = Lever == "Total")) |>
     gt::cols_label(Spend = "Annual spend", Share = "Share of budget")
 }
 
@@ -246,11 +264,11 @@ plot_surrogate_steps <- function(demo, steps = c(0, 2, 5)) {
   pred <- do.call(rbind, lapply(st, function(s) cbind(s$pred, stage = lab(s))))
   pts <- do.call(rbind, lapply(st, function(s) cbind(s$points, stage = lab(s))))
   nxt <- do.call(rbind, lapply(st, function(s) data.frame(share = s$next_x, stage = lab(s))))
-  lv <- factor(unique(pred$stage), levels = unique(pred$stage))
-  pred$stage <- factor(pred$stage, levels(lv)); pts$stage <- factor(pts$stage, levels(lv)); nxt$stage <- factor(nxt$stage, levels(lv))
+  lv <- unique(pred$stage)
+  pred$stage <- factor(pred$stage, lv); pts$stage <- factor(pts$stage, lv); nxt$stage <- factor(nxt$stage, lv)
   sc <- max(pred$mean + 2 * pred$sd) - min(pred$mean - 2 * pred$sd)
-  pred$ei_scaled <- min(pred$mean - 2 * pred$sd) - 0.05 * sc - pred$ei / max(pred$ei) * 0.25 * sc
   base_y <- min(pred$mean - 2 * pred$sd) - 0.05 * sc
+  pred$ei_scaled <- base_y - pred$ei / max(pred$ei) * 0.25 * sc
   ggplot2::ggplot(pred, ggplot2::aes(share)) +
     ggplot2::geom_ribbon(ggplot2::aes(ymin = mean - 2 * sd, ymax = mean + 2 * sd), fill = se_light, alpha = 0.8) +
     ggplot2::geom_line(data = demo$truth, ggplot2::aes(share, tvar), colour = se_grey, linetype = "22", linewidth = 0.6) +
@@ -260,15 +278,16 @@ plot_surrogate_steps <- function(demo, steps = c(0, 2, 5)) {
     ggplot2::geom_point(data = pts, ggplot2::aes(share, tvar), colour = se_navy, fill = "white", shape = 21, size = 2.6, stroke = 1) +
     ggplot2::facet_wrap(~stage, nrow = 1) +
     ggplot2::scale_x_continuous(labels = function(v) fmt_pct(v), breaks = c(0, 0.5, 1)) +
-    ggplot2::scale_y_continuous(labels = function(v) lab_m(v, 0)) +
+    ggplot2::scale_y_continuous(labels = function(v) lab_m(v, 1)) +
     ggplot2::labs(x = sprintf("Share of the %s budget on resilience (rest on privileged access)", lab_m(demo$budget / 1e6, 0)),
                   y = "TVaR95") +
     theme_seeking_eureka()
 }
 
 method_label <- function(m) {
-  c(bo_ei = "Bayesian optimization", bo_cb = "Bayesian optimization (CB)", bo_ei_rf = "Bayesian optimization (forest)",
-    random_search = "Random search", space_filling = "Space filling")[m]
+  unname(c(bo_ei = "Bayesian optimization", bo_cb = "Bayesian optimization (CB)", bo_ei_rf = "Bayesian optimization (forest)",
+           random_search = "Random search", space_filling = "Space filling", greedy = "Greedy",
+           exact_ale = "Exact ALE optimum")[m])
 }
 
 #' Convergence: regret of the best allocation found so far, by evaluation.
@@ -276,22 +295,22 @@ method_label <- function(m) {
 #' @return ggplot
 plot_convergence <- function(eff) {
   prep <- function(d, panel) {
-    # Runs that stopped early (no improvement) keep their best value to the last evaluation.
     n <- max(d$eval)
     d <- do.call(rbind, lapply(split(d, list(d$method, d$run), drop = TRUE), function(r) {
-      if (max(r$eval) == n) return(r)
+      r <- r[is.finite(r$regret), ]
+      if (!nrow(r) || max(r$eval) == n) return(r)
       pad <- r[rep(nrow(r), n - max(r$eval)), ]
       pad$eval <- seq(max(r$eval) + 1, n)
       rbind(r, pad)
     }))
     d$method <- method_label(d$method)
-    s <- stats::aggregate(regret_ale ~ method + eval, d, function(x) c(med = stats::median(x), lo = min(x), hi = max(x)))
-    s <- cbind(s[, 1:2], as.data.frame(s$regret_ale))
+    s <- stats::aggregate(regret ~ method + eval, d, function(x) c(med = stats::median(x), lo = min(x), hi = max(x)))
+    s <- cbind(s[, 1:2], as.data.frame(s$regret))
     s$panel <- panel
     s
   }
-  panels <- c("Three levers: regret against the exact grid optimum (values at or below zero shown at the floor)",
-              "Six levers: regret against the best allocation found by any method")
+  panels <- c("Three levers: excess TVaR95 over the exact grid optimum (values at or below zero shown at the floor)",
+              "All levers: excess TVaR95 over the best allocation known (full grid, exact and greedy included)")
   d <- rbind(prep(eff$reduced, panels[1]), prep(eff$full, panels[2]))
   d$panel <- factor(d$panel, levels = panels)
   floor <- 1e-5
@@ -303,77 +322,79 @@ plot_convergence <- function(eff) {
     ggplot2::scale_y_log10(labels = function(v) fmt_pct(v, 3)) +
     ggplot2::scale_colour_manual(values = method_colors, name = NULL) +
     ggplot2::scale_fill_manual(values = method_colors, name = NULL) +
-    ggplot2::labs(x = "Simulator runs", y = "Excess expected loss over the optimum (log scale)") +
+    ggplot2::labs(x = "Simulator runs", y = "Excess TVaR95 over the optimum (log scale)") +
     theme_seeking_eureka()
 }
 
-#' Ground-truth comparison table for the three-lever problem.
+#' Three-lever ground-truth comparison table.
 #' @param eff cached efficiency result
-#' @param gt cached ground_truth result
 #' @return gt table
-ground_truth_comparison <- function(eff, gt) {
+ground_truth_comparison <- function(eff) {
   rc <- eff$reduced
-  at <- function(m, e) stats::median(rc$regret_ale[rc$method == m & rc$eval == min(e, max(rc$eval))])
+  emax <- max(rc$eval)
+  at <- function(m, e) stats::median(rc$regret[rc$method == m & rc$eval == min(e, emax)])
   w1 <- eff$within_1; w01 <- eff$within_01
   ms <- unique(rc$method)
   d <- data.frame(
     Method = method_label(ms),
-    r10 = vapply(ms, at, 0, e = 10), r20 = vapply(ms, at, 0, e = 20), r40 = vapply(ms, at, 0, e = max(rc$eval)),
+    r10 = vapply(ms, at, 0, e = 10), r20 = vapply(ms, at, 0, e = 20), rmax = vapply(ms, at, 0, e = emax),
     e1 = vapply(ms, function(m) stats::median(w1$evals[w1$method == m], na.rm = TRUE), 0),
     e01 = vapply(ms, function(m) stats::median(w01$evals[w01$method == m], na.rm = TRUE), 0),
     hit01 = vapply(ms, function(m) mean(!is.na(w01$evals[w01$method == m])), 0))
   gt_house(d) |>
-    gt::fmt_percent(c(r10, r20, r40), decimals = 3) |>
-    gt::fmt_number(c(e1, e01), decimals = 0) |>
+    gt::fmt_percent(c(r10, r20, rmax), decimals = 3) |>
+    gt::fmt_number(c(e1, e01), decimals = 1) |>
     gt::fmt_percent(hit01, decimals = 0) |>
     gt::sub_missing(missing_text = "never") |>
-    gt::cols_label(r10 = "After 10 runs", r20 = "After 20 runs", r40 = sprintf("After %d runs", max(rc$eval)),
-                   e1 = "Runs to within 1%", e01 = "Runs to within 0.1%", hit01 = "Runs reaching 0.1%") |>
-    gt::tab_spanner("Median excess loss", c(r10, r20, r40)) |>
+    gt::cols_label(r10 = "After 10 runs", r20 = "After 20 runs", rmax = sprintf("After %d runs", emax),
+                   e1 = "Runs to within 1%", e01 = "Runs to within 0.1%", hit01 = "Seeds reaching 0.1%") |>
+    gt::tab_spanner("Median excess TVaR95", c(r10, r20, rmax)) |>
     gt::tab_spanner("Speed (median over seeds)", c(e1, e01, hit01))
 }
 
-#' TVaR95 across parameter draws at each spend level on the frontier.
+#' Frontier allocations across parameter draws: share inside the appetite (with a
+#' Wilson 95% interval), median and 80th-percentile TVaR95 at each budget ($M).
 #' @param rob cached robustness result
 #' @param appetite appetite (USD)
-#' @param frontier frontier_points() result (base-case line)
-#' @return ggplot
-plot_robustness_band <- function(rob, appetite, frontier) {
-  b <- robustness_band_data(rob, appetite)
-  fr <- as.data.frame(frontier$front)
-  ggplot2::ggplot(b, ggplot2::aes(spend)) +
-    ggplot2::geom_hline(yintercept = appetite / 1e6, colour = se_amber, linewidth = 0.9, linetype = "22") +
-    ggplot2::geom_step(data = fr, ggplot2::aes(spend, tvar), direction = "hv", colour = se_grey, linewidth = 0.6) +
-    ggplot2::geom_jitter(data = b$draws[[1]], ggplot2::aes(spend, tvar), width = 0.04, height = 0, colour = "#7A8CA8",
-                         size = 1.2, alpha = 0.6, inherit.aes = FALSE) +
-    ggplot2::geom_linerange(ggplot2::aes(ymin = lo, ymax = hi), colour = se_navy, linewidth = 1.1) +
-    ggplot2::geom_point(ggplot2::aes(y = mid), colour = se_navy, size = 3) +
-    ggplot2::geom_text(ggplot2::aes(y = hi, label = sprintf("%s within appetite", fmt_pct(within))),
-                       vjust = -0.8, size = 3.3) +
-    ggplot2::scale_x_continuous(labels = function(v) lab_m(v, 1), breaks = b$spend, expand = ggplot2::expansion(mult = 0.1)) +
-    ggplot2::scale_y_continuous(labels = function(v) lab_m(v, 0), limits = c(0, NA), expand = ggplot2::expansion(c(0, 0.08))) +
-    ggplot2::labs(x = "Incremental annual control spend (frontier allocations)", y = "TVaR95 across parameter draws") +
-    theme_seeking_eureka()
-}
-
-#' Summary of TVaR95 across draws for the zero-spend and frontier candidates ($M).
-#' @param rob cached robustness result
-#' @param appetite appetite (USD)
-#' @param probs lower and upper quantiles
-#' @return data frame spend, lo, mid, hi, within, with a list column of draws
-robustness_band_data <- function(rob, appetite, probs = c(0.1, 0.9)) {
-  r <- rob$main$results
+#' @param draws "main" or "widen"
+#' @return data frame: budget, share, lower, upper, median, p80, p10, p90
+robust_frontier_data <- function(rob, appetite, draws = "main") {
+  r <- rob[[draws]]$results
   r <- r[r$candidate == "Zero spend" | grepl("^Frontier", r$candidate), ]
-  s <- do.call(rbind, lapply(split(r, r$candidate), function(d)
-    data.frame(candidate = d$candidate[1], spend = stats::median(d$spend), lo = stats::quantile(d$tvar, probs[1]),
-               mid = stats::median(d$tvar), hi = stats::quantile(d$tvar, probs[2]), within = mean(d$tvar <= appetite / 1e6))))
-  s <- s[order(s$spend), ]
+  s <- do.call(rbind, lapply(split(r, r$candidate), function(d) {
+    k <- sum(d$tvar <= appetite / 1e6); ci <- wilson_interval(k, nrow(d))
+    data.frame(candidate = d$candidate[1], budget = stats::median(d$spend), share = k / nrow(d),
+               lower = ci[["lower"]], upper = ci[["upper"]], median = stats::median(d$tvar),
+               p80 = stats::quantile(d$tvar, 0.8, names = FALSE), p10 = stats::quantile(d$tvar, 0.1, names = FALSE),
+               p90 = stats::quantile(d$tvar, 0.9, names = FALSE))
+  }))
+  s <- s[order(s$budget, s$candidate != "Zero spend"), ]
+  s <- s[!duplicated(round(s$budget, 6)), ]
   rownames(s) <- NULL
-  s$draws <- list(r[, c("candidate", "spend", "tvar")])
   s
 }
 
-#' Tornado chart of TVaR95 swings for the recommended allocation.
+#' Probability of meeting the appetite by budget, across parameter draws.
+#' @param rf robust_frontier_data() output
+#' @param target target probability line (e.g. 0.8)
+#' @return ggplot
+plot_robust_frontier <- function(rf, target = 0.8) {
+  ggplot2::ggplot(rf, ggplot2::aes(budget, share)) +
+    ggplot2::geom_hline(yintercept = target, colour = se_amber, linewidth = 0.8, linetype = "22") +
+    ggplot2::annotate("text", x = max(rf$budget), y = target, label = sprintf("%s target", fmt_pct(target)),
+                      vjust = 1.6, hjust = 1, colour = "#8A5A00", size = 3.5) +
+    ggplot2::geom_ribbon(ggplot2::aes(ymin = lower, ymax = upper), fill = se_light, alpha = 0.8) +
+    ggplot2::geom_line(colour = se_navy, linewidth = 0.9) +
+    ggplot2::geom_point(colour = se_navy, size = 1.8) +
+    ggplot2::scale_x_continuous(labels = function(v) lab_m(v, 1)) +
+    ggplot2::scale_y_continuous(labels = function(v) fmt_pct(v), limits = c(0, 1)) +
+    ggplot2::labs(x = "Incremental annual control spend (frontier allocation at each budget)",
+                  y = "Share of parameter draws inside the appetite") +
+    theme_seeking_eureka()
+}
+
+#' Level-sensitivity tornado: change in the recommendation's TVaR95 when each input
+#' moves to its low and high value, with the allocation held fixed.
 #' @param swings tornado_swings() result (USD)
 #' @return ggplot
 plot_tornado <- function(swings) {
@@ -387,20 +408,19 @@ plot_tornado <- function(swings) {
     ggplot2::geom_vline(xintercept = base, colour = se_navy, linewidth = 0.6) +
     ggplot2::scale_colour_manual(values = c(`Input at its low value` = "#3A6FB0", `Input at its high value` = se_amber), name = NULL) +
     ggplot2::scale_x_continuous(labels = function(v) lab_m(v, 0)) +
-    ggplot2::labs(x = sprintf("TVaR95 of the recommended allocation (base case %s)", lab_m(base, 1)), y = NULL) +
+    ggplot2::labs(x = sprintf("TVaR95 of the recommended allocation, held fixed (base case %s)", lab_m(base, 1)), y = NULL) +
     theme_seeking_eureka() + ggplot2::theme(panel.grid.major.y = ggplot2::element_blank())
 }
 
 #' Loss-exceedance curves: zero spend against the recommended allocation.
 #' @param lec_zero,lec_rec data frames from lec_points()
-#' @param appetite appetite (USD)
 #' @return ggplot
-plot_lec <- function(lec_zero, lec_rec = NULL, appetite = NULL) {
+plot_lec <- function(lec_zero, lec_rec = NULL) {
   d <- cbind(lec_zero, case = "No added spend")
   if (!is.null(lec_rec)) d <- rbind(d, cbind(lec_rec, case = "Recommended allocation"))
   d <- d[d$exceed > 0, ]
   d$case <- factor(d$case, levels = c("No added spend", "Recommended allocation"))
-  p <- ggplot2::ggplot(d, ggplot2::aes(loss / 1e6, exceed, colour = case)) +
+  ggplot2::ggplot(d, ggplot2::aes(loss / 1e6, exceed, colour = case)) +
     ggplot2::geom_hline(yintercept = 0.05, colour = se_grey, linetype = "22") +
     ggplot2::annotate("text", x = 0.11, y = 0.05, label = "1-in-20 years", vjust = -0.5, hjust = 0, size = 3.3, colour = "#4B5563") +
     ggplot2::geom_line(linewidth = 0.9) +
@@ -409,5 +429,4 @@ plot_lec <- function(lec_zero, lec_rec = NULL, appetite = NULL) {
     ggplot2::scale_colour_manual(values = c(`No added spend` = se_amber, `Recommended allocation` = se_navy), name = NULL) +
     ggplot2::labs(x = "Annual loss (log scale)", y = "Chance of exceeding the loss in a year (log scale)") +
     theme_seeking_eureka()
-  p
 }

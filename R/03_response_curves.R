@@ -42,38 +42,47 @@ effect_map <- function(reg, cfg, levers = active_levers(cfg)) {
 }
 
 #' Overlap pairs from the register's interaction rows.
-#' The pair order is (first, second); the overlap discounts the second lever.
-#' INT_HARD_PATCH applies to frequency, INT_EDR_LOG to severity.
+#' OVERLAP_HARD_PATCH applies to frequency, OVERLAP_EDR_LOG to severity.
 #' @param reg assumptions register
-#' @return list of list(type, first, second, share)
+#' @return list of list(type, a, b, w)
 overlap_pairs <- function(reg) {
-  list(list(type = "freq", first = "HARD", second = "PATCH", share = param(reg, "INT_HARD_PATCH")),
-       list(type = "sev",  first = "EDR",  second = "LOG",   share = param(reg, "INT_EDR_LOG")))
+  list(list(type = "freq", a = "HARD", b = "PATCH", w = param(reg, "OVERLAP_HARD_PATCH")),
+       list(type = "sev",  a = "EDR",  b = "LOG",   w = param(reg, "OVERLAP_EDR_LOG")))
 }
 
+#' Symmetric combined reduction of two overlapping levers.
+#' r_pair = (1 - w) (1 - (1 - rA)(1 - rB)) + w max(rA, rB): w = 0 is independence,
+#' w = 1 credits only the larger effect. The result does not depend on lever order.
+#' @param ra,rb individual reductions
+#' @param w overlap weight in [0, 1]
+#' @return combined reduction
+pair_reduction <- function(ra, rb, w) (1 - w) * (1 - (1 - ra) * (1 - rb)) + w * max(ra, rb)
+
 #' Combine per-lever reductions into a multiplier, removing double counting.
-#' An overlap discounts the second lever's reduction only when both levers are
-#' present in `reductions`.
+#' Each overlapping pair present in `reductions` is replaced by its symmetric pair
+#' reduction; the result is then combined multiplicatively with the other levers.
 #' @param reductions named numeric vector of reductions (shares) by lever
-#' @param overlaps list of list(first, second, share)
-#' @return multiplier prod(1 - r'), in (0, 1]
+#' @param overlaps list of list(a, b, w)
+#' @return multiplier, in (0, 1]
 combine_to_multiplier <- function(reductions, overlaps = list()) {
   for (o in overlaps) {
-    if (all(c(o$first, o$second) %in% names(reductions)))
-      reductions[o$second] <- reductions[o$second] * (1 - o$share)
+    if (all(c(o$a, o$b) %in% names(reductions))) {
+      rp <- pair_reduction(reductions[[o$a]], reductions[[o$b]], o$w)
+      reductions <- c(reductions[setdiff(names(reductions), c(o$a, o$b))], stats::setNames(rp, paste(o$a, o$b, sep = "+")))
+    }
   }
   prod(1 - reductions)
 }
 
 #' Alias kept from the skeleton: total reduction 1 - multiplier, with an
-#' optional overlap that discounts the second of two reductions.
+#' optional overlap weight applied symmetrically to a pair of reductions.
 #' @param reductions numeric vector of reductions
-#' @param overlap overlap share applied to the second reduction
+#' @param overlap overlap weight for a pair of reductions
 #' @return combined reduction (share)
 combine_reductions <- function(reductions, overlap = 0) {
   if (is.null(names(reductions))) names(reductions) <- paste0("l", seq_along(reductions))
   ov <- if (length(reductions) == 2 && overlap > 0)
-    list(list(first = names(reductions)[1], second = names(reductions)[2], share = overlap)) else list()
+    list(list(a = names(reductions)[1], b = names(reductions)[2], w = overlap)) else list()
   1 - combine_to_multiplier(reductions, ov)
 }
 

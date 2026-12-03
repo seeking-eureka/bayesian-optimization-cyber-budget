@@ -2,11 +2,12 @@
 
 register_cols <- c("param_id", "block", "lever", "parameter", "applies_to", "unit",
                    "base", "low", "high", "uncertainty_dist", "evidence_grade",
-                   "sources", "rationale", "status")
+                   "sources", "rationale", "status", "freq_basis")
 grade_levels  <- c("strong", "moderate", "weak", "expert", "gap", "design")
 status_levels <- c("active", "candidate", "excluded", "cross-check")
 dist_levels   <- c("fixed", "uniform", "loguniform", "triangular")
 share_units   <- c("share", "quantile")
+freq_bases    <- c("insurance", "public_disclosure", "survey")
 
 read_register <- function(path) {
   reg <- utils::read.csv(path, stringsAsFactors = FALSE, na.strings = "",
@@ -38,6 +39,17 @@ validate_register <- function(reg, bib_path = NULL) {
     if (r$uncertainty_dist == "loguniform" && r$low <= 0) add(r$param_id, "loguniform needs low > 0")
     if (!r$evidence_grade %in% c("design", "expert", "gap") && r$sources == "")
       add(r$param_id, "evidence graded above expert judgment but no source given")
+  }
+
+  # Under-reporting corrections apply only to public-disclosure counts (review M2).
+  fr <- reg[grepl("^FREQ_", reg$param_id), ]
+  for (k in seq_len(nrow(fr))) {
+    s <- sub("^FREQ_", "", fr$param_id[k])
+    if (!fr$freq_basis[k] %in% freq_bases) add(fr$param_id[k], paste("unknown or missing freq_basis:", fr$freq_basis[k]))
+    u <- reg$base[reg$param_id == paste0("UNDERREPORT_", s)]
+    if (!length(u)) stop("Missing UNDERREPORT_", s, " row for ", fr$param_id[k])
+    if (fr$freq_basis[k] == "insurance" && u != 1)
+      stop(fr$param_id[k], " is insurance-based, so UNDERREPORT_", s, " must equal 1 (it is ", u, ").")
   }
 
   if (!is.null(bib_path) && file.exists(bib_path)) {
@@ -159,3 +171,20 @@ apply_draw <- function(reg, draw) {
   reg$base[i] <- unname(draw)
   reg
 }
+
+#' Risk appetite on TVaR95 under the configured rule.
+#' "fixed" uses ORG_APPETITE_TVAR95; "ratio" uses appetite$ratio x zero-spend TVaR95.
+#' @param reg assumptions register
+#' @param cfg study configuration
+#' @param zero_tvar zero-spend TVaR95 (USD), needed for the ratio rule
+#' @return appetite (USD)
+appetite_value <- function(reg, cfg, zero_tvar = NULL) {
+  rule <- cfg$appetite$rule %||% "fixed"
+  if (rule == "ratio") {
+    if (is.null(zero_tvar)) stop("The ratio appetite rule needs the zero-spend TVaR95.")
+    return(cfg$appetite$ratio * zero_tvar)
+  }
+  param(reg, "ORG_APPETITE_TVAR95")
+}
+
+`%||%` <- function(a, b) if (is.null(a)) b else a

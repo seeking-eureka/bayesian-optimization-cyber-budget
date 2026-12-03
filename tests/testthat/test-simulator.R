@@ -20,9 +20,9 @@ test_that("each scenario is affected only by its own levers", {
   }
 })
 
-test_that("candidate and excluded levers have no effect in the main model", {
+test_that("excluded levers have no effect in the main model", {
   z <- simulate_allocation(zero_allocation(cfg), reg, cfg, crn_t)
-  r <- simulate_allocation(c(ID = 1e6, TRAIN = 1e6), reg, cfg, crn_t)
+  r <- simulate_allocation(c(TRAIN = 1e6), reg, cfg, crn_t)
   expect_equal(r$ale, z$ale)
   expect_equal(r$spend, 0)
 })
@@ -34,7 +34,7 @@ test_that("CRN guard rejects a register with different frequencies", {
 
 test_that("runtime at production size is 0.5 seconds or less", {
   crn_p <- make_crn(reg, cfg)
-  eq <- stats::setNames(rep(5e5, 6), levers)
+  eq <- stats::setNames(rep(3e6 / length(levers), length(levers)), levers)
   tm <- median(replicate(5, simulate_allocation(eq, reg, cfg, crn_p)$runtime_sec))
   expect_lte(tm, 0.5)
 })

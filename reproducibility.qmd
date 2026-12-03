@@ -23,11 +23,11 @@ The code and data are in the GitHub repository [seeking-eureka/bayesian-optimiza
 git clone https://github.com/seeking-eureka/bayesian-optimization-cyber-budget
 cd bayesian-optimization-cyber-budget
 Rscript -e 'renv::restore()'   # once: install the package versions pinned in renv.lock
-Rscript scripts/run_all.R      # simulations and optimization runs, written to cache/
-rm -rf _freeze && quarto render
+rm -rf _freeze && quarto render # renders from the committed results in cache/
+Rscript scripts/run_all.R --force   # optional: recompute every result (about 11.5 hours)
 ```
 
-The rendered site is written to `docs/`. `scripts/run_all.R` runs every pipeline step in order (see [Pipeline](#pipeline)). `Rscript scripts/run_all.R --quick` runs a small version of every step in about a minute and writes to `cache/quick/`; render against it with `SF_CACHE_DIR=cache/quick quarto render`.
+The rendered site is written to `docs/`. `scripts/run_all.R` runs every pipeline step in order (see [Pipeline](#pipeline)). `Rscript scripts/run_all.R --quick` runs a small version of every step in a few minutes and writes to `cache/quick/`; render against it with `SF_CACHE_DIR=cache/quick quarto render`.
 
 ## Environment {#environment}
 
@@ -49,14 +49,15 @@ If your versions match these and the packages are in sync, rebuilding the projec
 |:-----------------|:-----------------------------------|:-----------------------|
 | `R/_setup.R` | Loads packages, sources `R/01` to `R/11`, reads the configuration and register, validates the register | `cfg`, `reg` |
 | `R/01_assumptions.R` | Register reader, validator, parameter draws, lever lists | `param()`, `draw_parameters()`, `active_levers()` |
-| `R/02_loss_model.R` | Spliced severity, common random numbers, event counts, scenario losses | `make_crn()`, `simulate_scenario()` |
-| `R/03_response_curves.R` | Response curves, effect map, overlaps, allocation-to-multiplier conversion | `allocation_to_multipliers()` |
-| `R/04_simulator.R` | One evaluation of an allocation; verification checks | `simulate_allocation()`, `verify_simulator()` |
-| `R/05_optimize.R` | Search spaces, objectives, V1/V2/V3 Bayesian optimization, finalists, frontier | `run_bo_single()`, `run_bo_multi()` |
-| `R/06_baselines.R` | Comparison methods, ground-truth grid, regret and hypervolume | `baseline_*()`, `ground_truth_frontier()` |
-| `R/07_robustness.R` | Parameter draws, stress tests, tornado, identity case | `frontier_under_draws()`, `tornado_swings()` |
+| `R/02_loss_model.R` | Spliced severity with mean-excess matching, common random numbers, event counts, scenario losses, common shock | `make_crn()`, `simulate_scenario()` |
+| `R/03_response_curves.R` | Response curves, effect map, symmetric overlaps, allocation-to-multiplier conversion | `allocation_to_multipliers()` |
+| `R/04_simulator.R` | One evaluation of an allocation; verification checks; analytic expected loss | `simulate_allocation()`, `ale_analytic()` |
+| `R/05_optimize.R` | Stick-breaking search space, objectives, V1/V2/V3 searches, finalists, fixed-budget frontier, knee, near-optimal region | `run_bo_single()`, `build_frontier()` |
+| `R/06_baselines.R` | Comparison methods, greedy and exact benchmarks, three-lever and full grids, regret, hypervolume | `baseline_*()`, `ground_truth_grid6()` |
+| `R/07_robustness.R` | Parameter draws with per-draw optima, regret with Wilson intervals, verdict rule, level and decision sensitivity, value of information, identity case | `robustness_draws()`, `robustness_verdict()` |
 | `R/08_figures.R`, `R/11_report.R` | Figures, tables and summaries for the pages | Plots and tables |
 | `R/09_cache.R`, `R/10_parallel.R` | Result cache with input hashes; socket-cluster parallel map | `save_result()`, `par_map()` |
+| `R/12_transfer.R` | Risk-adjusted cost of risk and the insurance comparison | `ratcor()`, `transfer_comparison()` |
 | `scripts/run_all.R` | Runs every pipeline step in order, skipping fresh cached results | `cache/*.rds` |
 
 Each page sources `R/_setup.R` in a hidden first chunk and reads results with `load_result()`. No page runs the optimizer.
@@ -65,8 +66,9 @@ Each page sources `R/_setup.R` in a hidden first chunk and reads results with `l
 #| label: tbl-runtimes
 #| tbl-cap: "Pipeline steps: measured wall-clock runtime of the production run and when each result was built."
 #| echo: false
-steps <- c("calibration", "verification", "surrogate_demo", "v1", "v2", "v3", "finalists",
-           "baselines", "ground_truth", "efficiency", "robustness", "identity")
+steps <- c("calibration", "verification", "surrogate_demo", "v1", "finalists", "v2", "v3", "baselines",
+           "ground_truth", "ground_truth6", "frontier", "region", "efficiency", "robustness", "sensitivity",
+           "identity", "transfer")
 rt <- do.call(rbind, lapply(steps, function(s) {
   m <- load_result(s, meta = TRUE)$meta
   data.frame(Step = s, Runtime = if (is.null(m)) NA_real_ else m$runtime_sec / 60,
@@ -80,7 +82,7 @@ gt_house(rt) |> gt::fmt_number(Runtime, decimals = 1) |> gt::sub_missing(missing
 Each row is one step of `scripts/run_all.R`, in the order it runs. *Runtime* is the measured wall-clock time of the production run on `r parallel::detectCores()` cores, with up to eight parallel workers. *Built* is when the cached result was written. Steps run in sequence because later steps read earlier results: the finalists need V1, and the robustness tests need the finalists and the frontier.
 
 **What the table tells you** <br/>
-The full pipeline took `r sprintf("%.0f", sum(rt$Runtime, na.rm = TRUE))` minutes. The robustness step is the longest because it re-runs the optimizer in every parameter draw, so most of a rebuild is spent on robustness, not on the main results. A reader who changes only the register's control effects must rerun every step, because each result records the hashes of the register and configuration it was built from.
+The full pipeline took `r sprintf("%.0f", sum(rt$Runtime, na.rm = TRUE))` minutes. The robustness step is the longest because it finds each of `r cfg$robustness$n_effect_draws + cfg$robustness$n_widen_draws` parameter draws' own optimum, so most of a rebuild is spent on robustness, not on the main results. A reader who changes only the register's control effects must rerun every step, because each result records the hashes of the register and configuration it was built from.
 
 ## Data {#data}
 
@@ -110,7 +112,7 @@ Anyone rerunning the analysis can compute the same checksums on their copies. If
 All model inputs live in `data/assumptions_register.csv`, each with a range, an evidence grade and its sources ([Model](model.qmd#the-assumptions-register)). Simulation, optimizer and robustness settings live in `config/study.yml`, shown below. Randomness is seeded explicitly from `study: seed` (`r cfg$study$seed`):
 
 - The base-case common random numbers use the seed itself. Every allocation is scored on the same `r format(cfg$simulation$n_years, big.mark = ",")` simulated years.
-- Optimizer replicate *k* uses seed + *k*. Finalist re-scoring uses seed + 1,000 + *k*. Robustness draws use seed + 500 (main) and seed + 700 (widened ranges), and the V1 re-run in draw *i* uses that offset + *i*.
+- Optimizer replicate k uses seed + k. Finalist re-scoring uses seed + 1,000 + k. Frontier budget i uses seed + 300 + i. Robustness draws use seed + 500 (main) and seed + 700 (widened ranges), and the per-draw optimizer in draw i uses that offset + i. Within one set of simulated years, scenario s uses streams seed + s (counts) and seed + 100 + s (severities), and the common shock uses seed + 200 and seed + 201.
 - Each run seeds itself with `withr::with_seed()`, so results do not depend on the number of cores or the order in which parallel workers finish.
 
 ::: {.callout-note icon="false" collapse="true"}
@@ -134,15 +136,15 @@ Core functions are covered by `testthat` tests in `tests/testthat/`. Run them wi
 tests <- data.frame(
   File = c("test-assumptions.R", "test-cache.R", "test-loss-model.R", "test-response.R", "test-simulator.R",
            "test-search-space.R", "test-optimize.R", "test-robustness.R", "test-figures.R"),
-  Covers = c("Register loads and validates; unknown IDs rejected; draws stay within ranges",
+  Covers = c("Register loads and validates; under-reporting rule for insurance-based rates; appetite rule; draws stay within ranges",
              "Saving, loading and stale detection",
-             "Severity continuity at the splice, monotonicity and cap; lognormal option; count monotonicity under common random numbers; ransomware frequency adjustment; agreement with a direct simulation",
-             "Response-curve properties; overlaps only when both levers are present; effect map; multipliers bounded and never rising with spend",
-             "Zero spend matches the baseline; each scenario affected only by its own levers; candidate levers inert; output structure; runtime",
-             "Repair sums to the budget, respects the cap and is deterministic; variable-budget scaling; Pareto front",
-             "Quick V1 and V2 runs return the documented structure",
-             "Draws, shrink and widen change only their target rows; verdict thresholds; regret",
-             "Every figure and table function runs on quick-run results"))
+             "Splice continuity, mean-excess matching and dominance over the lognormal; count monotonicity under common random numbers; under-reporting factors; independent scenario streams; common shock; analytic expected loss",
+             "Response-curve properties; symmetric pair overlaps; effect map; multipliers bounded and never rising with spend",
+             "Zero spend matches the baseline; each scenario affected only by its own levers; excluded levers inert; output structure; runtime",
+             "Stick-breaking map and its inverse; cap feasibility; weight repair; Pareto front; knee rule; grid sizes",
+             "Quick V1, V2, greedy and exact runs return the documented structure; warm starts never do worse than their start",
+             "Draws, shrink and widen change only their target rows; Wilson interval and verdict rules; regret never negative; risk pricing and insurance helpers",
+             "Every figure and table function runs on quick-run results; no V1 or stress point dominates the frontier"))
 tests$Tests <- vapply(tests$File, function(f) sum(grepl("^test_that\\(", readLines(file.path("tests/testthat", f)))), 0L)
 gt_house(tests[, c("File", "Tests", "Covers")]) |> gt::cols_width(File ~ gt::pct(22), Tests ~ gt::pct(8))
 ```
@@ -155,8 +157,8 @@ The tests encode the plan's specification: if a formula, the effect map or the c
 
 ## Caching {#caching}
 
-- **Result cache (`cache/*.rds`).** `scripts/run_all.R` writes one file per pipeline step, with the MD5 hashes of the register and configuration, the build time, the runtime and key package versions. A step is skipped when its file exists and the hashes match. Once a step is rebuilt, every later step is rebuilt too. Force a full rebuild with `--force`. The cache is not in git: it is regenerated by the pipeline.
-- **Quick cache (`cache/quick/`).** Written by `--quick` with small settings, for checking code and layout only. Its numbers are not results.
+- **Result cache (`cache/*.rds`).** `scripts/run_all.R` writes one file per pipeline step, with the MD5 hashes of the register and configuration, the build time, the runtime and key package versions. A step is skipped when its file exists and the hashes match. Once a step is rebuilt, every later step is rebuilt too. Force a full rebuild with `--force`. The production cache (about 2 MB) is committed, so the site renders from a fresh clone without rerunning the pipeline; `run_all.R --force` regenerates it. `scripts/patch_robustness.R` re-scores a changed recommendation in the stored robustness draws without rerunning them.
+- **Quick cache (`cache/quick/`).** Written by `--quick` with small settings, for checking code and layout only. Its numbers are not results, and it is not in git.
 - **Quarto freeze (`_freeze/`).** `_quarto.yml` sets `freeze: auto`, so a full `quarto render` re-executes a page only when that page's `.qmd` file changes. Changes to `R/` scripts or to the cache do not count. After rerunning the pipeline or editing code, run `rm -rf _freeze && quarto render`.
 
 ## Known limitations {#limitations}
@@ -166,26 +168,36 @@ The tests encode the plan's specification: if a formula, the effect map or the c
 -   Bit-for-bit equality is expected only on the same platform and package versions. Floating-point and BLAS differences across machines can change low-order digits. Through the Gaussian process fit, that can steer the optimizer to slightly different allocations with near-identical scores.
 -   The pipeline runs on a socket cluster of up to eight workers. Each run seeds itself, so the worker count does not change results, but runtimes scale with the cores available.
 -   Quarto versions affect rendering, not the numbers.
+-   **A full rebuild is slow.** The clean `Rscript scripts/run_all.R --force` behind these results took about 11.5 hours on the 12-core machine that built this site, and the quick check between 2 and 20 minutes. Most of the time goes to the robustness step: 300 parameter draws, each with its own optimum on 1,000,000 simulated years. Timed in the foreground, one draw takes about 5 seconds of work; in the background run, wall time ran far ahead of CPU time, which suggests operating-system throttling of background processes or memory contention among workers (not confirmed). The practical consequence is that any change to the register means an overnight rebuild; the cached results come from one end-to-end run of the final code. To shorten a rebuild, reduce `robustness: n_effect_draws` and `n_widen_draws` or `simulation: n_years` in `config/study.yml`, at the cost of wider intervals and more Monte Carlo error.
 
 ### Model limitations {#sec-limitations}
 
 1.  **Synthetic firm and inputs.** The firm, its baseline maturity and the control costs are design choices. Results show how the method behaves, not what any real firm should spend.
 2.  **Control effects are weakly evidenced.** Most control-effect rows are graded weak, expert or gap. The allocation depends on them directly; the robustness tests show how much, but cannot replace measurement.
-3.  **Independent scenarios.** Scenarios are simulated independently within a year. A common driver, such as one intrusion causing both a breach and ransomware, would fatten the tail and raise the value of controls that act on several scenarios.
+3.  **Mostly independent scenarios.** Scenarios are independent in the base case. A common-shock stress test links ransomware and breaches; other common drivers are not modeled.
 4.  **Static, one-year view.** Spend buys an immediate, constant effect. Deployment lags, decay and attacker adaptation are not modeled.
-5.  **Tail model.** The spliced tail is lighter than a plain lognormal at these inputs ([Model](model.qmd#simulator-checks)). Worst-year results depend on the tail shape, which is weakly evidenced.
-6.  **Reduced production settings.** To keep the runtime manageable, the study used fewer optimizer seeds and robustness draws than the original plan (5 instead of 10 EI seeds; `r cfg$robustness$n_effect_draws` instead of 30 draws). The robustness verdict carries a standard error of several percentage points.
+5.  **Tail model.** The tail is matched to the lognormal body's mean excess and never sits below it, but its shape is weakly evidenced. Worst-year results depend on it.
+6.  **Approximate per-draw optima.** Each robustness draw's TVaR95 optimum comes from greedy allocation plus a short search, not an exhaustive one, and greedy steps are $`r cfg$optimization$greedy_step / 1e3`K. Shares of draws within tolerance carry Wilson 95% intervals.
+7.  **Deterministic, instant controls.** Response curves are certain given spend, apart from the robustness draws. Controls take effect at once, with no implementation lag and no split between one-off and recurring cost.
+8.  **One-year horizon.** The model looks at a single year; multi-year effects, decay and renewal are not modeled.
+9.  **No adaptive attacker.** Attackers do not shift to weaker scenarios when controls improve, which would reduce the value of concentrated spending.
+
+10. **Expert-graded ransomware severity sets the level.** The median and spread of ransomware losses are expert inputs, and they drive the TVaR95 level more than any control (see the tornado chart on the Robustness page).
+11. **Identity and MFA is modeled narrowly.** The register assumes half of MFA's possible effect is already in place, and it gives MFA no effect on data breaches or on loss size. Under alternative assumptions, the best identity share cuts TVaR95 by up to `r safe(fmt_pct(max(abs(load_result("identity_whatif")$cases$change)), 1))` rather than about 1% ([Robustness](robustness.qmd#is-mfa-undervalued)). The firm's actual MFA coverage is the input to confirm first.
+12. **Search reliability falls with dimensions.** Before identity was promoted, a seven-lever identity search found a smaller gain than a simple share scan, and the six-lever Bayesian optimization runs stopped short of greedy allocation and the full grid. Results quoted here therefore rest on pooled finalists, the grid and the exact optimizer, not on one search.
 
 | What would change the conclusions | Effect |
 |:---------------------------------|:---------------------------------|
-| Measured control effects much smaller than the register's | Higher worst-year loss at every budget; the frontier shifts up and the appetite costs more to reach |
-| Correlated scenarios | Fatter tail; more value from levers acting on several scenarios (logging, resilience) |
+| Measured control effects much smaller than the register's | Higher worst-year loss at every budget; the frontier shifts up, and the case for control spend weakens further |
+| Correlated scenarios beyond the ransomware-breach link | Fatter tail; more value from levers acting on several scenarios (logging, resilience) |
+| Insurance quotes far above the assumed loading | Controls become relatively more attractive than risk transfer |
 | A ransomware loss median nearer the high end of its range | The largest single swing in worst-year loss (tornado chart) |
+| No MFA in place today, or MFA that also prevents data breaches | Identity and MFA earns a meaningful share of the budget and worst-year loss falls further |
 | A lower appetite | More spend needed; the frontier shows the cost directly |
 
 | Synthetic assumption | Client data that would replace it |
 |:---------------------------------|:---------------------------------|
-| Scenario frequencies (insurance-based, scaled by size) | The firm's incident history and its insurer's loss data |
+| Scenario frequencies (insurance-based; scaled for firm size when the register was compiled, with no size parameter in the code) | The firm's incident history and its insurer's loss data |
 | Severity medians and spreads | The firm's incident costs, business-interruption estimates and claims data |
 | Control effects and half-effect spend | Structured expert elicitation, vendor pilots, control-testing results |
 | Current maturity (baselines) | Control assessments, such as endpoint coverage and patch latency |
@@ -203,12 +215,13 @@ The code on this site is released under the [MIT License](license.qmd). The simu
 | ranger | [GPL-3](https://cran.r-project.org/package=ranger) |
 | lhs | [GPL-3](https://cran.r-project.org/package=lhs) |
 | emoa | [GPL-2](https://cran.r-project.org/package=emoa) |
+| nloptr | [LGPL-3 or later](https://cran.r-project.org/package=nloptr) |
 | data.table | [MPL-2.0](https://cran.r-project.org/package=data.table) |
 | ggplot2, gt, withr, testthat | [MIT](https://cran.r-project.org/package=ggplot2) |
 
 ## Session information {#session-info}
 
-The site was built with R and Quarto. The analysis loads `ggplot2`, `mlr3`, `mlr3mbo`, `bbotk`, `paradox` and `mlr3learners`, and also calls `DiceKriging`, `ranger`, `lhs`, `emoa`, `data.table`, `gt`, `digest`, `withr`, `lgr`, `yaml`, `knitr`, `dplyr`, `tibble`, `purrr` and `sessioninfo`. Package versions are pinned in `renv.lock`; run `renv::restore()` to install them.
+The site was built with R and Quarto. The analysis loads `ggplot2`, `mlr3`, `mlr3mbo`, `bbotk`, `paradox` and `mlr3learners`, and also calls `DiceKriging`, `ranger`, `lhs`, `emoa`, `nloptr`, `data.table`, `gt`, `digest`, `withr`, `lgr`, `yaml`, `knitr`, `dplyr`, `tibble`, `purrr` and `sessioninfo`. Package versions are pinned in `renv.lock`; run `renv::restore()` to install them.
 
 ::: {.callout-note icon="false" collapse="true"}
 ## Full R session information

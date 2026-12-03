@@ -208,9 +208,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/seeking-eureka/bayesian-optimization-cyber-budget</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> bayesian-optimization-cyber-budget</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'renv::restore()'</span>   <span class="co"># once: install the package versions pinned in renv.lock</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run_all.R      <span class="co"># simulations and optimization runs, written to cache/</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> _freeze <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The rendered site is written to <code>docs/</code>. <code>scripts/run_all.R</code> runs every pipeline step in order (see <a href="#pipeline">Pipeline</a>). <code>Rscript scripts/run_all.R --quick</code> runs a small version of every step in about a minute and writes to <code>cache/quick/</code>; render against it with <code>SF_CACHE_DIR=cache/quick quarto render</code>.</p>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> _freeze <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render <span class="co"># renders from the committed results in cache/</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run_all.R <span class="at">--force</span>   <span class="co"># optional: recompute every result (about 11.5 hours)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The rendered site is written to <code>docs/</code>. <code>scripts/run_all.R</code> runs every pipeline step in order (see <a href="#pipeline">Pipeline</a>). <code>Rscript scripts/run_all.R --quick</code> runs a small version of every step in a few minutes and writes to <code>cache/quick/</code>; render against it with <code>SF_CACHE_DIR=cache/quick quarto render</code>.</p>
 </section>
 <section id="environment" class="level2">
 <h2 class="anchored" data-anchor-id="environment">Environment</h2>
@@ -747,33 +747,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>R/02_loss_model.R</code></td>
-<td style="text-align: left;">Spliced severity, common random numbers, event counts, scenario losses</td>
+<td style="text-align: left;">Spliced severity with mean-excess matching, common random numbers, event counts, scenario losses, common shock</td>
 <td style="text-align: left;"><code>make_crn()</code>, <code>simulate_scenario()</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>R/03_response_curves.R</code></td>
-<td style="text-align: left;">Response curves, effect map, overlaps, allocation-to-multiplier conversion</td>
+<td style="text-align: left;">Response curves, effect map, symmetric overlaps, allocation-to-multiplier conversion</td>
 <td style="text-align: left;"><code>allocation_to_multipliers()</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>R/04_simulator.R</code></td>
-<td style="text-align: left;">One evaluation of an allocation; verification checks</td>
-<td style="text-align: left;"><code>simulate_allocation()</code>, <code>verify_simulator()</code></td>
+<td style="text-align: left;">One evaluation of an allocation; verification checks; analytic expected loss</td>
+<td style="text-align: left;"><code>simulate_allocation()</code>, <code>ale_analytic()</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>R/05_optimize.R</code></td>
-<td style="text-align: left;">Search spaces, objectives, V1/V2/V3 Bayesian optimization, finalists, frontier</td>
-<td style="text-align: left;"><code>run_bo_single()</code>, <code>run_bo_multi()</code></td>
+<td style="text-align: left;">Stick-breaking search space, objectives, V1/V2/V3 searches, finalists, fixed-budget frontier, knee, near-optimal region</td>
+<td style="text-align: left;"><code>run_bo_single()</code>, <code>build_frontier()</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>R/06_baselines.R</code></td>
-<td style="text-align: left;">Comparison methods, ground-truth grid, regret and hypervolume</td>
-<td style="text-align: left;"><code>baseline_*()</code>, <code>ground_truth_frontier()</code></td>
+<td style="text-align: left;">Comparison methods, greedy and exact benchmarks, three-lever and full grids, regret, hypervolume</td>
+<td style="text-align: left;"><code>baseline_*()</code>, <code>ground_truth_grid6()</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>R/07_robustness.R</code></td>
-<td style="text-align: left;">Parameter draws, stress tests, tornado, identity case</td>
-<td style="text-align: left;"><code>frontier_under_draws()</code>, <code>tornado_swings()</code></td>
+<td style="text-align: left;">Parameter draws with per-draw optima, regret with Wilson intervals, verdict rule, level and decision sensitivity, value of information, identity case</td>
+<td style="text-align: left;"><code>robustness_draws()</code>, <code>robustness_verdict()</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>R/08_figures.R</code>, <code>R/11_report.R</code></td>
@@ -786,6 +786,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;"><code>save_result()</code>, <code>par_map()</code></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><code>R/12_transfer.R</code></td>
+<td style="text-align: left;">Risk-adjusted cost of risk and the insurance comparison</td>
+<td style="text-align: left;"><code>ratcor()</code>, <code>transfer_comparison()</code></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><code>scripts/run_all.R</code></td>
 <td style="text-align: left;">Runs every pipeline step in order, skipping fresh cached results</td>
 <td style="text-align: left;"><code>cache/*.rds</code></td>
@@ -1263,62 +1268,87 @@ Table&nbsp;1: Pipeline steps: measured wall-clock runtime of the production run 
 <tr class="odd">
 <td class="gt_row gt_left" headers="Step">calibration</td>
 <td class="gt_row gt_right" headers="Runtime">0.0</td>
-<td class="gt_row gt_right" headers="Built">2026-11-30 18:12</td>
+<td class="gt_row gt_right" headers="Built">2026-12-02 21:32</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="Step">verification</td>
-<td class="gt_row gt_right gt_striped" headers="Runtime">0.2</td>
-<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:13</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">0.3</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-12-02 21:33</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Step">surrogate_demo</td>
 <td class="gt_row gt_right" headers="Runtime">0.2</td>
-<td class="gt_row gt_right" headers="Built">2026-11-30 18:13</td>
+<td class="gt_row gt_right" headers="Built">2026-12-02 21:33</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="Step">v1</td>
-<td class="gt_row gt_right gt_striped" headers="Runtime">1.8</td>
-<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:15</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Step">v2</td>
-<td class="gt_row gt_right" headers="Runtime">2.9</td>
-<td class="gt_row gt_right" headers="Built">2026-11-30 18:17</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left gt_striped" headers="Step">v3</td>
-<td class="gt_row gt_right gt_striped" headers="Runtime">3.1</td>
-<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:21</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">1.6</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-12-02 21:34</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Step">finalists</td>
 <td class="gt_row gt_right" headers="Runtime">0.2</td>
-<td class="gt_row gt_right" headers="Built">2026-11-30 18:21</td>
+<td class="gt_row gt_right" headers="Built">2026-12-03 00:39</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Step">v2</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">3.5</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-12-02 21:38</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Step">v3</td>
+<td class="gt_row gt_right" headers="Runtime">3.6</td>
+<td class="gt_row gt_right" headers="Built">2026-12-02 21:41</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="Step">baselines</td>
-<td class="gt_row gt_right gt_striped" headers="Runtime">0.8</td>
-<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:22</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">1.7</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-12-02 21:43</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Step">ground_truth</td>
-<td class="gt_row gt_right" headers="Runtime">1.8</td>
-<td class="gt_row gt_right" headers="Built">2026-11-30 18:23</td>
+<td class="gt_row gt_right" headers="Runtime">2.3</td>
+<td class="gt_row gt_right" headers="Built">2026-12-02 21:45</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left gt_striped" headers="Step">efficiency</td>
-<td class="gt_row gt_right gt_striped" headers="Runtime">0.0</td>
-<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:23</td>
+<td class="gt_row gt_left gt_striped" headers="Step">ground_truth6</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">124.2</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-12-02 23:50</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Step">robustness</td>
-<td class="gt_row gt_right" headers="Runtime">4.5</td>
-<td class="gt_row gt_right" headers="Built">2026-11-30 18:28</td>
+<td class="gt_row gt_left" headers="Step">frontier</td>
+<td class="gt_row gt_right" headers="Runtime">48.8</td>
+<td class="gt_row gt_right" headers="Built">2026-12-03 00:38</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Step">region</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">0.0</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-12-03 00:39</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Step">efficiency</td>
+<td class="gt_row gt_right" headers="Runtime">0.0</td>
+<td class="gt_row gt_right" headers="Built">2026-12-03 00:39</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Step">robustness</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">488.5</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-12-03 08:47</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Step">sensitivity</td>
+<td class="gt_row gt_right" headers="Runtime">11.6</td>
+<td class="gt_row gt_right" headers="Built">2026-12-03 08:59</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="Step">identity</td>
-<td class="gt_row gt_right gt_striped" headers="Runtime">17.6</td>
-<td class="gt_row gt_right gt_striped" headers="Built">2026-11-30 18:48</td>
+<td class="gt_row gt_right gt_striped" headers="Runtime">0.9</td>
+<td class="gt_row gt_right gt_striped" headers="Built">2026-12-03 09:00</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Step">transfer</td>
+<td class="gt_row gt_right" headers="Runtime">0.0</td>
+<td class="gt_row gt_right" headers="Built">2026-12-03 09:00</td>
 </tr>
 </tbody>
 </table>
@@ -1330,7 +1360,7 @@ Table&nbsp;1: Pipeline steps: measured wall-clock runtime of the production run 
 </div>
 </div>
 <p><strong>How to read the table</strong> <br> Each row is one step of <code>scripts/run_all.R</code>, in the order it runs. <em>Runtime</em> is the measured wall-clock time of the production run on 12 cores, with up to eight parallel workers. <em>Built</em> is when the cached result was written. Steps run in sequence because later steps read earlier results: the finalists need V1, and the robustness tests need the finalists and the frontier.</p>
-<p><strong>What the table tells you</strong> <br> The full pipeline took 33 minutes. The robustness step is the longest because it re-runs the optimizer in every parameter draw, so most of a rebuild is spent on robustness, not on the main results. A reader who changes only the register’s control effects must rerun every step, because each result records the hashes of the register and configuration it was built from.</p>
+<p><strong>What the table tells you</strong> <br> The full pipeline took 687 minutes. The robustness step is the longest because it finds each of 300 parameter draws’ own optimum, so most of a rebuild is spent on robustness, not on the main results. A reader who changes only the register’s control effects must rerun every step, because each result records the hashes of the register and configuration it was built from.</p>
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
@@ -1798,13 +1828,13 @@ Table&nbsp;1: Pipeline steps: measured wall-clock runtime of the production run 
 <tbody class="gt_table_body">
 <tr class="odd">
 <td class="gt_row gt_left" headers="File">data/assumptions_register.csv</td>
-<td class="gt_row gt_right" headers="Size-(KB)">12.5</td>
-<td class="gt_row gt_left" headers="MD5">52e65b95c3a902ac5fbfbd9e938d4d62</td>
+<td class="gt_row gt_right" headers="Size-(KB)">17.4</td>
+<td class="gt_row gt_left" headers="MD5">4c1218b3aea894914d6abc94234ee38b</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="File">config/study.yml</td>
-<td class="gt_row gt_right gt_striped" headers="Size-(KB)">3.2</td>
-<td class="gt_row gt_left gt_striped" headers="MD5">a6490e2499cbeb39889b7664fc12e996</td>
+<td class="gt_row gt_right gt_striped" headers="Size-(KB)">5.5</td>
+<td class="gt_row gt_left gt_striped" headers="MD5">6386d9fbac3584acd1d8be10f8709aa2</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="File">references.bib</td>
@@ -1824,8 +1854,8 @@ Table&nbsp;1: Pipeline steps: measured wall-clock runtime of the production run 
 <h2 class="anchored" data-anchor-id="parameters">Parameters and seeds</h2>
 <p>All model inputs live in <code>data/assumptions_register.csv</code>, each with a range, an evidence grade and its sources (<a href="./model.html#the-assumptions-register">Model</a>). Simulation, optimizer and robustness settings live in <code>config/study.yml</code>, shown below. Randomness is seeded explicitly from <code>study: seed</code> (20261130):</p>
 <ul>
-<li>The base-case common random numbers use the seed itself. Every allocation is scored on the same 400,000 simulated years.</li>
-<li>Optimizer replicate <em>k</em> uses seed + <em>k</em>. Finalist re-scoring uses seed + 1,000 + <em>k</em>. Robustness draws use seed + 500 (main) and seed + 700 (widened ranges), and the V1 re-run in draw <em>i</em> uses that offset + <em>i</em>.</li>
+<li>The base-case common random numbers use the seed itself. Every allocation is scored on the same 1,000,000 simulated years.</li>
+<li>Optimizer replicate k uses seed + k. Finalist re-scoring uses seed + 1,000 + k. Frontier budget i uses seed + 300 + i. Robustness draws use seed + 500 (main) and seed + 700 (widened ranges), and the per-draw optimizer in draw i uses that offset + i. Within one set of simulated years, scenario s uses streams seed + s (counts) and seed + 100 + s (severities), and the common shock uses seed + 200 and seed + 201.</li>
 <li>Each run seeds itself with <code>withr::with_seed()</code>, so results do not depend on the number of cores or the order in which parallel workers finish.</li>
 </ul>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
@@ -1862,63 +1892,94 @@ Table&nbsp;1: Pipeline steps: measured wall-clock runtime of the production run 
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">LOG</span><span class="kw">:</span><span class="at">   </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Logging, monitoring and SOC"</span><span class="kw">,</span><span class="at">      </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active </span><span class="kw">}</span></span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">PATCH</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Patch velocity"</span><span class="kw">,</span><span class="at">                   </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active </span><span class="kw">}</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">RES</span><span class="kw">:</span><span class="at">   </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Resilience: backups and IR"</span><span class="kw">,</span><span class="at">       </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active </span><span class="kw">}</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ID</span><span class="kw">:</span><span class="at">    </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Identity and MFA"</span><span class="kw">,</span><span class="at">                 </span><span class="fu">status</span><span class="kw">:</span><span class="at"> candidate </span><span class="kw">}</span><span class="co">  # sensitivity case only</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ID</span><span class="kw">:</span><span class="at">    </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Identity and MFA"</span><span class="kw">,</span><span class="at">                 </span><span class="fu">status</span><span class="kw">:</span><span class="at"> active </span><span class="kw">}</span><span class="co">     # promoted 2 Dec 2026 under the review's rule (F23)</span></span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">TRAIN</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">"Phishing training"</span><span class="kw">,</span><span class="at">                </span><span class="fu">status</span><span class="kw">:</span><span class="at"> excluded </span><span class="kw">}</span><span class="co">   # teaching point only</span></span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">simulation</span><span class="kw">:</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_years</span><span class="kw">:</span><span class="at"> </span><span class="dv">400000</span><span class="co">           # raised from 20,000: se(TVaR) was 6.6% (zero spend) and 3.7% (equal split) of TVaR at lower counts; limit 3%</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_years</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000000</span><span class="co">          # raised from 20,000 to 400,000, then to 1,000,000 after recalibration lowered event counts (se(TVaR) 4.5% at 400,000); limit 3%</span></span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">common_random_numbers</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tail_measure</span><span class="kw">:</span><span class="at"> tvar</span><span class="co">        # board tail measure: mean loss in the worst 5% of years</span></span>
 <span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tail_quantile</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.95</span></span>
 <span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_batches</span><span class="kw">:</span><span class="at"> </span><span class="dv">20</span><span class="co">             # batch means for Monte Carlo standard errors</span></span>
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">max_tail_se_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.03</span><span class="co">   # raise n_years if se(TVaR) exceeds 3% of TVaR</span></span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sev_pool_buffer</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.10</span><span class="co">     # extra severity uniforms beyond zero-spend counts</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="fu">optimization</span><span class="kw">:</span></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_init</span><span class="kw">:</span><span class="at"> </span><span class="dv">24</span><span class="co">                # Latin hypercube initial design (about 4 per lever)</span></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">120</span><span class="co">              # total simulator runs per optimizer run</span></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">surrogate</span><span class="kw">:</span><span class="at"> </span><span class="st">"gp_noisy"</span><span class="co">     # GP, Matern 5/2, nugget estimated; check: random forest</span></span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_single</span><span class="kw">:</span><span class="at"> </span><span class="st">"ei"</span><span class="co">          # comparison: "cb"</span></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_multi</span><span class="kw">:</span><span class="at"> </span><span class="st">"parego"</span><span class="co">       # comparison: "smsego"</span></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cb_lambda</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_batch_size</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000</span></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">10000</span></span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stop_no_improve</span><span class="kw">:</span><span class="at"> </span><span class="dv">20</span><span class="co">       # V1 only</span></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">finalist_top</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">finalist_repeats</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="fu">variants</span><span class="kw">:</span></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v1_single</span><span class="kw">:</span><span class="at">   </span><span class="kw">{</span><span class="at"> </span><span class="fu">objectives</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">tcor</span><span class="kw">],</span><span class="at">       </span><span class="fu">budget</span><span class="kw">:</span><span class="at"> fixed </span><span class="kw">}</span></span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v2_two_obj</span><span class="kw">:</span><span class="at">  </span><span class="kw">{</span><span class="at"> </span><span class="fu">objectives</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ale</span><span class="kw">,</span><span class="at"> tvar</span><span class="kw">],</span><span class="at">  </span><span class="fu">budget</span><span class="kw">:</span><span class="at"> fixed </span><span class="kw">}</span></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v3_frontier</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">objectives</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">spend</span><span class="kw">,</span><span class="at"> tvar</span><span class="kw">],</span><span class="at"> </span><span class="fu">budget</span><span class="kw">:</span><span class="at"> variable</span><span class="kw">,</span><span class="at"> </span><span class="fu">budget_max</span><span class="kw">:</span><span class="at"> </span><span class="dv">5000000</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">frontier_targets</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">1500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">3000000</span><span class="kw">,</span><span class="at"> </span><span class="dv">5000000</span><span class="kw">]</span></span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="co"># Production seeds (reduced from the plan to keep the total near 8,500 runs)</span></span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="fu">production</span><span class="kw">:</span></span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v1</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">ei_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span><span class="kw">,</span><span class="at"> </span><span class="fu">cb_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="kw">,</span><span class="at"> </span><span class="fu">rf_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">multi</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">parego_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="kw">,</span><span class="at"> </span><span class="fu">smsego_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="fu">baselines</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">equal_split</span><span class="kw">,</span><span class="at"> insurer_checklist</span><span class="kw">,</span><span class="at"> random_search</span><span class="kw">,</span><span class="at"> space_filling</span><span class="kw">]</span></span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="fu">baselines_spec</span><span class="kw">:</span></span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">insurer_checklist</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">EDR</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.25</span><span class="kw">,</span><span class="at"> </span><span class="fu">PAM</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.20</span><span class="kw">,</span><span class="at"> </span><span class="fu">RES</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.20</span><span class="kw">,</span><span class="at"> </span><span class="fu">PATCH</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.15</span><span class="kw">,</span><span class="at"> </span><span class="fu">HARD</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.10</span><span class="kw">,</span><span class="at"> </span><span class="fu">LOG</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.10</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="fu">ground_truth</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">levers</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">HARD</span><span class="kw">,</span><span class="at"> EDR</span><span class="kw">,</span><span class="at"> RES</span><span class="kw">],</span><span class="at"> </span><span class="fu">grid_step_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.01</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">40</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_init</span><span class="kw">:</span><span class="at"> </span><span class="dv">8</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="fu">robustness</span><span class="kw">:</span></span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_effect_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">25</span></span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_widen_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_evals_per_draw</span><span class="kw">:</span><span class="at"> </span><span class="dv">60</span></span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">shrink_associational</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.5</span></span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">widen_factor</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.5</span></span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">budgets</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">1500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">3000000</span><span class="kw">,</span><span class="at"> </span><span class="dv">5000000</span><span class="kw">]</span></span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tail_models</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">lognormal</span><span class="kw">,</span><span class="at"> lognormal_gpd</span><span class="kw">]</span></span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">regret_tolerance</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.05</span></span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stable_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.80</span></span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">conditional_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.50</span></span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tornado_top</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tail_xi_rule</span><span class="kw">:</span><span class="at"> max</span><span class="co">         # GPD shape: max(TAIL_XI, local mean-excess slope), capped at 0.95; or register / local</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="fu">appetite</span><span class="kw">:</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">rule</span><span class="kw">:</span><span class="at"> fixed</span><span class="co">               # fixed: ORG_APPETITE_TVAR95; ratio: ratio x zero-spend TVaR95</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ratio</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.65</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="fu">optimization</span><span class="kw">:</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_init</span><span class="kw">:</span><span class="at"> </span><span class="dv">24</span><span class="co">                # Latin hypercube initial design (about 4 per lever)</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">120</span><span class="co">              # total simulator runs per optimizer run</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">surrogate</span><span class="kw">:</span><span class="at"> </span><span class="st">"gp_noisy"</span><span class="co">     # GP, Matern 5/2, nugget estimated; check: random forest</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_single</span><span class="kw">:</span><span class="at"> </span><span class="st">"ei"</span><span class="co">          # comparison: "cb"</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_multi</span><span class="kw">:</span><span class="at"> </span><span class="st">"parego"</span><span class="co">       # comparison: "smsego"</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cb_lambda</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_batch_size</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acq_n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">10000</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stop_no_improve</span><span class="kw">:</span><span class="at"> </span><span class="dv">20</span><span class="co">       # V1 only</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v1_objective</span><span class="kw">:</span><span class="at"> tvar</span><span class="co">        # tvar (board measure), tcor, or ale_st_tvar (ALE with a penalty above the appetite)</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">gp_nugget</span><span class="kw">:</span><span class="at"> fixed</span><span class="co">          # fixed: 1e-8 x variance (CRN objective is deterministic); or estimate</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cap_penalty</span><span class="kw">:</span><span class="at"> </span><span class="dv">50</span><span class="co">           # $M added per unit of budget share above the cap (simplex search space)</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">epsilon</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.01</span><span class="co">             # near-optimal region: within 1% of the best primary objective</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">greedy_step</span><span class="kw">:</span><span class="at"> </span><span class="dv">100000</span><span class="co">       # greedy allocation step on simulated TVaR (USD)</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">greedy_step_analytic</span><span class="kw">:</span><span class="at"> </span><span class="dv">10000</span><span class="co">  # greedy step on analytic ALE (USD)</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">polish_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">30</span><span class="co">          # warm-started BO runs after greedy</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">knee_rate</span><span class="kw">:</span><span class="at"> </span><span class="fl">2.0</span><span class="co">            # knee: first budget where TVaR95 falls by less than this per extra dollar</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">knee_rates</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="fl">1.0</span><span class="kw">,</span><span class="at"> </span><span class="fl">2.0</span><span class="kw">,</span><span class="at"> </span><span class="fl">4.0</span><span class="kw">]</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">finalist_top</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">finalist_repeats</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="fu">variants</span><span class="kw">:</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v1_single</span><span class="kw">:</span><span class="at">   </span><span class="kw">{</span><span class="at"> </span><span class="fu">objectives</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">tcor</span><span class="kw">],</span><span class="at">       </span><span class="fu">budget</span><span class="kw">:</span><span class="at"> fixed </span><span class="kw">}</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v2_two_obj</span><span class="kw">:</span><span class="at">  </span><span class="kw">{</span><span class="at"> </span><span class="fu">objectives</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ale</span><span class="kw">,</span><span class="at"> tvar</span><span class="kw">],</span><span class="at">  </span><span class="fu">budget</span><span class="kw">:</span><span class="at"> fixed </span><span class="kw">}</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v3_frontier</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">objectives</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">spend</span><span class="kw">,</span><span class="at"> tvar</span><span class="kw">],</span><span class="at"> </span><span class="fu">budget</span><span class="kw">:</span><span class="at"> variable</span><span class="kw">,</span><span class="at"> </span><span class="fu">budget_max</span><span class="kw">:</span><span class="at"> </span><span class="dv">5000000</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">frontier_targets</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">1500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">3000000</span><span class="kw">,</span><span class="at"> </span><span class="dv">5000000</span><span class="kw">]</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v3_budgets</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">0</span><span class="kw">,</span><span class="at"> </span><span class="dv">250000</span><span class="kw">,</span><span class="at"> </span><span class="dv">500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">750000</span><span class="kw">,</span><span class="at"> </span><span class="dv">1000000</span><span class="kw">,</span><span class="at"> </span><span class="dv">1250000</span><span class="kw">,</span><span class="at"> </span><span class="dv">1500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">1750000</span><span class="kw">,</span><span class="at"> </span><span class="dv">2000000</span><span class="kw">,</span><span class="at"> </span><span class="dv">2250000</span><span class="kw">,</span><span class="at"> </span><span class="dv">2500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">2750000</span><span class="kw">,</span><span class="at"> </span><span class="dv">3000000</span><span class="kw">,</span><span class="at"> </span><span class="dv">3250000</span><span class="kw">,</span><span class="at"> </span><span class="dv">3500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">3750000</span><span class="kw">,</span><span class="at"> </span><span class="dv">4000000</span><span class="kw">,</span><span class="at"> </span><span class="dv">4250000</span><span class="kw">,</span><span class="at"> </span><span class="dv">4500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">4750000</span><span class="kw">,</span><span class="at"> </span><span class="dv">5000000</span><span class="kw">]</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="co"># Production seeds (reduced from the plan to keep the total near 8,500 runs)</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="fu">production</span><span class="kw">:</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v1</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">ei_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span><span class="kw">,</span><span class="at"> </span><span class="fu">cb_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="kw">,</span><span class="at"> </span><span class="fu">rf_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">multi</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">parego_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span><span class="kw">,</span><span class="at"> </span><span class="fu">smsego_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="fu">baselines</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">equal_split</span><span class="kw">,</span><span class="at"> random_search</span><span class="kw">,</span><span class="at"> space_filling</span><span class="kw">,</span><span class="at"> greedy</span><span class="kw">,</span><span class="at"> exact_ale</span><span class="kw">]</span><span class="co">   # insurer checklist dropped (undocumented weights)</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="fu">baselines_spec</span><span class="kw">:</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">exact_starts</span><span class="kw">:</span><span class="at"> </span><span class="dv">20</span></span>
 <span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="fu">quick</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">n_years</span><span class="kw">:</span><span class="at"> </span><span class="dv">2000</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_init</span><span class="kw">:</span><span class="at"> </span><span class="dv">8</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">20</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_effect_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_widen_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span><span class="kw">,</span><span class="at"> </span><span class="fu">gt_n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">12</span><span class="at"> </span><span class="kw">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="fu">ground_truth</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">levers</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">HARD</span><span class="kw">,</span><span class="at"> EDR</span><span class="kw">,</span><span class="at"> RES</span><span class="kw">],</span><span class="at"> </span><span class="fu">grid_step_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.01</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">40</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_init</span><span class="kw">:</span><span class="at"> </span><span class="dv">8</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="fu">ground_truth6</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">grid_step_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.0666666667</span><span class="at"> </span><span class="kw">}</span><span class="co">   # $200K steps at $3M; a 5% grid has 144,186 points with seven levers</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="fu">hypervolume</span><span class="kw">:</span><span class="co">               # fixed normalization shared by all methods ($M)</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v2</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">ideal</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">ale</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.10</span><span class="kw">,</span><span class="at"> </span><span class="fu">tvar</span><span class="kw">:</span><span class="at"> </span><span class="fl">2.0</span><span class="at"> </span><span class="kw">},</span><span class="at"> </span><span class="fu">nadir</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">ale</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.40</span><span class="kw">,</span><span class="at"> </span><span class="fu">tvar</span><span class="kw">:</span><span class="at"> </span><span class="fl">9.0</span><span class="at"> </span><span class="kw">}</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">v3</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">ideal</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">spend</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.0</span><span class="kw">,</span><span class="at"> </span><span class="fu">tvar</span><span class="kw">:</span><span class="at"> </span><span class="fl">2.0</span><span class="at"> </span><span class="kw">},</span><span class="at"> </span><span class="fu">nadir</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">spend</span><span class="kw">:</span><span class="at"> </span><span class="fl">5.0</span><span class="kw">,</span><span class="at"> </span><span class="fu">tvar</span><span class="kw">:</span><span class="at"> </span><span class="fl">9.0</span><span class="at"> </span><span class="kw">}</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="fu">identity</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span><span class="kw">,</span><span class="at"> </span><span class="fu">promote_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.05</span><span class="kw">,</span><span class="at"> </span><span class="fu">promote_tvar</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.02</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="fu">identity_whatif</span><span class="kw">:</span><span class="co">           # what-if cases for the MFA question; hypothetical values, not register inputs</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">shares</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">0</span><span class="kw">,</span><span class="at"> </span><span class="fl">0.05</span><span class="kw">,</span><span class="at"> </span><span class="fl">0.10</span><span class="kw">,</span><span class="at"> </span><span class="fl">0.15</span><span class="kw">,</span><span class="at"> </span><span class="fl">0.20</span><span class="kw">,</span><span class="at"> </span><span class="fl">0.25</span><span class="kw">,</span><span class="at"> </span><span class="fl">0.30</span><span class="kw">]</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">baseline_none</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span><span class="co">          # no MFA in place today (register base 0.5)</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">db_effect</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.30</span><span class="co">           # hypothetical: MFA cuts data-breach frequency by up to 30% (credential-based breaches)</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="fu">transfer</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">premiums</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">0</span><span class="kw">,</span><span class="at"> </span><span class="dv">500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">1000000</span><span class="kw">,</span><span class="at"> </span><span class="dv">1500000</span><span class="kw">]</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a><span class="fu">robustness</span><span class="kw">:</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_effect_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">200</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_widen_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">100</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stable_lower</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.70</span><span class="co">        # stable also needs the Wilson lower bound at or above this</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">dep_stress</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.3</span><span class="co">           # common-shock stress case for DEP_RAN_DB</span></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">decision_top</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span><span class="co">          # inputs re-optimized in the decision-sensitivity table</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_evals_per_draw</span><span class="kw">:</span><span class="at"> </span><span class="dv">60</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">shrink_associational</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.5</span></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">widen_factor</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.5</span></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">budgets</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">1500000</span><span class="kw">,</span><span class="at"> </span><span class="dv">3000000</span><span class="kw">,</span><span class="at"> </span><span class="dv">5000000</span><span class="kw">]</span></span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tail_models</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">lognormal</span><span class="kw">,</span><span class="at"> lognormal_gpd</span><span class="kw">]</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">regret_tolerance</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.05</span></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stable_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.80</span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">conditional_share</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.50</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tornado_top</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a><span class="fu">quick</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">n_years</span><span class="kw">:</span><span class="at"> </span><span class="dv">5000</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_init</span><span class="kw">:</span><span class="at"> </span><span class="dv">8</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">20</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_effect_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">4</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_widen_draws</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_seeds</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span><span class="kw">,</span><span class="at"> </span><span class="fu">gt_n_evals</span><span class="kw">:</span><span class="at"> </span><span class="dv">12</span><span class="kw">,</span><span class="at"> </span><span class="fu">grid6_step</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.2</span><span class="kw">,</span><span class="at"> </span><span class="fu">decision_top</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="at"> </span><span class="kw">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -2400,8 +2461,8 @@ Table&nbsp;2: Test files and what they cover.
 <tbody class="gt_table_body">
 <tr class="odd">
 <td class="gt_row gt_left" headers="File">test-assumptions.R</td>
-<td class="gt_row gt_right" headers="Tests">3</td>
-<td class="gt_row gt_left" headers="Covers">Register loads and validates; unknown IDs rejected; draws stay within ranges</td>
+<td class="gt_row gt_right" headers="Tests">5</td>
+<td class="gt_row gt_left" headers="Covers">Register loads and validates; under-reporting rule for insurance-based rates; appetite rule; draws stay within ranges</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="File">test-cache.R</td>
@@ -2410,38 +2471,38 @@ Table&nbsp;2: Test files and what they cover.
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="File">test-loss-model.R</td>
-<td class="gt_row gt_right" headers="Tests">5</td>
-<td class="gt_row gt_left" headers="Covers">Severity continuity at the splice, monotonicity and cap; lognormal option; count monotonicity under common random numbers; ransomware frequency adjustment; agreement with a direct simulation</td>
+<td class="gt_row gt_right" headers="Tests">7</td>
+<td class="gt_row gt_left" headers="Covers">Splice continuity, mean-excess matching and dominance over the lognormal; count monotonicity under common random numbers; under-reporting factors; independent scenario streams; common shock; analytic expected loss</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="File">test-response.R</td>
 <td class="gt_row gt_right gt_striped" headers="Tests">4</td>
-<td class="gt_row gt_left gt_striped" headers="Covers">Response-curve properties; overlaps only when both levers are present; effect map; multipliers bounded and never rising with spend</td>
+<td class="gt_row gt_left gt_striped" headers="Covers">Response-curve properties; symmetric pair overlaps; effect map; multipliers bounded and never rising with spend</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="File">test-simulator.R</td>
 <td class="gt_row gt_right" headers="Tests">5</td>
-<td class="gt_row gt_left" headers="Covers">Zero spend matches the baseline; each scenario affected only by its own levers; candidate levers inert; output structure; runtime</td>
+<td class="gt_row gt_left" headers="Covers">Zero spend matches the baseline; each scenario affected only by its own levers; excluded levers inert; output structure; runtime</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="File">test-search-space.R</td>
 <td class="gt_row gt_right gt_striped" headers="Tests">4</td>
-<td class="gt_row gt_left gt_striped" headers="Covers">Repair sums to the budget, respects the cap and is deterministic; variable-budget scaling; Pareto front</td>
+<td class="gt_row gt_left gt_striped" headers="Covers">Stick-breaking map and its inverse; cap feasibility; weight repair; Pareto front; knee rule; grid sizes</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="File">test-optimize.R</td>
 <td class="gt_row gt_right" headers="Tests">1</td>
-<td class="gt_row gt_left" headers="Covers">Quick V1 and V2 runs return the documented structure</td>
+<td class="gt_row gt_left" headers="Covers">Quick V1, V2, greedy and exact runs return the documented structure; warm starts never do worse than their start</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left gt_striped" headers="File">test-robustness.R</td>
-<td class="gt_row gt_right gt_striped" headers="Tests">5</td>
-<td class="gt_row gt_left gt_striped" headers="Covers">Draws, shrink and widen change only their target rows; verdict thresholds; regret</td>
+<td class="gt_row gt_right gt_striped" headers="Tests">6</td>
+<td class="gt_row gt_left gt_striped" headers="Covers">Draws, shrink and widen change only their target rows; Wilson interval and verdict rules; regret never negative; risk pricing and insurance helpers</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="File">test-figures.R</td>
-<td class="gt_row gt_right" headers="Tests">1</td>
-<td class="gt_row gt_left" headers="Covers">Every figure and table function runs on quick-run results</td>
+<td class="gt_row gt_right" headers="Tests">2</td>
+<td class="gt_row gt_left" headers="Covers">Every figure and table function runs on quick-run results; no V1 or stress point dominates the frontier</td>
 </tr>
 </tbody>
 </table>
@@ -2452,14 +2513,14 @@ Table&nbsp;2: Test files and what they cover.
 </figure>
 </div>
 </div>
-<p><strong>How to read the table</strong> <br> Each row is one test file. <em>Tests</em> counts the test blocks it contains, and <em>Covers</em> lists what they check. Every block contains one or more expectations. The suite runs in a few minutes, mostly because the runtime test simulates 400,000 years and the optimizer test fits small Gaussian processes. The figure tests need the quick cache from <code>Rscript scripts/run_all.R --quick</code>.</p>
+<p><strong>How to read the table</strong> <br> Each row is one test file. <em>Tests</em> counts the test blocks it contains, and <em>Covers</em> lists what they check. Every block contains one or more expectations. The suite runs in a few minutes, mostly because the runtime test simulates 1,000,000 years and the optimizer test fits small Gaussian processes. The figure tests need the quick cache from <code>Rscript scripts/run_all.R --quick</code>.</p>
 <p><strong>What the table tells you</strong> <br> The tests encode the plan’s specification: if a formula, the effect map or the common-random-number design changes, a test fails before any result is published. They check the code, not the inputs. A wrong register value passes every test, which is why the register is published in full with its evidence grades on the <a href="./model.html#the-assumptions-register">Model</a> page.</p>
 </section>
 <section id="caching" class="level2">
 <h2 class="anchored" data-anchor-id="caching">Caching</h2>
 <ul>
-<li><strong>Result cache (<code>cache/*.rds</code>).</strong> <code>scripts/run_all.R</code> writes one file per pipeline step, with the MD5 hashes of the register and configuration, the build time, the runtime and key package versions. A step is skipped when its file exists and the hashes match. Once a step is rebuilt, every later step is rebuilt too. Force a full rebuild with <code>--force</code>. The cache is not in git: it is regenerated by the pipeline.</li>
-<li><strong>Quick cache (<code>cache/quick/</code>).</strong> Written by <code>--quick</code> with small settings, for checking code and layout only. Its numbers are not results.</li>
+<li><strong>Result cache (<code>cache/*.rds</code>).</strong> <code>scripts/run_all.R</code> writes one file per pipeline step, with the MD5 hashes of the register and configuration, the build time, the runtime and key package versions. A step is skipped when its file exists and the hashes match. Once a step is rebuilt, every later step is rebuilt too. Force a full rebuild with <code>--force</code>. The production cache (about 2 MB) is committed, so the site renders from a fresh clone without rerunning the pipeline; <code>run_all.R --force</code> regenerates it. <code>scripts/patch_robustness.R</code> re-scores a changed recommendation in the stored robustness draws without rerunning them.</li>
+<li><strong>Quick cache (<code>cache/quick/</code>).</strong> Written by <code>--quick</code> with small settings, for checking code and layout only. Its numbers are not results, and it is not in git.</li>
 <li><strong>Quarto freeze (<code>_freeze/</code>).</strong> <code>_quarto.yml</code> sets <code>freeze: auto</code>, so a full <code>quarto render</code> re-executes a page only when that page’s <code>.qmd</code> file changes. Changes to <code>R/</code> scripts or to the cache do not count. After rerunning the pipeline or editing code, run <code>rm -rf _freeze &amp;&amp; quarto render</code>.</li>
 </ul>
 </section>
@@ -2471,17 +2532,24 @@ Table&nbsp;2: Test files and what they cover.
 <li>Bit-for-bit equality is expected only on the same platform and package versions. Floating-point and BLAS differences across machines can change low-order digits. Through the Gaussian process fit, that can steer the optimizer to slightly different allocations with near-identical scores.</li>
 <li>The pipeline runs on a socket cluster of up to eight workers. Each run seeds itself, so the worker count does not change results, but runtimes scale with the cores available.</li>
 <li>Quarto versions affect rendering, not the numbers.</li>
+<li><strong>A full rebuild is slow.</strong> The clean <code>Rscript scripts/run_all.R --force</code> behind these results took about 11.5 hours on the 12-core machine that built this site, and the quick check between 2 and 20 minutes. Most of the time goes to the robustness step: 300 parameter draws, each with its own optimum on 1,000,000 simulated years. Timed in the foreground, one draw takes about 5 seconds of work; in the background run, wall time ran far ahead of CPU time, which suggests operating-system throttling of background processes or memory contention among workers (not confirmed). The practical consequence is that any change to the register means an overnight rebuild; the cached results come from one end-to-end run of the final code. To shorten a rebuild, reduce <code>robustness: n_effect_draws</code> and <code>n_widen_draws</code> or <code>simulation: n_years</code> in <code>config/study.yml</code>, at the cost of wider intervals and more Monte Carlo error.</li>
 </ul>
 </section>
 <section id="sec-limitations" class="level3">
 <h3 class="anchored" data-anchor-id="sec-limitations">Model limitations</h3>
 <ol type="1">
-<li><strong>Synthetic firm and inputs.</strong> The firm, its baseline maturity and the control costs are design choices. Results show how the method behaves, not what any real firm should spend.</li>
-<li><strong>Control effects are weakly evidenced.</strong> Most control-effect rows are graded weak, expert or gap. The allocation depends on them directly; the robustness tests show how much, but cannot replace measurement.</li>
-<li><strong>Independent scenarios.</strong> Scenarios are simulated independently within a year. A common driver, such as one intrusion causing both a breach and ransomware, would fatten the tail and raise the value of controls that act on several scenarios.</li>
-<li><strong>Static, one-year view.</strong> Spend buys an immediate, constant effect. Deployment lags, decay and attacker adaptation are not modeled.</li>
-<li><strong>Tail model.</strong> The spliced tail is lighter than a plain lognormal at these inputs (<a href="./model.html#simulator-checks">Model</a>). Worst-year results depend on the tail shape, which is weakly evidenced.</li>
-<li><strong>Reduced production settings.</strong> To keep the runtime manageable, the study used fewer optimizer seeds and robustness draws than the original plan (5 instead of 10 EI seeds; 25 instead of 30 draws). The robustness verdict carries a standard error of several percentage points.</li>
+<li><p><strong>Synthetic firm and inputs.</strong> The firm, its baseline maturity and the control costs are design choices. Results show how the method behaves, not what any real firm should spend.</p></li>
+<li><p><strong>Control effects are weakly evidenced.</strong> Most control-effect rows are graded weak, expert or gap. The allocation depends on them directly; the robustness tests show how much, but cannot replace measurement.</p></li>
+<li><p><strong>Mostly independent scenarios.</strong> Scenarios are independent in the base case. A common-shock stress test links ransomware and breaches; other common drivers are not modeled.</p></li>
+<li><p><strong>Static, one-year view.</strong> Spend buys an immediate, constant effect. Deployment lags, decay and attacker adaptation are not modeled.</p></li>
+<li><p><strong>Tail model.</strong> The tail is matched to the lognormal body’s mean excess and never sits below it, but its shape is weakly evidenced. Worst-year results depend on it.</p></li>
+<li><p><strong>Approximate per-draw optima.</strong> Each robustness draw’s TVaR95 optimum comes from greedy allocation plus a short search, not an exhaustive one, and greedy steps are $100K. Shares of draws within tolerance carry Wilson 95% intervals.</p></li>
+<li><p><strong>Deterministic, instant controls.</strong> Response curves are certain given spend, apart from the robustness draws. Controls take effect at once, with no implementation lag and no split between one-off and recurring cost.</p></li>
+<li><p><strong>One-year horizon.</strong> The model looks at a single year; multi-year effects, decay and renewal are not modeled.</p></li>
+<li><p><strong>No adaptive attacker.</strong> Attackers do not shift to weaker scenarios when controls improve, which would reduce the value of concentrated spending.</p></li>
+<li><p><strong>Expert-graded ransomware severity sets the level.</strong> The median and spread of ransomware losses are expert inputs, and they drive the TVaR95 level more than any control (see the tornado chart on the Robustness page).</p></li>
+<li><p><strong>Identity and MFA is modeled narrowly.</strong> The register assumes half of MFA’s possible effect is already in place, and it gives MFA no effect on data breaches or on loss size. Under alternative assumptions, the best identity share cuts TVaR95 by up to 12.1% rather than about 1% (<a href="./robustness.html#is-mfa-undervalued">Robustness</a>). The firm’s actual MFA coverage is the input to confirm first.</p></li>
+<li><p><strong>Search reliability falls with dimensions.</strong> Before identity was promoted, a seven-lever identity search found a smaller gain than a simple share scan, and the six-lever Bayesian optimization runs stopped short of greedy allocation and the full grid. Results quoted here therefore rest on pooled finalists, the grid and the exact optimizer, not on one search.</p></li>
 </ol>
 <table class="caption-top table">
 <colgroup>
@@ -2497,15 +2565,23 @@ Table&nbsp;2: Test files and what they cover.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Measured control effects much smaller than the register’s</td>
-<td style="text-align: left;">Higher worst-year loss at every budget; the frontier shifts up and the appetite costs more to reach</td>
+<td style="text-align: left;">Higher worst-year loss at every budget; the frontier shifts up, and the case for control spend weakens further</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Correlated scenarios</td>
+<td style="text-align: left;">Correlated scenarios beyond the ransomware-breach link</td>
 <td style="text-align: left;">Fatter tail; more value from levers acting on several scenarios (logging, resilience)</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">Insurance quotes far above the assumed loading</td>
+<td style="text-align: left;">Controls become relatively more attractive than risk transfer</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">A ransomware loss median nearer the high end of its range</td>
 <td style="text-align: left;">The largest single swing in worst-year loss (tornado chart)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">No MFA in place today, or MFA that also prevents data breaches</td>
+<td style="text-align: left;">Identity and MFA earns a meaningful share of the budget and worst-year loss falls further</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">A lower appetite</td>
@@ -2526,7 +2602,7 @@ Table&nbsp;2: Test files and what they cover.
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Scenario frequencies (insurance-based, scaled by size)</td>
+<td style="text-align: left;">Scenario frequencies (insurance-based; scaled for firm size when the register was compiled, with no size parameter in the code)</td>
 <td style="text-align: left;">The firm’s incident history and its insurer’s loss data</td>
 </tr>
 <tr class="even">
@@ -2578,10 +2654,14 @@ Table&nbsp;2: Test files and what they cover.
 <td style="text-align: left;"><a href="https://cran.r-project.org/package=emoa">GPL-2</a></td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">nloptr</td>
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=nloptr">LGPL-3 or later</a></td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">data.table</td>
 <td style="text-align: left;"><a href="https://cran.r-project.org/package=data.table">MPL-2.0</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ggplot2, gt, withr, testthat</td>
 <td style="text-align: left;"><a href="https://cran.r-project.org/package=ggplot2">MIT</a></td>
 </tr>
@@ -2590,7 +2670,7 @@ Table&nbsp;2: Test files and what they cover.
 </section>
 <section id="session-info" class="level2">
 <h2 class="anchored" data-anchor-id="session-info">Session information</h2>
-<p>The site was built with R and Quarto. The analysis loads <code>ggplot2</code>, <code>mlr3</code>, <code>mlr3mbo</code>, <code>bbotk</code>, <code>paradox</code> and <code>mlr3learners</code>, and also calls <code>DiceKriging</code>, <code>ranger</code>, <code>lhs</code>, <code>emoa</code>, <code>data.table</code>, <code>gt</code>, <code>digest</code>, <code>withr</code>, <code>lgr</code>, <code>yaml</code>, <code>knitr</code>, <code>dplyr</code>, <code>tibble</code>, <code>purrr</code> and <code>sessioninfo</code>. Package versions are pinned in <code>renv.lock</code>; run <code>renv::restore()</code> to install them.</p>
+<p>The site was built with R and Quarto. The analysis loads <code>ggplot2</code>, <code>mlr3</code>, <code>mlr3mbo</code>, <code>bbotk</code>, <code>paradox</code> and <code>mlr3learners</code>, and also calls <code>DiceKriging</code>, <code>ranger</code>, <code>lhs</code>, <code>emoa</code>, <code>nloptr</code>, <code>data.table</code>, <code>gt</code>, <code>digest</code>, <code>withr</code>, <code>lgr</code>, <code>yaml</code>, <code>knitr</code>, <code>dplyr</code>, <code>tibble</code>, <code>purrr</code> and <code>sessioninfo</code>. Package versions are pinned in <code>renv.lock</code>; run <code>renv::restore()</code> to install them.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2615,7 +2695,7 @@ Table&nbsp;2: Test files and what they cover.
 #&gt;  collate  C.UTF-8
 #&gt;  ctype    C.UTF-8
 #&gt;  tz       America/New_York
-#&gt;  date     2026-11-30
+#&gt;  date     2026-12-03
 #&gt;  pandoc   3.6.3 @ /Applications/quarto/bin/tools/ (via rmarkdown)
 #&gt;  quarto   1.8.26 @ /usr/local/bin/quarto
 #&gt; 
@@ -2661,6 +2741,7 @@ Table&nbsp;2: Test files and what they cover.
 #&gt;  P mlr3misc         0.24.0   2026-11-21 [?] CRAN (R 4.5.2)
 #&gt;  P mlr3tuning     * 1.7.0    2026-09-02 [?] CRAN (R 4.5.2)
 #&gt;  P moocore          0.3.2    2026-07-12 [?] CRAN (R 4.5.2)
+#&gt;  P nloptr           2.2.1    2025-03-17 [?] CRAN (R 4.5.0)
 #&gt;  P palmerpenguins   0.1.1    2022-08-15 [?] CRAN (R 4.5.0)
 #&gt;  P paradox        * 1.0.1    2024-07-09 [?] CRAN (R 4.5.0)
 #&gt;  P parallelly       1.45.1   2025-07-24 [?] CRAN (R 4.5.0)
@@ -3194,11 +3275,11 @@ Table&nbsp;2: Test files and what they cover.
 <span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/seeking-eureka/bayesian-optimization-cyber-budget</span>
 <span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> bayesian-optimization-cyber-budget</span>
 <span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'renv::restore()'</span>   <span class="co"># once: install the package versions pinned in renv.lock</span></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run_all.R      <span class="co"># simulations and optimization runs, written to cache/</span></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> _freeze <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> _freeze <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render <span class="co"># renders from the committed results in cache/</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run_all.R <span class="at">--force</span>   <span class="co"># optional: recompute every result (about 11.5 hours)</span></span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>The rendered site is written to <span class="in">`docs/`</span>. <span class="in">`scripts/run_all.R`</span> runs every pipeline step in order (see <span class="co">[</span><span class="ot">Pipeline</span><span class="co">](#pipeline)</span>). <span class="in">`Rscript scripts/run_all.R --quick`</span> runs a small version of every step in about a minute and writes to <span class="in">`cache/quick/`</span>; render against it with <span class="in">`SF_CACHE_DIR=cache/quick quarto render`</span>.</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>The rendered site is written to <span class="in">`docs/`</span>. <span class="in">`scripts/run_all.R`</span> runs every pipeline step in order (see <span class="co">[</span><span class="ot">Pipeline</span><span class="co">](#pipeline)</span>). <span class="in">`Rscript scripts/run_all.R --quick`</span> runs a small version of every step in a few minutes and writes to <span class="in">`cache/quick/`</span>; render against it with <span class="in">`SF_CACHE_DIR=cache/quick quarto render`</span>.</span>
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="fu">## Environment {#environment}</span></span>
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
@@ -3220,174 +3301,187 @@ Table&nbsp;2: Test files and what they cover.
 <span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----------------|:-----------------------------------|:-----------------------|</span></span>
 <span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/_setup.R`</span> <span class="pp">|</span> Loads packages, sources <span class="in">`R/01`</span> to <span class="in">`R/11`</span>, reads the configuration and register, validates the register <span class="pp">|</span> <span class="in">`cfg`</span>, <span class="in">`reg`</span> <span class="pp">|</span></span>
 <span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/01_assumptions.R`</span> <span class="pp">|</span> Register reader, validator, parameter draws, lever lists <span class="pp">|</span> <span class="in">`param()`</span>, <span class="in">`draw_parameters()`</span>, <span class="in">`active_levers()`</span> <span class="pp">|</span></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/02_loss_model.R`</span> <span class="pp">|</span> Spliced severity, common random numbers, event counts, scenario losses <span class="pp">|</span> <span class="in">`make_crn()`</span>, <span class="in">`simulate_scenario()`</span> <span class="pp">|</span></span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/03_response_curves.R`</span> <span class="pp">|</span> Response curves, effect map, overlaps, allocation-to-multiplier conversion <span class="pp">|</span> <span class="in">`allocation_to_multipliers()`</span> <span class="pp">|</span></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/04_simulator.R`</span> <span class="pp">|</span> One evaluation of an allocation; verification checks <span class="pp">|</span> <span class="in">`simulate_allocation()`</span>, <span class="in">`verify_simulator()`</span> <span class="pp">|</span></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/05_optimize.R`</span> <span class="pp">|</span> Search spaces, objectives, V1/V2/V3 Bayesian optimization, finalists, frontier <span class="pp">|</span> <span class="in">`run_bo_single()`</span>, <span class="in">`run_bo_multi()`</span> <span class="pp">|</span></span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/06_baselines.R`</span> <span class="pp">|</span> Comparison methods, ground-truth grid, regret and hypervolume <span class="pp">|</span> <span class="in">`baseline_*()`</span>, <span class="in">`ground_truth_frontier()`</span> <span class="pp">|</span></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/07_robustness.R`</span> <span class="pp">|</span> Parameter draws, stress tests, tornado, identity case <span class="pp">|</span> <span class="in">`frontier_under_draws()`</span>, <span class="in">`tornado_swings()`</span> <span class="pp">|</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/02_loss_model.R`</span> <span class="pp">|</span> Spliced severity with mean-excess matching, common random numbers, event counts, scenario losses, common shock <span class="pp">|</span> <span class="in">`make_crn()`</span>, <span class="in">`simulate_scenario()`</span> <span class="pp">|</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/03_response_curves.R`</span> <span class="pp">|</span> Response curves, effect map, symmetric overlaps, allocation-to-multiplier conversion <span class="pp">|</span> <span class="in">`allocation_to_multipliers()`</span> <span class="pp">|</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/04_simulator.R`</span> <span class="pp">|</span> One evaluation of an allocation; verification checks; analytic expected loss <span class="pp">|</span> <span class="in">`simulate_allocation()`</span>, <span class="in">`ale_analytic()`</span> <span class="pp">|</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/05_optimize.R`</span> <span class="pp">|</span> Stick-breaking search space, objectives, V1/V2/V3 searches, finalists, fixed-budget frontier, knee, near-optimal region <span class="pp">|</span> <span class="in">`run_bo_single()`</span>, <span class="in">`build_frontier()`</span> <span class="pp">|</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/06_baselines.R`</span> <span class="pp">|</span> Comparison methods, greedy and exact benchmarks, three-lever and full grids, regret, hypervolume <span class="pp">|</span> <span class="in">`baseline_*()`</span>, <span class="in">`ground_truth_grid6()`</span> <span class="pp">|</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/07_robustness.R`</span> <span class="pp">|</span> Parameter draws with per-draw optima, regret with Wilson intervals, verdict rule, level and decision sensitivity, value of information, identity case <span class="pp">|</span> <span class="in">`robustness_draws()`</span>, <span class="in">`robustness_verdict()`</span> <span class="pp">|</span></span>
 <span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/08_figures.R`</span>, <span class="in">`R/11_report.R`</span> <span class="pp">|</span> Figures, tables and summaries for the pages <span class="pp">|</span> Plots and tables <span class="pp">|</span></span>
 <span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/09_cache.R`</span>, <span class="in">`R/10_parallel.R`</span> <span class="pp">|</span> Result cache with input hashes; socket-cluster parallel map <span class="pp">|</span> <span class="in">`save_result()`</span>, <span class="in">`par_map()`</span> <span class="pp">|</span></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scripts/run_all.R`</span> <span class="pp">|</span> Runs every pipeline step in order, skipping fresh cached results <span class="pp">|</span> <span class="in">`cache/*.rds`</span> <span class="pp">|</span></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>Each page sources <span class="in">`R/_setup.R`</span> in a hidden first chunk and reads results with <span class="in">`load_result()`</span>. No page runs the optimizer.</span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-runtimes</span></span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Pipeline steps: measured wall-clock runtime of the production run and when each result was built."</span></span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>steps <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"calibration"</span>, <span class="st">"verification"</span>, <span class="st">"surrogate_demo"</span>, <span class="st">"v1"</span>, <span class="st">"v2"</span>, <span class="st">"v3"</span>, <span class="st">"finalists"</span>,</span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>           <span class="st">"baselines"</span>, <span class="st">"ground_truth"</span>, <span class="st">"efficiency"</span>, <span class="st">"robustness"</span>, <span class="st">"identity"</span>)</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>rt <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(steps, <span class="cf">function</span>(s) {</span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">load_result</span>(s, <span class="at">meta =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>meta</span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">Step =</span> s, <span class="at">Runtime =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(m)) <span class="cn">NA_real_</span> <span class="cf">else</span> m<span class="sc">$</span>runtime_sec <span class="sc">/</span> <span class="dv">60</span>,</span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>             <span class="at">Built =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(m)) <span class="st">"not yet built"</span> <span class="cf">else</span> <span class="fu">format</span>(m<span class="sc">$</span>created, <span class="st">"%Y-%m-%d %H:%M"</span>))</span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="fu">gt_house</span>(rt) <span class="sc">|&gt;</span> gt<span class="sc">::</span><span class="fu">fmt_number</span>(Runtime, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> gt<span class="sc">::</span><span class="fu">sub_missing</span>(<span class="at">missing_text =</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_label</span>(<span class="at">Runtime =</span> <span class="st">"Runtime (minutes)"</span>)</span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>**How to read the table** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>Each row is one step of <span class="in">`scripts/run_all.R`</span>, in the order it runs. *Runtime* is the measured wall-clock time of the production run on `r parallel::detectCores()` cores, with up to eight parallel workers. *Built* is when the cached result was written. Steps run in sequence because later steps read earlier results: the finalists need V1, and the robustness tests need the finalists and the frontier.</span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>**What the table tells you** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>The full pipeline took <span class="in">`r sprintf("%.0f", sum(rt$Runtime, na.rm = TRUE))`</span> minutes. The robustness step is the longest because it re-runs the optimizer in every parameter draw, so most of a rebuild is spent on robustness, not on the main results. A reader who changes only the register's control effects must rerun every step, because each result records the hashes of the register and configuration it was built from.</span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data {#data}</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/12_transfer.R`</span> <span class="pp">|</span> Risk-adjusted cost of risk and the insurance comparison <span class="pp">|</span> <span class="in">`ratcor()`</span>, <span class="in">`transfer_comparison()`</span> <span class="pp">|</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scripts/run_all.R`</span> <span class="pp">|</span> Runs every pipeline step in order, skipping fresh cached results <span class="pp">|</span> <span class="in">`cache/*.rds`</span> <span class="pp">|</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>Each page sources <span class="in">`R/_setup.R`</span> in a hidden first chunk and reads results with <span class="in">`load_result()`</span>. No page runs the optimizer.</span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-runtimes</span></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Pipeline steps: measured wall-clock runtime of the production run and when each result was built."</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>steps <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"calibration"</span>, <span class="st">"verification"</span>, <span class="st">"surrogate_demo"</span>, <span class="st">"v1"</span>, <span class="st">"finalists"</span>, <span class="st">"v2"</span>, <span class="st">"v3"</span>, <span class="st">"baselines"</span>,</span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>           <span class="st">"ground_truth"</span>, <span class="st">"ground_truth6"</span>, <span class="st">"frontier"</span>, <span class="st">"region"</span>, <span class="st">"efficiency"</span>, <span class="st">"robustness"</span>, <span class="st">"sensitivity"</span>,</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>           <span class="st">"identity"</span>, <span class="st">"transfer"</span>)</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>rt <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(steps, <span class="cf">function</span>(s) {</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">load_result</span>(s, <span class="at">meta =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>meta</span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">Step =</span> s, <span class="at">Runtime =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(m)) <span class="cn">NA_real_</span> <span class="cf">else</span> m<span class="sc">$</span>runtime_sec <span class="sc">/</span> <span class="dv">60</span>,</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>             <span class="at">Built =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(m)) <span class="st">"not yet built"</span> <span class="cf">else</span> <span class="fu">format</span>(m<span class="sc">$</span>created, <span class="st">"%Y-%m-%d %H:%M"</span>))</span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="fu">gt_house</span>(rt) <span class="sc">|&gt;</span> gt<span class="sc">::</span><span class="fu">fmt_number</span>(Runtime, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> gt<span class="sc">::</span><span class="fu">sub_missing</span>(<span class="at">missing_text =</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_label</span>(<span class="at">Runtime =</span> <span class="st">"Runtime (minutes)"</span>)</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>**How to read the table** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>Each row is one step of <span class="in">`scripts/run_all.R`</span>, in the order it runs. *Runtime* is the measured wall-clock time of the production run on `r parallel::detectCores()` cores, with up to eight parallel workers. *Built* is when the cached result was written. Steps run in sequence because later steps read earlier results: the finalists need V1, and the robustness tests need the finalists and the frontier.</span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>**What the table tells you** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>The full pipeline took <span class="in">`r sprintf("%.0f", sum(rt$Runtime, na.rm = TRUE))`</span> minutes. The robustness step is the longest because it finds each of <span class="in">`r cfg$robustness$n_effect_draws + cfg$robustness$n_widen_draws`</span> parameter draws' own optimum, so most of a rebuild is spent on robustness, not on the main results. A reader who changes only the register's control effects must rerun every step, because each result records the hashes of the register and configuration it was built from.</span>
 <span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>There are no external data files. The register's values are taken from published studies cited in <span class="in">`references.bib`</span>; the simulated losses are generated by the project's code from those values. The checksums below identify the exact inputs used in this render. A different checksum means a different file.</span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data {#data}</span></span>
 <span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a><span class="in">```{r data-checksums}</span></span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>data_files <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"data/assumptions_register.csv"</span>, <span class="st">"config/study.yml"</span>, <span class="st">"references.bib"</span>)</span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>  <span class="at">File =</span> data_files,</span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Size (KB)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">file.size</span>(data_files) <span class="sc">/</span> <span class="fl">1e3</span>,</span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>  <span class="at">MD5 =</span> <span class="fu">unname</span>(tools<span class="sc">::</span><span class="fu">md5sum</span>(data_files))</span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_house</span>() <span class="sc">|&gt;</span></span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="st">`</span><span class="at">Size (KB)</span><span class="st">`</span>, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_align</span>(<span class="at">align =</span> <span class="st">"left"</span>, <span class="at">columns =</span> <span class="fu">c</span>(File, MD5))</span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>**How to read the table** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
-<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>Each row is one input file. The MD5 column is a checksum: a short fingerprint computed from the file's exact contents, so changing even one character gives a completely different fingerprint. The register holds every model input, the configuration holds the simulation and optimizer settings, and the bibliography holds the sources behind the register's evidence grades.</span>
-<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>**What the table tells you** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
-<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>Anyone rerunning the analysis can compute the same checksums on their copies. If every fingerprint matches, they are working from identical inputs; a mismatch means a file differs, and any difference in results should be traced to that file first. The pipeline makes the same check automatically: each cached result stores hashes of the register and configuration, and a mismatch triggers a rebuild.</span>
-<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a><span class="fu">## Parameters and seeds {#parameters}</span></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>There are no external data files. The register's values are taken from published studies cited in <span class="in">`references.bib`</span>; the simulated losses are generated by the project's code from those values. The checksums below identify the exact inputs used in this render. A different checksum means a different file.</span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a><span class="in">```{r data-checksums}</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>data_files <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"data/assumptions_register.csv"</span>, <span class="st">"config/study.yml"</span>, <span class="st">"references.bib"</span>)</span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>  <span class="at">File =</span> data_files,</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Size (KB)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">file.size</span>(data_files) <span class="sc">/</span> <span class="fl">1e3</span>,</span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>  <span class="at">MD5 =</span> <span class="fu">unname</span>(tools<span class="sc">::</span><span class="fu">md5sum</span>(data_files))</span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_house</span>() <span class="sc">|&gt;</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="st">`</span><span class="at">Size (KB)</span><span class="st">`</span>, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_align</span>(<span class="at">align =</span> <span class="st">"left"</span>, <span class="at">columns =</span> <span class="fu">c</span>(File, MD5))</span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>**How to read the table** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>Each row is one input file. The MD5 column is a checksum: a short fingerprint computed from the file's exact contents, so changing even one character gives a completely different fingerprint. The register holds every model input, the configuration holds the simulation and optimizer settings, and the bibliography holds the sources behind the register's evidence grades.</span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>**What the table tells you** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>Anyone rerunning the analysis can compute the same checksums on their copies. If every fingerprint matches, they are working from identical inputs; a mismatch means a file differs, and any difference in results should be traced to that file first. The pipeline makes the same check automatically: each cached result stores hashes of the register and configuration, and a mismatch triggers a rebuild.</span>
 <span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a>All model inputs live in <span class="in">`data/assumptions_register.csv`</span>, each with a range, an evidence grade and its sources (<span class="co">[</span><span class="ot">Model</span><span class="co">](model.qmd#the-assumptions-register)</span>). Simulation, optimizer and robustness settings live in <span class="in">`config/study.yml`</span>, shown below. Randomness is seeded explicitly from <span class="in">`study: seed`</span> (<span class="in">`r cfg$study$seed`</span>):</span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a><span class="fu">## Parameters and seeds {#parameters}</span></span>
 <span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The base-case common random numbers use the seed itself. Every allocation is scored on the same <span class="in">`r format(cfg$simulation$n_years, big.mark = ",")`</span> simulated years.</span>
-<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Optimizer replicate *k* uses seed + *k*. Finalist re-scoring uses seed + 1,000 + *k*. Robustness draws use seed + 500 (main) and seed + 700 (widened ranges), and the V1 re-run in draw *i* uses that offset + *i*.</span>
-<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Each run seeds itself with <span class="in">`withr::with_seed()`</span>, so results do not depend on the number of cores or the order in which parallel workers finish.</span>
-<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false" collapse="true"}</span>
-<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## config/study.yml</span></span>
-<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{r params-yaml}</span></span>
-<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
-<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"```yaml</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">paste</span>(<span class="fu">readLines</span>(<span class="st">"config/study.yml"</span>), <span class="at">collapse =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">```</span><span class="sc">\n</span><span class="st">"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
-<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tests {#tests}</span></span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a>All model inputs live in <span class="in">`data/assumptions_register.csv`</span>, each with a range, an evidence grade and its sources (<span class="co">[</span><span class="ot">Model</span><span class="co">](model.qmd#the-assumptions-register)</span>). Simulation, optimizer and robustness settings live in <span class="in">`config/study.yml`</span>, shown below. Randomness is seeded explicitly from <span class="in">`study: seed`</span> (<span class="in">`r cfg$study$seed`</span>):</span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The base-case common random numbers use the seed itself. Every allocation is scored on the same <span class="in">`r format(cfg$simulation$n_years, big.mark = ",")`</span> simulated years.</span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Optimizer replicate k uses seed + k. Finalist re-scoring uses seed + 1,000 + k. Frontier budget i uses seed + 300 + i. Robustness draws use seed + 500 (main) and seed + 700 (widened ranges), and the per-draw optimizer in draw i uses that offset + i. Within one set of simulated years, scenario s uses streams seed + s (counts) and seed + 100 + s (severities), and the common shock uses seed + 200 and seed + 201.</span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Each run seeds itself with <span class="in">`withr::with_seed()`</span>, so results do not depend on the number of cores or the order in which parallel workers finish.</span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false" collapse="true"}</span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a><span class="fu">## config/study.yml</span></span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a><span class="in">```{r params-yaml}</span></span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"```yaml</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">paste</span>(<span class="fu">readLines</span>(<span class="st">"config/study.yml"</span>), <span class="at">collapse =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">```</span><span class="sc">\n</span><span class="st">"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>Core functions are covered by <span class="in">`testthat`</span> tests in <span class="in">`tests/testthat/`</span>. Run them with <span class="in">`Rscript tests/testthat.R`</span>.</span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tests {#tests}</span></span>
 <span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-tests</span></span>
-<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Test files and what they cover."</span></span>
-<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>tests <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a>  <span class="at">File =</span> <span class="fu">c</span>(<span class="st">"test-assumptions.R"</span>, <span class="st">"test-cache.R"</span>, <span class="st">"test-loss-model.R"</span>, <span class="st">"test-response.R"</span>, <span class="st">"test-simulator.R"</span>,</span>
-<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a>           <span class="st">"test-search-space.R"</span>, <span class="st">"test-optimize.R"</span>, <span class="st">"test-robustness.R"</span>, <span class="st">"test-figures.R"</span>),</span>
-<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>  <span class="at">Covers =</span> <span class="fu">c</span>(<span class="st">"Register loads and validates; unknown IDs rejected; draws stay within ranges"</span>,</span>
-<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Saving, loading and stale detection"</span>,</span>
-<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Severity continuity at the splice, monotonicity and cap; lognormal option; count monotonicity under common random numbers; ransomware frequency adjustment; agreement with a direct simulation"</span>,</span>
-<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Response-curve properties; overlaps only when both levers are present; effect map; multipliers bounded and never rising with spend"</span>,</span>
-<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Zero spend matches the baseline; each scenario affected only by its own levers; candidate levers inert; output structure; runtime"</span>,</span>
-<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Repair sums to the budget, respects the cap and is deterministic; variable-budget scaling; Pareto front"</span>,</span>
-<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Quick V1 and V2 runs return the documented structure"</span>,</span>
-<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Draws, shrink and widen change only their target rows; verdict thresholds; regret"</span>,</span>
-<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Every figure and table function runs on quick-run results"</span>))</span>
-<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a>tests<span class="sc">$</span>Tests <span class="ot">&lt;-</span> <span class="fu">vapply</span>(tests<span class="sc">$</span>File, <span class="cf">function</span>(f) <span class="fu">sum</span>(<span class="fu">grepl</span>(<span class="st">"^test_that</span><span class="sc">\\</span><span class="st">("</span>, <span class="fu">readLines</span>(<span class="fu">file.path</span>(<span class="st">"tests/testthat"</span>, f)))), <span class="dv">0</span>L)</span>
-<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a><span class="fu">gt_house</span>(tests[, <span class="fu">c</span>(<span class="st">"File"</span>, <span class="st">"Tests"</span>, <span class="st">"Covers"</span>)]) <span class="sc">|&gt;</span> gt<span class="sc">::</span><span class="fu">cols_width</span>(File <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">22</span>), Tests <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">8</span>))</span>
-<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a>**How to read the table** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
-<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a>Each row is one test file. *Tests* counts the test blocks it contains, and *Covers* lists what they check. Every block contains one or more expectations. The suite runs in a few minutes, mostly because the runtime test simulates <span class="in">`r format(cfg$simulation$n_years, big.mark = ",")`</span> years and the optimizer test fits small Gaussian processes. The figure tests need the quick cache from <span class="in">`Rscript scripts/run_all.R --quick`</span>.</span>
-<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a>**What the table tells you** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
-<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a>The tests encode the plan's specification: if a formula, the effect map or the common-random-number design changes, a test fails before any result is published. They check the code, not the inputs. A wrong register value passes every test, which is why the register is published in full with its evidence grades on the <span class="co">[</span><span class="ot">Model</span><span class="co">](model.qmd#the-assumptions-register)</span> page.</span>
-<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caching {#caching}</span></span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>Core functions are covered by <span class="in">`testthat`</span> tests in <span class="in">`tests/testthat/`</span>. Run them with <span class="in">`Rscript tests/testthat.R`</span>.</span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-tests</span></span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Test files and what they cover."</span></span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a>tests <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>  <span class="at">File =</span> <span class="fu">c</span>(<span class="st">"test-assumptions.R"</span>, <span class="st">"test-cache.R"</span>, <span class="st">"test-loss-model.R"</span>, <span class="st">"test-response.R"</span>, <span class="st">"test-simulator.R"</span>,</span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a>           <span class="st">"test-search-space.R"</span>, <span class="st">"test-optimize.R"</span>, <span class="st">"test-robustness.R"</span>, <span class="st">"test-figures.R"</span>),</span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a>  <span class="at">Covers =</span> <span class="fu">c</span>(<span class="st">"Register loads and validates; under-reporting rule for insurance-based rates; appetite rule; draws stay within ranges"</span>,</span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Saving, loading and stale detection"</span>,</span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Splice continuity, mean-excess matching and dominance over the lognormal; count monotonicity under common random numbers; under-reporting factors; independent scenario streams; common shock; analytic expected loss"</span>,</span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Response-curve properties; symmetric pair overlaps; effect map; multipliers bounded and never rising with spend"</span>,</span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Zero spend matches the baseline; each scenario affected only by its own levers; excluded levers inert; output structure; runtime"</span>,</span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Stick-breaking map and its inverse; cap feasibility; weight repair; Pareto front; knee rule; grid sizes"</span>,</span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Quick V1, V2, greedy and exact runs return the documented structure; warm starts never do worse than their start"</span>,</span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Draws, shrink and widen change only their target rows; Wilson interval and verdict rules; regret never negative; risk pricing and insurance helpers"</span>,</span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Every figure and table function runs on quick-run results; no V1 or stress point dominates the frontier"</span>))</span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a>tests<span class="sc">$</span>Tests <span class="ot">&lt;-</span> <span class="fu">vapply</span>(tests<span class="sc">$</span>File, <span class="cf">function</span>(f) <span class="fu">sum</span>(<span class="fu">grepl</span>(<span class="st">"^test_that</span><span class="sc">\\</span><span class="st">("</span>, <span class="fu">readLines</span>(<span class="fu">file.path</span>(<span class="st">"tests/testthat"</span>, f)))), <span class="dv">0</span>L)</span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a><span class="fu">gt_house</span>(tests[, <span class="fu">c</span>(<span class="st">"File"</span>, <span class="st">"Tests"</span>, <span class="st">"Covers"</span>)]) <span class="sc">|&gt;</span> gt<span class="sc">::</span><span class="fu">cols_width</span>(File <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">22</span>), Tests <span class="sc">~</span> gt<span class="sc">::</span><span class="fu">pct</span>(<span class="dv">8</span>))</span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a>**How to read the table** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a>Each row is one test file. *Tests* counts the test blocks it contains, and *Covers* lists what they check. Every block contains one or more expectations. The suite runs in a few minutes, mostly because the runtime test simulates <span class="in">`r format(cfg$simulation$n_years, big.mark = ",")`</span> years and the optimizer test fits small Gaussian processes. The figure tests need the quick cache from <span class="in">`Rscript scripts/run_all.R --quick`</span>.</span>
+<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a>**What the table tells you** <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
+<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a>The tests encode the plan's specification: if a formula, the effect map or the common-random-number design changes, a test fails before any result is published. They check the code, not the inputs. A wrong register value passes every test, which is why the register is published in full with its evidence grades on the <span class="co">[</span><span class="ot">Model</span><span class="co">](model.qmd#the-assumptions-register)</span> page.</span>
 <span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Result cache (`cache/*.rds`).** <span class="in">`scripts/run_all.R`</span> writes one file per pipeline step, with the MD5 hashes of the register and configuration, the build time, the runtime and key package versions. A step is skipped when its file exists and the hashes match. Once a step is rebuilt, every later step is rebuilt too. Force a full rebuild with <span class="in">`--force`</span>. The cache is not in git: it is regenerated by the pipeline.</span>
-<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Quick cache (`cache/quick/`).** Written by <span class="in">`--quick`</span> with small settings, for checking code and layout only. Its numbers are not results.</span>
-<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Quarto freeze (`_freeze/`).** <span class="in">`_quarto.yml`</span> sets <span class="in">`freeze: auto`</span>, so a full <span class="in">`quarto render`</span> re-executes a page only when that page's <span class="in">`.qmd`</span> file changes. Changes to <span class="in">`R/`</span> scripts or to the cache do not count. After rerunning the pipeline or editing code, run <span class="in">`rm -rf _freeze &amp;&amp; quarto render`</span>.</span>
-<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a><span class="fu">## Known limitations {#limitations}</span></span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caching {#caching}</span></span>
+<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Result cache (`cache/*.rds`).** <span class="in">`scripts/run_all.R`</span> writes one file per pipeline step, with the MD5 hashes of the register and configuration, the build time, the runtime and key package versions. A step is skipped when its file exists and the hashes match. Once a step is rebuilt, every later step is rebuilt too. Force a full rebuild with <span class="in">`--force`</span>. The production cache (about 2 MB) is committed, so the site renders from a fresh clone without rerunning the pipeline; <span class="in">`run_all.R --force`</span> regenerates it. <span class="in">`scripts/patch_robustness.R`</span> re-scores a changed recommendation in the stored robustness draws without rerunning them.</span>
+<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Quick cache (`cache/quick/`).** Written by <span class="in">`--quick`</span> with small settings, for checking code and layout only. Its numbers are not results, and it is not in git.</span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Quarto freeze (`_freeze/`).** <span class="in">`_quarto.yml`</span> sets <span class="in">`freeze: auto`</span>, so a full <span class="in">`quarto render`</span> re-executes a page only when that page's <span class="in">`.qmd`</span> file changes. Changes to <span class="in">`R/`</span> scripts or to the cache do not count. After rerunning the pipeline or editing code, run <span class="in">`rm -rf _freeze &amp;&amp; quarto render`</span>.</span>
 <span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a><span class="fu">### Limits of reproducibility {#repro-limits}</span></span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a><span class="fu">## Known limitations {#limitations}</span></span>
 <span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Bit-for-bit equality is expected only on the same platform and package versions. Floating-point and BLAS differences across machines can change low-order digits. Through the Gaussian process fit, that can steer the optimizer to slightly different allocations with near-identical scores.</span>
-<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>The pipeline runs on a socket cluster of up to eight workers. Each run seeds itself, so the worker count does not change results, but runtimes scale with the cores available.</span>
-<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Quarto versions affect rendering, not the numbers.</span>
-<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a><span class="fu">### Model limitations {#sec-limitations}</span></span>
-<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Synthetic firm and inputs.** The firm, its baseline maturity and the control costs are design choices. Results show how the method behaves, not what any real firm should spend.</span>
-<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Control effects are weakly evidenced.** Most control-effect rows are graded weak, expert or gap. The allocation depends on them directly; the robustness tests show how much, but cannot replace measurement.</span>
-<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Independent scenarios.** Scenarios are simulated independently within a year. A common driver, such as one intrusion causing both a breach and ransomware, would fatten the tail and raise the value of controls that act on several scenarios.</span>
-<span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**Static, one-year view.** Spend buys an immediate, constant effect. Deployment lags, decay and attacker adaptation are not modeled.</span>
-<span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>**Tail model.** The spliced tail is lighter than a plain lognormal at these inputs (<span class="co">[</span><span class="ot">Model</span><span class="co">](model.qmd#simulator-checks)</span>). Worst-year results depend on the tail shape, which is weakly evidenced.</span>
-<span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a><span class="ss">6.  </span>**Reduced production settings.** To keep the runtime manageable, the study used fewer optimizer seeds and robustness draws than the original plan (5 instead of 10 EI seeds; <span class="in">`r cfg$robustness$n_effect_draws`</span> instead of 30 draws). The robustness verdict carries a standard error of several percentage points.</span>
-<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> What would change the conclusions <span class="pp">|</span> Effect <span class="pp">|</span></span>
-<span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---------------------------------|:---------------------------------|</span></span>
-<span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Measured control effects much smaller than the register's <span class="pp">|</span> Higher worst-year loss at every budget; the frontier shifts up and the appetite costs more to reach <span class="pp">|</span></span>
-<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Correlated scenarios <span class="pp">|</span> Fatter tail; more value from levers acting on several scenarios (logging, resilience) <span class="pp">|</span></span>
-<span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> A ransomware loss median nearer the high end of its range <span class="pp">|</span> The largest single swing in worst-year loss (tornado chart) <span class="pp">|</span></span>
-<span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> A lower appetite <span class="pp">|</span> More spend needed; the frontier shows the cost directly <span class="pp">|</span></span>
-<span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Synthetic assumption <span class="pp">|</span> Client data that would replace it <span class="pp">|</span></span>
-<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---------------------------------|:---------------------------------|</span></span>
-<span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Scenario frequencies (insurance-based, scaled by size) <span class="pp">|</span> The firm's incident history and its insurer's loss data <span class="pp">|</span></span>
-<span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Severity medians and spreads <span class="pp">|</span> The firm's incident costs, business-interruption estimates and claims data <span class="pp">|</span></span>
-<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Control effects and half-effect spend <span class="pp">|</span> Structured expert elicitation, vendor pilots, control-testing results <span class="pp">|</span></span>
-<span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Current maturity (baselines) <span class="pp">|</span> Control assessments, such as endpoint coverage and patch latency <span class="pp">|</span></span>
-<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a>**Use the results** to compare allocations and budgets on a consistent basis, to see which inputs matter most, and to frame the board's questions. **Do not use them** as loss forecasts, as precise optimal allocations, or as evidence that a control works.</span>
-<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a><span class="fu">## Licenses {#licenses}</span></span>
-<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a>The code on this site is released under the <span class="co">[</span><span class="ot">MIT License</span><span class="co">](license.qmd)</span>. The simulated data are generated by the project's code from published values and carry the same license. The cited studies keep their own terms; the register quotes summary figures, not their data. Third-party software keeps its own terms:</span>
-<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Source <span class="pp">|</span> Terms <span class="pp">|</span></span>
-<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a><span class="pp">|:----------------------|:--------------------------------------------------------|</span></span>
-<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> mlr3, mlr3mbo, bbotk, paradox, mlr3learners <span class="pp">|</span> <span class="co">[</span><span class="ot">LGPL-3</span><span class="co">](https://cran.r-project.org/package=mlr3mbo)</span> <span class="pp">|</span></span>
-<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> DiceKriging <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-2 or GPL-3</span><span class="co">](https://cran.r-project.org/package=DiceKriging)</span> <span class="pp">|</span></span>
-<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> ranger <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-3</span><span class="co">](https://cran.r-project.org/package=ranger)</span> <span class="pp">|</span></span>
-<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> lhs <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-3</span><span class="co">](https://cran.r-project.org/package=lhs)</span> <span class="pp">|</span></span>
-<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> emoa <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-2</span><span class="co">](https://cran.r-project.org/package=emoa)</span> <span class="pp">|</span></span>
-<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> data.table <span class="pp">|</span> <span class="co">[</span><span class="ot">MPL-2.0</span><span class="co">](https://cran.r-project.org/package=data.table)</span> <span class="pp">|</span></span>
-<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> ggplot2, gt, withr, testthat <span class="pp">|</span> <span class="co">[</span><span class="ot">MIT</span><span class="co">](https://cran.r-project.org/package=ggplot2)</span> <span class="pp">|</span></span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a><span class="fu">### Limits of reproducibility {#repro-limits}</span></span>
+<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Bit-for-bit equality is expected only on the same platform and package versions. Floating-point and BLAS differences across machines can change low-order digits. Through the Gaussian process fit, that can steer the optimizer to slightly different allocations with near-identical scores.</span>
+<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>The pipeline runs on a socket cluster of up to eight workers. Each run seeds itself, so the worker count does not change results, but runtimes scale with the cores available.</span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Quarto versions affect rendering, not the numbers.</span>
+<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**A full rebuild is slow.** The clean <span class="in">`Rscript scripts/run_all.R --force`</span> behind these results took about 11.5 hours on the 12-core machine that built this site, and the quick check between 2 and 20 minutes. Most of the time goes to the robustness step: 300 parameter draws, each with its own optimum on 1,000,000 simulated years. Timed in the foreground, one draw takes about 5 seconds of work; in the background run, wall time ran far ahead of CPU time, which suggests operating-system throttling of background processes or memory contention among workers (not confirmed). The practical consequence is that any change to the register means an overnight rebuild; the cached results come from one end-to-end run of the final code. To shorten a rebuild, reduce <span class="in">`robustness: n_effect_draws`</span> and <span class="in">`n_widen_draws`</span> or <span class="in">`simulation: n_years`</span> in <span class="in">`config/study.yml`</span>, at the cost of wider intervals and more Monte Carlo error.</span>
+<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a><span class="fu">### Model limitations {#sec-limitations}</span></span>
+<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Synthetic firm and inputs.** The firm, its baseline maturity and the control costs are design choices. Results show how the method behaves, not what any real firm should spend.</span>
+<span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Control effects are weakly evidenced.** Most control-effect rows are graded weak, expert or gap. The allocation depends on them directly; the robustness tests show how much, but cannot replace measurement.</span>
+<span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Mostly independent scenarios.** Scenarios are independent in the base case. A common-shock stress test links ransomware and breaches; other common drivers are not modeled.</span>
+<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**Static, one-year view.** Spend buys an immediate, constant effect. Deployment lags, decay and attacker adaptation are not modeled.</span>
+<span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>**Tail model.** The tail is matched to the lognormal body's mean excess and never sits below it, but its shape is weakly evidenced. Worst-year results depend on it.</span>
+<span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a><span class="ss">6.  </span>**Approximate per-draw optima.** Each robustness draw's TVaR95 optimum comes from greedy allocation plus a short search, not an exhaustive one, and greedy steps are $<span class="in">`r cfg$optimization$greedy_step / 1e3`</span>K. Shares of draws within tolerance carry Wilson 95% intervals.</span>
+<span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a><span class="ss">7.  </span>**Deterministic, instant controls.** Response curves are certain given spend, apart from the robustness draws. Controls take effect at once, with no implementation lag and no split between one-off and recurring cost.</span>
+<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a><span class="ss">8.  </span>**One-year horizon.** The model looks at a single year; multi-year effects, decay and renewal are not modeled.</span>
+<span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a><span class="ss">9.  </span>**No adaptive attacker.** Attackers do not shift to weaker scenarios when controls improve, which would reduce the value of concentrated spending.</span>
+<span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span>**Expert-graded ransomware severity sets the level.** The median and spread of ransomware losses are expert inputs, and they drive the TVaR95 level more than any control (see the tornado chart on the Robustness page).</span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a><span class="ss">11. </span>**Identity and MFA is modeled narrowly.** The register assumes half of MFA's possible effect is already in place, and it gives MFA no effect on data breaches or on loss size. Under alternative assumptions, the best identity share cuts TVaR95 by up to <span class="in">`r safe(fmt_pct(max(abs(load_result("identity_whatif")$cases$change)), 1))`</span> rather than about 1% (<span class="co">[</span><span class="ot">Robustness</span><span class="co">](robustness.qmd#is-mfa-undervalued)</span>). The firm's actual MFA coverage is the input to confirm first.</span>
+<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a><span class="ss">12. </span>**Search reliability falls with dimensions.** Before identity was promoted, a seven-lever identity search found a smaller gain than a simple share scan, and the six-lever Bayesian optimization runs stopped short of greedy allocation and the full grid. Results quoted here therefore rest on pooled finalists, the grid and the exact optimizer, not on one search.</span>
+<span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> What would change the conclusions <span class="pp">|</span> Effect <span class="pp">|</span></span>
+<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---------------------------------|:---------------------------------|</span></span>
+<span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Measured control effects much smaller than the register's <span class="pp">|</span> Higher worst-year loss at every budget; the frontier shifts up, and the case for control spend weakens further <span class="pp">|</span></span>
+<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Correlated scenarios beyond the ransomware-breach link <span class="pp">|</span> Fatter tail; more value from levers acting on several scenarios (logging, resilience) <span class="pp">|</span></span>
+<span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Insurance quotes far above the assumed loading <span class="pp">|</span> Controls become relatively more attractive than risk transfer <span class="pp">|</span></span>
+<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> A ransomware loss median nearer the high end of its range <span class="pp">|</span> The largest single swing in worst-year loss (tornado chart) <span class="pp">|</span></span>
+<span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> No MFA in place today, or MFA that also prevents data breaches <span class="pp">|</span> Identity and MFA earns a meaningful share of the budget and worst-year loss falls further <span class="pp">|</span></span>
+<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> A lower appetite <span class="pp">|</span> More spend needed; the frontier shows the cost directly <span class="pp">|</span></span>
+<span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Synthetic assumption <span class="pp">|</span> Client data that would replace it <span class="pp">|</span></span>
+<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---------------------------------|:---------------------------------|</span></span>
+<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Scenario frequencies (insurance-based; scaled for firm size when the register was compiled, with no size parameter in the code) <span class="pp">|</span> The firm's incident history and its insurer's loss data <span class="pp">|</span></span>
+<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Severity medians and spreads <span class="pp">|</span> The firm's incident costs, business-interruption estimates and claims data <span class="pp">|</span></span>
+<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Control effects and half-effect spend <span class="pp">|</span> Structured expert elicitation, vendor pilots, control-testing results <span class="pp">|</span></span>
+<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Current maturity (baselines) <span class="pp">|</span> Control assessments, such as endpoint coverage and patch latency <span class="pp">|</span></span>
+<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a>**Use the results** to compare allocations and budgets on a consistent basis, to see which inputs matter most, and to frame the board's questions. **Do not use them** as loss forecasts, as precise optimal allocations, or as evidence that a control works.</span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a><span class="fu">## Licenses {#licenses}</span></span>
 <span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a><span class="fu">## Session information {#session-info}</span></span>
+<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a>The code on this site is released under the <span class="co">[</span><span class="ot">MIT License</span><span class="co">](license.qmd)</span>. The simulated data are generated by the project's code from published values and carry the same license. The cited studies keep their own terms; the register quotes summary figures, not their data. Third-party software keeps its own terms:</span>
 <span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a>The site was built with R and Quarto. The analysis loads <span class="in">`ggplot2`</span>, <span class="in">`mlr3`</span>, <span class="in">`mlr3mbo`</span>, <span class="in">`bbotk`</span>, <span class="in">`paradox`</span> and <span class="in">`mlr3learners`</span>, and also calls <span class="in">`DiceKriging`</span>, <span class="in">`ranger`</span>, <span class="in">`lhs`</span>, <span class="in">`emoa`</span>, <span class="in">`data.table`</span>, <span class="in">`gt`</span>, <span class="in">`digest`</span>, <span class="in">`withr`</span>, <span class="in">`lgr`</span>, <span class="in">`yaml`</span>, <span class="in">`knitr`</span>, <span class="in">`dplyr`</span>, <span class="in">`tibble`</span>, <span class="in">`purrr`</span> and <span class="in">`sessioninfo`</span>. Package versions are pinned in <span class="in">`renv.lock`</span>; run <span class="in">`renv::restore()`</span> to install them.</span>
-<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false" collapse="true"}</span>
-<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a><span class="fu">## Full R session information</span></span>
-<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a><span class="in">```{r session-information}</span></span>
-<span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a>sessioninfo<span class="sc">::</span><span class="fu">session_info</span>()</span>
-<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Source <span class="pp">|</span> Terms <span class="pp">|</span></span>
+<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a><span class="pp">|:----------------------|:--------------------------------------------------------|</span></span>
+<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> mlr3, mlr3mbo, bbotk, paradox, mlr3learners <span class="pp">|</span> <span class="co">[</span><span class="ot">LGPL-3</span><span class="co">](https://cran.r-project.org/package=mlr3mbo)</span> <span class="pp">|</span></span>
+<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> DiceKriging <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-2 or GPL-3</span><span class="co">](https://cran.r-project.org/package=DiceKriging)</span> <span class="pp">|</span></span>
+<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> ranger <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-3</span><span class="co">](https://cran.r-project.org/package=ranger)</span> <span class="pp">|</span></span>
+<span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> lhs <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-3</span><span class="co">](https://cran.r-project.org/package=lhs)</span> <span class="pp">|</span></span>
+<span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> emoa <span class="pp">|</span> <span class="co">[</span><span class="ot">GPL-2</span><span class="co">](https://cran.r-project.org/package=emoa)</span> <span class="pp">|</span></span>
+<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> nloptr <span class="pp">|</span> <span class="co">[</span><span class="ot">LGPL-3 or later</span><span class="co">](https://cran.r-project.org/package=nloptr)</span> <span class="pp">|</span></span>
+<span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> data.table <span class="pp">|</span> <span class="co">[</span><span class="ot">MPL-2.0</span><span class="co">](https://cran.r-project.org/package=data.table)</span> <span class="pp">|</span></span>
+<span id="cb4-224"><a href="#cb4-224" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> ggplot2, gt, withr, testthat <span class="pp">|</span> <span class="co">[</span><span class="ot">MIT</span><span class="co">](https://cran.r-project.org/package=ggplot2)</span> <span class="pp">|</span></span>
+<span id="cb4-225"><a href="#cb4-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-226"><a href="#cb4-226" aria-hidden="true" tabindex="-1"></a><span class="fu">## Session information {#session-info}</span></span>
+<span id="cb4-227"><a href="#cb4-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-228"><a href="#cb4-228" aria-hidden="true" tabindex="-1"></a>The site was built with R and Quarto. The analysis loads <span class="in">`ggplot2`</span>, <span class="in">`mlr3`</span>, <span class="in">`mlr3mbo`</span>, <span class="in">`bbotk`</span>, <span class="in">`paradox`</span> and <span class="in">`mlr3learners`</span>, and also calls <span class="in">`DiceKriging`</span>, <span class="in">`ranger`</span>, <span class="in">`lhs`</span>, <span class="in">`emoa`</span>, <span class="in">`nloptr`</span>, <span class="in">`data.table`</span>, <span class="in">`gt`</span>, <span class="in">`digest`</span>, <span class="in">`withr`</span>, <span class="in">`lgr`</span>, <span class="in">`yaml`</span>, <span class="in">`knitr`</span>, <span class="in">`dplyr`</span>, <span class="in">`tibble`</span>, <span class="in">`purrr`</span> and <span class="in">`sessioninfo`</span>. Package versions are pinned in <span class="in">`renv.lock`</span>; run <span class="in">`renv::restore()`</span> to install them.</span>
+<span id="cb4-229"><a href="#cb4-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-230"><a href="#cb4-230" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false" collapse="true"}</span>
+<span id="cb4-231"><a href="#cb4-231" aria-hidden="true" tabindex="-1"></a><span class="fu">## Full R session information</span></span>
+<span id="cb4-232"><a href="#cb4-232" aria-hidden="true" tabindex="-1"></a><span class="in">```{r session-information}</span></span>
+<span id="cb4-233"><a href="#cb4-233" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-234"><a href="#cb4-234" aria-hidden="true" tabindex="-1"></a>sessioninfo<span class="sc">::</span><span class="fu">session_info</span>()</span>
+<span id="cb4-235"><a href="#cb4-235" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-236"><a href="#cb4-236" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

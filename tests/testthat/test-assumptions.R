@@ -15,3 +15,16 @@ test_that("draws stay within ranges", {
   expect_true(all(sweep(d, 2, r$low) >= -1e-12))
   expect_true(all(sweep(d, 2, r$high) <= 1e-12))
 })
+
+test_that("validator rejects an under-reporting factor on an insurance-based rate", {
+  r2 <- reg; r2$base[r2$param_id == "UNDERREPORT_RAN"] <- 5.29; r2$high[r2$param_id == "UNDERREPORT_RAN"] <- 8
+  expect_error(validate_register(r2), "insurance-based")
+  expect_true(all(reg$freq_basis[grepl("^FREQ_", reg$param_id)] %in% freq_bases))
+})
+
+test_that("appetite rule", {
+  expect_equal(appetite_value(reg, cfg), param(reg, "ORG_APPETITE_TVAR95"))
+  c2 <- cfg; c2$appetite$rule <- "ratio"
+  expect_equal(appetite_value(reg, c2, 8e6), cfg$appetite$ratio * 8e6)
+})
+

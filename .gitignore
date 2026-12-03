@@ -7,7 +7,7 @@
 renv/library/
 renv/staging/
 _freeze/
-cache/
+cache/quick/
 docs/search.json
 
 /.quarto/

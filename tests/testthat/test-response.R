@@ -7,12 +7,16 @@ test_that("response curve has the documented properties", {
   expect_equal(response_effect(5e5, 0.4, 5e5, 0), 0.2)
 })
 
-test_that("combination applies overlaps only when both levers are present", {
-  ov <- list(list(first = "HARD", second = "PATCH", share = 0.2))
-  expect_equal(combine_to_multiplier(c(HARD = 0.2, PATCH = 0.1), ov), 0.8 * (1 - 0.1 * 0.8))
+test_that("pair overlap is symmetric, with independence at w = 0 and max at w = 1", {
+  expect_equal(pair_reduction(0.2, 0.1, 0.3), pair_reduction(0.1, 0.2, 0.3))
+  expect_equal(pair_reduction(0.2, 0.1, 0), 1 - 0.8 * 0.9)
+  expect_equal(pair_reduction(0.2, 0.1, 1), 0.2)
+  ov <- list(list(a = "HARD", b = "PATCH", w = 0.2))
+  expect_equal(combine_to_multiplier(c(HARD = 0.2, PATCH = 0.1, LOG = 0.05), ov),
+               combine_to_multiplier(c(PATCH = 0.1, LOG = 0.05, HARD = 0.2), ov))
+  expect_equal(combine_to_multiplier(c(HARD = 0.2, PATCH = 0.1), ov), 1 - pair_reduction(0.2, 0.1, 0.2))
   expect_equal(combine_to_multiplier(c(PATCH = 0.1, EDR = 0.2), ov), 0.9 * 0.8)
   expect_equal(combine_to_multiplier(c(a = 0.2, b = 0.1)), 0.8 * 0.9)
-  expect_equal(combine_reductions(c(0.2, 0.1), overlap = 0.5), 1 - 0.8 * 0.95)
 })
 
 test_that("effect map matches the plan's table", {
@@ -29,9 +33,8 @@ test_that("effect map matches the plan's table", {
   expect_equal(f("RES", "freq"), sort(scenario_codes(cfg)))
   expect_equal(em$param_id[em$lever == "RES" & em$type == "sev" & em$scenario == "RAN"], "RES_SEV_MAX_RAN")
   expect_setequal(em$param_id[em$lever == "RES" & em$type == "sev" & em$scenario != "RAN"], "RES_SEV_MAX_OTHER")
-  expect_false(any(em$lever %in% c("ID", "TRAIN")))
-  em_id <- effect_map(reg, cfg, active_levers(cfg, include = "ID"))
-  expect_equal(sort(unique(em_id$scenario[em_id$lever == "ID"])), sort(c("BEC", "RAN")))
+  expect_false(any(em$lever == "TRAIN"))
+  expect_equal(sort(unique(em$scenario[em$lever == "ID"])), sort(c("BEC", "RAN")))
   expect_false("TRAIN" %in% active_levers(cfg))
 })
 
@@ -45,8 +48,8 @@ test_that("multipliers: zero spend gives ones, PATCH moves only its scenarios, n
   levers <- active_levers(cfg)
   set.seed(3)
   for (k in 1:20) {
-    a <- stats::setNames(runif(6, 0, 1e6), levers)
-    b <- a; j <- sample(6, 1); b[j] <- b[j] + runif(1, 0, 1e6)
+    a <- stats::setNames(runif(length(levers), 0, 1e6), levers)
+    b <- a; j <- sample(length(levers), 1); b[j] <- b[j] + runif(1, 0, 1e6)
     ma <- allocation_to_multipliers(a, reg, cfg); mb <- allocation_to_multipliers(b, reg, cfg)
     expect_true(all(mb$freq_mult <= ma$freq_mult + 1e-12))
     expect_true(all(mb$sev_mult <= ma$sev_mult + 1e-12))
